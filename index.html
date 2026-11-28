@@ -19,7 +19,7 @@
    LAYOUT: top bar + progress dots, horizontal scroll-snap deck, big Previous/Next buttons at the thumb. */
 :root{color-scheme:light dark;--bg:light-dark(#efece5,#0e0e0f);--paper:light-dark(#fffdf8,#18181a);--ink:light-dark(#1a1917,#ece9e2);--muted:light-dark(#6b665d,#a19d95);--line:light-dark(#e1dccf,#2d2c2a);--accent:light-dark(#8a1c1c,#e27a6c);--link:light-dark(#8a1c1c,#f0a48f);--fs:18px;
 --world:#2563eb;--ai:#7c3aed;--consulting:#0f766e;--law:#b45309;--climate:#15803d}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 "Newsreader",Georgia,serif;display:flex;flex-direction:column;overflow:hidden}
@@ -57,6 +57,16 @@ h2{font:700 clamp(25px,7vw,31px)/1.12 "Newsreader",serif;margin:0 0 10px;text-wr
 .eds{display:flex;gap:6px;overflow-x:auto;margin:6px 0 4px;scrollbar-width:none}
 .eds button{flex:none;font:600 12px Inter,sans-serif;border:1px solid var(--line);background:none;border-radius:999px;padding:7px 11px;min-height:34px;cursor:pointer}
 .eds button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.flip{display:grid;perspective:1400px}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s ease}
+.back{transform:rotateY(-180deg)}
+.flipped .front{transform:rotateY(180deg)}.flipped .back{transform:rotateY(0)}
+.flipped .front{pointer-events:none}.flip:not(.flipped) .back{pointer-events:none}
+.hint{font:600 12px Inter,sans-serif;color:var(--muted);margin-top:18px;display:flex;align-items:center;gap:6px}
+.more{margin-top:12px}
+.orig{display:block;text-align:center;margin-top:16px;padding:13px;border-radius:6px;background:var(--accent);color:#fff;font:700 15px Inter,sans-serif;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.face{transition:none}}
 </style>
 </head>
 <body>
@@ -76,10 +86,13 @@ h2{font:700 clamp(25px,7vw,31px)/1.12 "Newsreader",serif;margin:0 0 10px;text-wr
   var deck=document.getElementById("deck"),dots=document.getElementById("dots"),cur=0,fs=get("fs",18),n=0;
   function applyFs(){document.documentElement.style.setProperty("--fs",fs+"px")}
   function story(s,it){
-    var u=url(it.url),q=it.quote&&it.quote[0]?'<blockquote class="quote">“'+esc(it.quote[0])+'”<cite>'+esc(it.quote[1]||"")+"</cite></blockquote>":"";
-    return '<section class="slide" id="s-'+esc(it.k)+'" style="--c:'+(C[s.id]||"var(--accent)")+'"><div class="kick">'+esc(s.name)+(it.pills||[]).map(function(p){return'<span class="pill">'+esc(p)+"</span>"}).join("")+"</div><h2>"+esc(it.h)+'</h2><p class="dek">'+esc(it.s)+"</p><div>"+esc(it.facts)+"</div>"+q+'<div class="why"><b>Why it matters.</b> '+esc(it.why)+"</div>"+
+    var u=url(it.url),q=it.quote&&it.quote[0]?'<blockquote class="quote">\u201c'+esc(it.quote[0])+'\u201d<cite>'+esc(it.quote[1]||"")+"</cite></blockquote>":"";
+    var kick='<div class="kick">'+esc(s.name)+(it.pills||[]).map(function(p){return'<span class="pill">'+esc(p)+"</span>"}).join("")+"</div>";
+    var front='<div class="face front">'+kick+"<h2>"+esc(it.h)+'</h2><p class="dek">'+esc(it.s)+"</p>"+q+'<div class="why"><b>Why it matters.</b> '+esc(it.why)+'</div><div class="hint">\u21bb Tap the card for the full story</div></div>';
+    var back='<div class="face back"><div class="kick">The full story</div><h2 style="font-size:22px">'+esc(it.h)+"</h2><div>"+esc(it.facts)+"</div>"+(it.more?'<div class="more">'+esc(it.more)+"</div>":"")+q+
       (it.angles&&it.angles.length?'<div class="ang"><b>How others see it</b><ul>'+it.angles.map(function(a){return"<li><i>"+esc(a[0])+":</i> "+esc(a[1])+"</li>"}).join("")+"</ul></div>":"")+
-      '<div class="src">Sources: '+esc(it.sources)+(u?' · <a href="'+u+'" target="_blank" rel="noopener">Read the original →</a>':"")+"</div></section>";
+      '<div class="src">Sources: '+esc(it.sources)+"</div>"+(u?'<a class="orig" href="'+u+'" target="_blank" rel="noopener">Read the original article \u2192</a>':"")+'<div class="hint">\u21bb Tap to flip back</div></div>';
+    return '<section class="slide" id="s-'+esc(it.k)+'" style="--c:'+(C[s.id]||"var(--accent)")+'"><div class="flip">'+front+back+"</div></section>";
   }
   function build(){
     var ed=EDITIONS[cur];if(!ed){deck.innerHTML='<section class="slide"><h2>No editions yet</h2></section>';return}
@@ -101,7 +114,7 @@ h2{font:700 clamp(25px,7vw,31px)/1.12 "Newsreader",serif;margin:0 0 10px;text-wr
   document.getElementById("up").addEventListener("click",function(){fs=Math.min(22,fs+1);put("fs",fs);applyFs()});
   document.getElementById("dn").addEventListener("click",function(){fs=Math.max(15,fs-1);put("fs",fs);applyFs()});
   deck.addEventListener("scroll",function(){window.requestAnimationFrame(upd)});
-  deck.addEventListener("click",function(e){var t=e.target.closest("[data-go]");if(t){var el=document.getElementById("s-"+t.dataset.go);if(el)el.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});return}var b=e.target.closest("[data-ed]");if(b){cur=+b.dataset.ed;build()}});
+  deck.addEventListener("click",function(e){if(e.target.closest("a"))return;var fl=e.target.closest(".flip");if(fl&&!e.target.closest("[data-go],[data-ed]")){fl.classList.toggle("flipped");var sl=fl.closest(".slide");if(sl)sl.scrollTop=0;return}var t=e.target.closest("[data-go]");if(t){var el=document.getElementById("s-"+t.dataset.go);if(el)el.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});return}var b=e.target.closest("[data-ed]");if(b){cur=+b.dataset.ed;build()}});
   document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")goTo(idx()+1);if(e.key==="ArrowLeft")goTo(idx()-1)});
   applyFs();
   fetch('editions.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){EDITIONS=d;build()}).catch(function(){deck.innerHTML='<section class="slide"><h2>Couldn\u2019t load today\u2019s edition</h2><p>Check your connection and reopen.</p></section>'});
