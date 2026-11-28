@@ -65,6 +65,7 @@ h2{font:700 clamp(25px,7vw,31px)/1.12 "Newsreader",serif;margin:0 0 10px;text-wr
 .flipped .front{pointer-events:none}.flip:not(.flipped) .back{pointer-events:none}
 .hint{font:600 12px Inter,sans-serif;color:var(--muted);margin-top:18px;display:flex;align-items:center;gap:6px}
 .more{margin-top:12px}
+.tk{margin:4px 0 6px;padding-left:20px}.tk li{margin:0 0 10px;padding-left:2px}.tk li::marker{color:var(--accent)}
 .orig{display:block;text-align:center;margin-top:16px;padding:13px;border-radius:6px;background:var(--accent);color:#fff;font:700 15px Inter,sans-serif;text-decoration:none}
 @media(prefers-reduced-motion:reduce){.face{transition:none}}
 </style>
@@ -88,7 +89,8 @@ h2{font:700 clamp(25px,7vw,31px)/1.12 "Newsreader",serif;margin:0 0 10px;text-wr
     var u=url(it.url),q=it.quote&&it.quote[0]?'<blockquote class="quote">\u201c'+esc(it.quote[0])+'\u201d<cite>'+esc(it.quote[1]||"")+"</cite></blockquote>":"";
     var kick='<div class="kick">'+esc(s.name)+(it.pills||[]).map(function(p){return'<span class="pill">'+esc(p)+"</span>"}).join("")+"</div>";
     var front='<div class="face front">'+kick+"<h2>"+esc(it.h)+'</h2><p class="dek">'+esc(it.s)+"</p>"+q+'<div class="why"><b>Why it matters.</b> '+esc(it.why)+'</div><div class="hint">\u21bb Tap the card for the full story</div></div>';
-    var back='<div class="face back"><div class="kick">The full story</div><h2 style="font-size:22px">'+esc(it.h)+"</h2><div>"+esc(it.facts)+"</div>"+(it.more?'<div class="more">'+esc(it.more)+"</div>":"")+q+
+    var tk=(it.takeaways&&it.takeaways.length)?'<ul class="tk">'+it.takeaways.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul>":"<div>"+esc(it.facts)+"</div>"+(it.more?'<div class="more">'+esc(it.more)+"</div>":"");
+    var back='<div class="face back"><div class="kick">Key takeaways</div><h2 style="font-size:22px">'+esc(it.h)+"</h2>"+tk+q+
       (it.angles&&it.angles.length?'<div class="ang"><b>How others see it</b><ul>'+it.angles.map(function(a){return"<li><i>"+esc(a[0])+":</i> "+esc(a[1])+"</li>"}).join("")+"</ul></div>":"")+
       '<div class="src">Sources: '+esc(it.sources)+"</div>"+(u?'<a class="orig" href="'+u+'" target="_blank" rel="noopener">Read the original article \u2192</a>':"")+'<div class="hint">\u21bb Tap to flip back</div></div>';
     return '<section class="slide" id="s-'+esc(it.k)+'" style="--c:'+(C[s.id]||"var(--accent)")+'"><div class="flip">'+front+back+"</div></section>";

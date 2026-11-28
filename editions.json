@@ -66,7 +66,14 @@
       "sources": "Bank of England · CNBC · CPA",
       "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
       "pills": [],
-      "more": "It is the Bank's first rise since August 2023 and reverses the cutting cycle of the past two years. Policymakers stressed there is no preset path, but markets now expect another rise in February. Mortgage approvals were already falling before the decision, so housing and construction are the sectors to watch."
+      "more": "It is the Bank's first rise since August 2023 and reverses the cutting cycle of the past two years. Policymakers stressed there is no preset path, but markets now expect another rise in February. Mortgage approvals were already falling before the decision, so housing and construction are the sectors to watch.",
+      "takeaways": [
+       "Bank Rate rises 0.25 points to 4%, the first increase since August 2023.",
+       "The vote was 8–1; one member wanted a bigger 0.5-point rise.",
+       "Energy prices linked to the Middle East conflict are the main driver.",
+       "Inflation is forecast near 5% by mid-2027, with 2% not reached until 2028.",
+       "Expect dearer borrowing for clients and a weaker housing and construction market."
+      ]
      },
      {
       "k": "midterms",
@@ -79,6 +86,12 @@
       "url": "https://minitruearchivereal.substack.com/p/daily-headlines-november-8-2026",
       "pills": [
        "Low source depth"
+      ],
+      "takeaways": [
+       "Democrats have won control of both the House and the Senate.",
+       "A few races were still being counted when this was reported.",
+       "Investigations into the administration are being prepared.",
+       "Divided government makes big US policy changes harder for two years."
       ]
      },
      {
@@ -90,7 +103,13 @@
       "angles": [],
       "sources": "Euronews · Newsylist",
       "url": "https://www.yahoo.com/news/world/articles/latest-news-bulletin-november-8th-110015540.html",
-      "pills": []
+      "pills": [],
+      "takeaways": [
+       "President Herzog has asked Gadi Eisenkot to try to form a government.",
+       "It is a setback for Benjamin Netanyahu.",
+       "Building a majority coalition looks difficult.",
+       "A new government could change Israel's approach to the Iran conflict."
+      ]
      }
     ]
    },
@@ -122,7 +141,14 @@
       "sources": "CNBC · Weekly AI Brief",
       "url": "https://cnbc.com/2026/11/07/anthropic-ipo-ai-data-center-backlash.html",
       "pills": [],
-      "more": "The filing also shows very large long-term commitments, mostly for computing power, and says short-term compute costs far more than capacity bought under multi-year deals. Price cuts during the quarter reduced revenue by several hundred million dollars. The listing is expected on Nasdaq and will be the first test of how public markets value a company that only sells AI."
+      "more": "The filing also shows very large long-term commitments, mostly for computing power, and says short-term compute costs far more than capacity bought under multi-year deals. Price cuts during the quarter reduced revenue by several hundred million dollars. The listing is expected on Nasdaq and will be the first test of how public markets value a company that only sells AI.",
+      "takeaways": [
+       "Quarterly revenue reached $17bn, up from $11.6bn the quarter before.",
+       "Growth slowed to about 47% and the company swung to a $567m operating loss.",
+       "Compute commitments, mostly long-term, are very large.",
+       "A Nasdaq listing is expected around mid-November.",
+       "It will be the first big test of how public markets value an AI-only company."
+      ]
      },
      {
       "k": "datacentres",
@@ -133,7 +159,13 @@
       "angles": [],
       "sources": "CampusX weekly · Malpass",
       "url": "https://malpass.co/top-ai-stories-2026-11-08/",
-      "pills": []
+      "pills": [],
+      "takeaways": [
+       "Voters backed candidates opposed to new data centres.",
+       "AI data-centre stocks fell after the results.",
+       "Google still pledged $17bn for a Wyoming data centre bought from Crusoe.",
+       "Power, planning and local consent are becoming the main limits on AI growth."
+      ]
      },
      {
       "k": "metr",
@@ -146,6 +178,12 @@
       "url": "https://campusxblogs.substack.com/p/top-ai-news-of-the-week-36-november",
       "pills": [
        "Weekly"
+      ],
+      "takeaways": [
+       "An independent evaluator spent 11 weeks inside Anthropic.",
+       "It found AI has roughly doubled the speed of Anthropic's research.",
+       "Much of the key evidence was redacted, limiting outside checks.",
+       "Self-accelerating AI is now the central question for regulators."
       ]
      }
     ]
@@ -169,7 +207,13 @@
       "sources": "Consultancy.uk",
       "url": "https://www.consultancy.uk/news/46147/moorhouse-secures-investment-from-ldc-to-accelerate-growth",
       "pills": [],
-      "more": "Moorhouse had been part of SQS, later folded into Expleo, since 2018. Existing partners stay in charge and the plan is to grow its own products and buy smaller firms. It is another sign that private equity sees mid-sized transformation consultancies as attractive platforms."
+      "more": "Moorhouse had been part of SQS, later folded into Expleo, since 2018. Existing partners stay in charge and the plan is to grow its own products and buy smaller firms. It is another sign that private equity sees mid-sized transformation consultancies as attractive platforms.",
+      "takeaways": [
+       "Moorhouse has bought itself back from Expleo in a management buyout.",
+       "The deal is backed by LDC, Lloyds Banking Group's private-equity arm.",
+       "The 220-person firm plans to grow its own products and buy smaller firms.",
+       "Private equity continues to target mid-sized transformation consultancies."
+      ]
      },
      {
       "k": "oliverwight",
@@ -182,6 +226,11 @@
       "url": "https://www.consultancy.uk/news/46135/oliver-wight-conference-2026-insists-that-human-skills-remain-at-the-heart-of-value-driven-enterprises",
       "pills": [
        "Insight"
+      ],
+      "takeaways": [
+       "AI tools only add value when tied to a real business need.",
+       "Honest planning and human judgement matter more than the tool itself.",
+       "A useful frame for client AI work: process and behaviours first."
       ]
      }
     ],
@@ -201,7 +250,12 @@
       "angles": [],
       "sources": "Mezha",
       "url": "https://mezha.net/eng/news/mezha-e70ac171dc1a4e4ac7cd5351_google_and_microsoft/",
-      "pills": []
+      "pills": [],
+      "takeaways": [
+       "Google and Microsoft now back a single robots.txt signal to opt out of AI training.",
+       "Anthropic already honours it; Microsoft starts in February 2027 and Google aims for 2027.",
+       "It is the first industry-wide standard for consent over training data."
+      ]
      },
      {
       "k": "era",
@@ -212,7 +266,12 @@
       "angles": [],
       "sources": "Consultancy.uk",
       "url": "https://www.consultancy.uk/news/country/united-kingdom",
-      "pills": []
+      "pills": [],
+      "takeaways": [
+       "More of the 2025 Employment Rights Act came into force at the end of October.",
+       "Many employers still need to update policies to avoid breaches.",
+       "HR and workforce changes are a likely source of client work."
+      ]
      }
     ]
    }
