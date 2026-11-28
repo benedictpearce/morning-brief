@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Morning Brief</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Brief">
+<meta name="theme-color" content="#8a1c1c">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a serious morning paper, read one story at a time between stations.
+   IDEA: a briefing list on the front, then a deck of newspaper pages you flick through.
+   PICTURE: the cover's numbered "The briefing" list; each card a clean newsprint page with a pull quote.
+   COLOUR and TYPE: newsprint white / ink, deep oxblood accent, thin section-coloured rule; Newsreader serif text, Inter for labels.
+   LAYOUT: top bar + progress dots, horizontal scroll-snap deck, big Previous/Next buttons at the thumb. */
+:root{color-scheme:light dark;--bg:light-dark(#efece5,#0e0e0f);--paper:light-dark(#fffdf8,#18181a);--ink:light-dark(#1a1917,#ece9e2);--muted:light-dark(#6b665d,#a19d95);--line:light-dark(#e1dccf,#2d2c2a);--accent:light-dark(#8a1c1c,#e27a6c);--link:light-dark(#8a1c1c,#f0a48f);--fs:18px;
+--world:#2563eb;--ai:#7c3aed;--consulting:#0f766e;--law:#b45309;--climate:#15803d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 "Newsreader",Georgia,serif;display:flex;flex-direction:column;overflow:hidden}
+a{color:var(--link)}button{font:inherit;color:inherit}
+.top{padding-top:max(10px,env(safe-area-inset-top))!important;display:flex;justify-content:space-between;align-items:center;padding:10px 16px 6px;font:600 13px/1.2 Inter,sans-serif;color:var(--muted)}
+.top .brand{color:var(--accent);font-weight:700}
+.size{display:flex;gap:4px}.size button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font:700 13px Inter,sans-serif;cursor:pointer}
+.dots{display:flex;gap:3px;padding:0 16px 8px}.dots i{flex:1;height:3px;border-radius:2px;background:var(--line)}.dots i.on{background:var(--accent)}
+.deck{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;padding:0 14px}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow-y:auto;padding:20px 20px 28px}
+.kick{font:700 12px/1.2 Inter,sans-serif;color:var(--c,var(--accent));display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.kick::before{content:"";width:22px;height:3px;background:var(--c,var(--accent))}
+h1{font:700 clamp(30px,8.5vw,40px)/1.05 "Newsreader",serif;margin:0 0 4px;text-wrap:balance}
+h2{font:700 clamp(25px,7vw,31px)/1.12 "Newsreader",serif;margin:0 0 10px;text-wrap:balance}
+.dek{font-size:1.06em;font-style:italic;color:var(--muted);margin:0 0 14px}
+.date{font:13px Inter,sans-serif;color:var(--muted);border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.brief{list-style:none;margin:0;padding:0;counter-reset:n}
+.brief li{counter-increment:n;border-bottom:1px solid var(--line)}
+.brief button{display:grid;grid-template-columns:30px 1fr;gap:6px;width:100%;text-align:left;background:none;border:0;padding:12px 0;cursor:pointer}
+.brief button::before{content:counter(n);font:700 22px/1 "Newsreader",serif;color:var(--accent)}
+.brief b{display:block;font-size:1.02em;line-height:1.3}
+.brief span{display:block;font-size:.9em;color:var(--muted);margin-top:3px;line-height:1.45}
+.quote{margin:16px 0;padding:2px 0 2px 14px;border-left:3px solid var(--accent);font-size:1.08em}
+.quote cite{display:block;font:600 12px/1.4 Inter,sans-serif;color:var(--muted);font-style:normal;margin-top:4px}
+.why{font:15px/1.5 Inter,sans-serif;background:var(--bg);padding:10px 12px;border-radius:6px;margin:14px 0}
+.ang{font-size:.92em}.ang ul{margin:4px 0 0;padding-left:18px}
+.src{font:13px/1.5 Inter,sans-serif;color:var(--muted);margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.pill{display:inline-block;font:700 11px/1.6 Inter,sans-serif;border:1px solid var(--line);padding:0 7px;border-radius:9px;margin-left:6px;color:var(--muted);vertical-align:2px}
+.banner{font:14px/1.45 Inter,sans-serif;background:light-dark(#fbeee9,#2c1d1a);border-left:3px solid var(--accent);padding:9px 12px;margin:12px 0}
+.note{font:12px/1.5 Inter,sans-serif;color:var(--muted);margin-top:16px}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+.nav button{min-height:52px;border-radius:6px;border:1px solid var(--line);background:var(--paper);font:700 15px Inter,sans-serif;cursor:pointer}
+.nav button.next{background:var(--accent);border-color:var(--accent);color:#fff}
+.eds{display:flex;gap:6px;overflow-x:auto;margin:6px 0 4px;scrollbar-width:none}
+.eds button{flex:none;font:600 12px Inter,sans-serif;border:1px solid var(--line);background:none;border-radius:999px;padding:7px 11px;min-height:34px;cursor:pointer}
+.eds button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="top"><span><span class="brand">Morning Brief</span> · <span id="pos"></span></span><div class="size"><button type="button" id="dn" aria-label="Smaller text">A−</button><button type="button" id="up" aria-label="Larger text">A+</button></div></div>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<div class="deck" id="deck" tabindex="0" aria-label="Stories, swipe sideways"></div>
+<div class="nav"><button type="button" id="prev">← Previous</button><button type="button" class="next" id="next">Next →</button></div>
+<script>
+{
+  var EDITIONS=[];
+  var C={world:"var(--world)",ai:"var(--ai)",consulting:"var(--consulting)",law:"var(--law)",climate:"var(--climate)"};
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function url(u){return /^https?:\/\//i.test(String(u||""))?esc(u):""}
+  function fmt(d,o){var p=String(d).split("-");return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString("en-GB",o||{weekday:"long",day:"numeric",month:"long"})}
+  function get(k,d){try{var v=localStorage.getItem("mb-"+k);return v?JSON.parse(v):d}catch(e){return d}}
+  function put(k,v){try{localStorage.setItem("mb-"+k,JSON.stringify(v))}catch(e){}}
+  var deck=document.getElementById("deck"),dots=document.getElementById("dots"),cur=0,fs=get("fs",18),n=0;
+  function applyFs(){document.documentElement.style.setProperty("--fs",fs+"px")}
+  function story(s,it){
+    var u=url(it.url),q=it.quote&&it.quote[0]?'<blockquote class="quote">“'+esc(it.quote[0])+'”<cite>'+esc(it.quote[1]||"")+"</cite></blockquote>":"";
+    return '<section class="slide" id="s-'+esc(it.k)+'" style="--c:'+(C[s.id]||"var(--accent)")+'"><div class="kick">'+esc(s.name)+(it.pills||[]).map(function(p){return'<span class="pill">'+esc(p)+"</span>"}).join("")+"</div><h2>"+esc(it.h)+'</h2><p class="dek">'+esc(it.s)+"</p><div>"+esc(it.facts)+"</div>"+q+'<div class="why"><b>Why it matters.</b> '+esc(it.why)+"</div>"+
+      (it.angles&&it.angles.length?'<div class="ang"><b>How others see it</b><ul>'+it.angles.map(function(a){return"<li><i>"+esc(a[0])+":</i> "+esc(a[1])+"</li>"}).join("")+"</ul></div>":"")+
+      '<div class="src">Sources: '+esc(it.sources)+(u?' · <a href="'+u+'" target="_blank" rel="noopener">Read the original →</a>':"")+"</div></section>";
+  }
+  function build(){
+    var ed=EDITIONS[cur];if(!ed){deck.innerHTML='<section class="slide"><h2>No editions yet</h2></section>';return}
+    var list=(ed.glance||[]).map(function(g){var it=null;(ed.sections||[]).forEach(function(s){(s.items||[]).forEach(function(x){if(x.k===g[2])it=x})});return'<li><button type="button" data-go="'+esc(g[2])+'"><div><b>'+esc(g[0])+" "+esc(g[1])+"</b>"+(it?"<span>"+esc(it.s)+"</span>":"")+"</div></button></li>"}).join("");
+    var cover='<section class="slide"><div class="kick">'+(ed.kind==="sunday"?"Week in review":"The briefing")+'</div><h1>'+(ed.kind==="sunday"?"Your week":"Good morning")+'</h1><div class="date">'+esc(fmt(ed.date))+" · ≈"+esc(ed.minutes)+" min"+(ed.updated?" · updated "+esc(ed.updated):"")+"</div>"+
+      (EDITIONS.length>1?'<div class="eds">'+EDITIONS.map(function(e,i){return'<button type="button" data-ed="'+i+'" aria-pressed="'+(i===cur)+'">'+esc(e.kind==="sunday"?"Week · ":"")+esc(fmt(e.date,{weekday:"short",day:"numeric",month:"short"}))+"</button>"}).join("")+"</div>":"")+
+      (ed.inbox?'<div class="banner">✉︎ <b>'+esc(ed.inbox)+" email"+(ed.inbox>1?"s":"")+"</b> to review in your alumni inbox.</div>":"")+'<ol class="brief">'+list+"</ol>"+(ed.note?'<p class="note">'+esc(ed.note)+"</p>":"")+"</section>";
+    var slides=[cover];
+    (ed.sections||[]).forEach(function(s){(s.items||[]).forEach(function(it){slides.push(story(s,it))})});
+    var quick=(ed.sections||[]).filter(function(s){return s.quick}).map(function(s){return"<p><b>"+esc(s.name)+".</b> "+esc(s.quick)+"</p>"}).join("");
+    slides.push('<section class="slide"><div class="kick">That’s everything</div><h2>You’re up to date</h2>'+(ed.save?'<p><b>One to save for later.</b> '+(url(ed.save.url)?'<a href="'+url(ed.save.url)+'" target="_blank" rel="noopener">'+esc(ed.save.title)+"</a>":esc(ed.save.title))+". "+esc(ed.save.why)+"</p>":"")+(quick?"<h3 style=\"font:700 13px Inter,sans-serif;color:var(--muted)\">Quick hits</h3>"+quick:"")+'<div class="src">'+(ed.held?"Held over: "+esc(ed.held)+"<br>":"")+"Feeds: "+esc(ed.feeds)+"<br>Summaries are written by Claude (made by Anthropic); quoted lines are exact words from the named source. Tap “Read the original” to check any story.</div></section>");
+    deck.innerHTML=slides.join("");n=slides.length;dots.innerHTML=new Array(n+1).join("<i></i>");deck.scrollLeft=0;upd();
+  }
+  function idx(){var w=deck.firstElementChild?deck.firstElementChild.offsetWidth+12:1;return Math.round(deck.scrollLeft/w)}
+  function upd(){var i=Math.max(0,Math.min(n-1,idx()));document.getElementById("pos").textContent=i===0?"Briefing":(i+" of "+(n-2));Array.prototype.forEach.call(dots.children,function(d,j){d.className=j<=i?"on":""})}
+  function goTo(i){i=Math.max(0,Math.min(n-1,i));deck.children[i].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})}
+  document.getElementById("prev").addEventListener("click",function(){goTo(idx()-1)});
+  document.getElementById("next").addEventListener("click",function(){goTo(idx()+1)});
+  document.getElementById("up").addEventListener("click",function(){fs=Math.min(22,fs+1);put("fs",fs);applyFs()});
+  document.getElementById("dn").addEventListener("click",function(){fs=Math.max(15,fs-1);put("fs",fs);applyFs()});
+  deck.addEventListener("scroll",function(){window.requestAnimationFrame(upd)});
+  deck.addEventListener("click",function(e){var t=e.target.closest("[data-go]");if(t){var el=document.getElementById("s-"+t.dataset.go);if(el)el.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});return}var b=e.target.closest("[data-ed]");if(b){cur=+b.dataset.ed;build()}});
+  document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")goTo(idx()+1);if(e.key==="ArrowLeft")goTo(idx()-1)});
+  applyFs();
+  fetch('editions.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){EDITIONS=d;build()}).catch(function(){deck.innerHTML='<section class="slide"><h2>Couldn\u2019t load today\u2019s edition</h2><p>Check your connection and reopen.</p></section>'});
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+}
+</script>
+</body>
+</html>

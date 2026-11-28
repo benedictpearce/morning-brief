@@ -1,0 +1,226 @@
+[
+ {
+  "id": "sample-10-nov",
+  "date": "2026-11-10",
+  "kind": "sample",
+  "minutes": 9,
+  "inbox": 1,
+  "note": "Sample edition (10 November, built from web search) to test the layout. Live editions start Sunday 29 November.",
+  "glance": [
+   [
+    "Bank of England",
+    "raises rates to 4%, its first hike since 2023, and sees inflation near 5% by mid-2027.",
+    "boe"
+   ],
+   [
+    "US midterms:",
+    "Democrats take both chambers; AI data centres became a ballot-box issue.",
+    "midterms"
+   ],
+   [
+    "Anthropic's IPO filing",
+    "shows $17bn of quarterly revenue, but a swing to an operating loss.",
+    "anthropic"
+   ],
+   [
+    "Moorhouse",
+    "goes independent again via a private-equity-backed buyout.",
+    "moorhouse"
+   ],
+   [
+    "AI training opt-out:",
+    "Google and Microsoft back one shared robots.txt signal.",
+    "robots"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "world",
+    "name": "World & geopolitics",
+    "minutes": 3,
+    "items": [
+     {
+      "k": "boe",
+      "h": "Bank of England raises Bank Rate to 4%",
+      "s": "First hike since 2023 as energy prices push inflation towards 5%.",
+      "facts": "The Monetary Policy Committee voted 8–1 for a quarter-point rise; the dissenter wanted 0.5 points. The Bank blames energy prices kept high by the Middle East conflict, expects inflation near 5% by mid-2027 and no return to 2% until 2028.",
+      "why": "Dearer borrowing weighs on client capital spending and deal activity, especially in energy-intensive sectors.",
+      "angles": [
+       [
+        "Bank of England",
+        "the aim is to stop energy costs spreading into other prices."
+       ],
+       [
+        "CNBC",
+        "Bailey ties the outlook to progress on settling the conflict."
+       ],
+       [
+        "CPA",
+        "construction PMI fell to 43.6 and sterling weakened despite the hike."
+       ]
+      ],
+      "quote": [
+       "increase Bank Rate by 0.25 percentage points, to 4%",
+       "Bank of England"
+      ],
+      "sources": "Bank of England · CNBC · CPA",
+      "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
+      "pills": []
+     },
+     {
+      "k": "midterms",
+      "h": "Democrats win both chambers in US midterms",
+      "s": "Two years of divided government; investigations into the administration expected.",
+      "facts": "Democrats took the House and Senate, with a few races still being counted. The incoming House leadership is preparing investigations, and Republicans are questioning Trump's grip on the party.",
+      "why": "Divided government makes US policy harder to push through and adds policy risk for clients.",
+      "angles": [],
+      "sources": "Headline aggregators",
+      "url": "https://minitruearchivereal.substack.com/p/daily-headlines-november-8-2026",
+      "pills": [
+       "Low source depth"
+      ]
+     },
+     {
+      "k": "israel",
+      "h": "Herzog asks Eisenkot to form Israel's government",
+      "s": "A setback for Netanyahu, but a coalition looks hard to build.",
+      "facts": "President Herzog gave Gadi Eisenkot, a former army chief and Netanyahu rival, the first chance to build a coalition. His path to a majority looks difficult.",
+      "why": "A change of government could shift Israel's approach to the Iran conflict driving energy prices.",
+      "angles": [],
+      "sources": "Euronews · Newsylist",
+      "url": "https://www.yahoo.com/news/world/articles/latest-news-bulletin-november-8th-110015540.html",
+      "pills": []
+     }
+    ]
+   },
+   {
+    "id": "ai",
+    "name": "AI & tech",
+    "minutes": 3,
+    "items": [
+     {
+      "k": "anthropic",
+      "h": "Anthropic opens its books ahead of a Nasdaq listing",
+      "s": "$17bn quarterly revenue, slowing growth and a swing to an operating loss.",
+      "facts": "An amended prospectus shows $17bn of revenue for the quarter to 30 September, up from $11.6bn, with growth slowing to about 47% and a swing to a $567m operating loss. A listing is likely around mid-November.",
+      "why": "The first listing of a company that does only AI will set the market's price for the sector.",
+      "angles": [
+       [
+        "Weekly AI Brief",
+        "the story is the cost of serving AI at scale."
+       ],
+       [
+        "CNBC",
+        "the story is timing, as voters sour on data centres."
+       ]
+      ],
+      "quote": [
+       "the first pure-play AI company to hit the public market",
+       "CNBC"
+      ],
+      "sources": "CNBC · Weekly AI Brief",
+      "url": "https://cnbc.com/2026/11/07/anthropic-ipo-ai-data-center-backlash.html",
+      "pills": []
+     },
+     {
+      "k": "datacentres",
+      "h": "Data centres hit a political wall, and Google builds anyway",
+      "s": "Voters backed opponents of data centres; Google pledged $17bn in Wyoming.",
+      "facts": "Voters backed candidates who oppose data centres and AI data-centre stocks fell. In the same week Google took over an unfinished Wyoming project and pledged $17bn for it.",
+      "why": "Power, planning and local consent are becoming the main limits on AI growth.",
+      "angles": [],
+      "sources": "CampusX weekly · Malpass",
+      "url": "https://malpass.co/top-ai-stories-2026-11-08/",
+      "pills": []
+     },
+     {
+      "k": "metr",
+      "h": "Independent check: AI is speeding up AI research",
+      "s": "METR finds AI roughly doubled the pace of Anthropic's research.",
+      "facts": "METR spent 11 weeks inside Anthropic and found AI has roughly doubled the pace of its research, while warning that much key evidence was redacted.",
+      "why": "AI that speeds up its own development is the central question in AI regulation.",
+      "angles": [],
+      "sources": "The Neuron · CampusX weekly",
+      "url": "https://campusxblogs.substack.com/p/top-ai-news-of-the-week-36-november",
+      "pills": [
+       "Weekly"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "consulting",
+    "name": "Consulting",
+    "minutes": 2,
+    "items": [
+     {
+      "k": "moorhouse",
+      "h": "Moorhouse buys itself back from Expleo with LDC backing",
+      "s": "PE-backed management buyout of a 220-person transformation firm.",
+      "facts": "The transformation consultancy completed a management buyout backed by LDC, Lloyds Banking Group's private-equity arm, and plans to grow its IP and make acquisitions.",
+      "why": "Private equity keeps buying into mid-sized transformation consultancies, BIP's peer group.",
+      "angles": [],
+      "quote": [
+       "a management buyout of the business",
+       "Consultancy.uk"
+      ],
+      "sources": "Consultancy.uk",
+      "url": "https://www.consultancy.uk/news/46147/moorhouse-secures-investment-from-ldc-to-accelerate-growth",
+      "pills": []
+     },
+     {
+      "k": "oliverwight",
+      "h": "Idea of the day: AI doesn't replace honest planning",
+      "s": "Tools add value only when tied to real needs and human judgement.",
+      "facts": "At Oliver Wight's first conference, the argument was that AI tools only add value when tied to a real business need and built on candid planning.",
+      "why": "A useful frame for AI transformation work: process and behaviours first, then the tool.",
+      "angles": [],
+      "sources": "Consultancy.uk",
+      "url": "https://www.consultancy.uk/news/46135/oliver-wight-conference-2026-insists-that-human-skills-remain-at-the-heart-of-value-driven-enterprises",
+      "pills": [
+       "Insight"
+      ]
+     }
+    ],
+    "quick": "Deloitte names James Brass senior partner for the South East · The MCA opens entries for its 30th awards."
+   },
+   {
+    "id": "law",
+    "name": "Law & regulation",
+    "minutes": 1,
+    "items": [
+     {
+      "k": "robots",
+      "h": "Big AI firms agree one “don't train on my site” signal",
+      "s": "First industry-wide standard for consent over AI training data.",
+      "facts": "Google and Microsoft joined OpenAI and Anthropic in backing a single robots.txt setting that lets websites opt out of AI training; start dates vary into 2027.",
+      "why": "Relevant to IP and AI governance advice.",
+      "angles": [],
+      "sources": "Mezha",
+      "url": "https://mezha.net/eng/news/mezha-e70ac171dc1a4e4ac7cd5351_google_and_microsoft/",
+      "pills": []
+     },
+     {
+      "k": "era",
+      "h": "Employment Rights Act: more provisions now in force",
+      "s": "Employers playing catch-up on new workplace rules.",
+      "facts": "Key parts of the 2025 Act came into force at the end of October, and research suggests many employers need to catch up to avoid breaches.",
+      "why": "HR and workforce programmes will need to change, a likely source of client work.",
+      "angles": [],
+      "sources": "Consultancy.uk",
+      "url": "https://www.consultancy.uk/news/country/united-kingdom",
+      "pills": []
+     }
+    ]
+   }
+  ],
+  "save": {
+   "title": "Bank of England November minutes",
+   "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
+   "why": "How the Middle East conflict feeds into UK prices. About 15 minutes."
+  },
+  "held": "New Zealand election result (final count pending).",
+  "feeds": "Sample: built from web search, not newsletters.",
+  "updated": "06:52"
+ }
+]
