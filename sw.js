@@ -1,5 +1,5 @@
 // Network first, fall back to the saved copy so the brief opens offline.
-const CACHE='mb-v4';const FILES=['./','index.html','editions.json','manifest.json','icon-180.png','icon-512.png'];
+const CACHE='mb-v5';const FILES=['./','index.html','editions.json','manifest.json','icon-180.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim())});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
