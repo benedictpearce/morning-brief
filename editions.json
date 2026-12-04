@@ -1,5 +1,618 @@
 [
  {
+  "id": "2026-12-04",
+  "date": "2026-12-04",
+  "kind": "daily",
+  "minutes": 25,
+  "note": "Built late (evening run). The November US jobs figures were due Friday but were not in the newsletters read.",
+  "inbox": 0,
+  "updated": "19:55",
+  "glance": [
+   [
+    "Jensen Huang",
+    "admitted chips were smuggled into China as senators of both parties tore into him.",
+    "huang-senate"
+   ],
+   [
+    "Hormuz:",
+    "Iran–US fighting is at its most intense since summer; at least 15 ships hit in late November.",
+    "hormuz"
+   ],
+   [
+    "Encryption alarm:",
+    "Big Tech and the NSA urge a rapid post-quantum switch; bitcoin falls to just below $52,000.",
+    "ai-encryption"
+   ],
+   [
+    "OpenAI",
+    "is about 20% behind its revenue target, dragging AI stocks lower.",
+    "openai-revenue"
+   ],
+   [
+    "Climate:",
+    "13 straight days above 2°C as the strongest El Niño since 1950 looks set to last into 2027.",
+    "heat-record"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "world",
+    "name": "World & geopolitics",
+    "minutes": 7,
+    "items": [
+     {
+      "k": "hormuz",
+      "h": "Iran–US fighting around Hormuz hits its most intense level since summer",
+      "s": "Iranian drones and missiles strike ships and US drones; Gulf producers hedge by investing abroad.",
+      "facts": "Iranian drones and missiles hit at least 15 commercial ships in the last two weeks of November, and Iran downed 8 US drones last month. US officials say American forces have been hit harder than the Pentagon has acknowledged.",
+      "story": [
+       "The war with Iran, which began in February, has flared again around the Strait of Hormuz. US officials told the NYT that fighting is at its highest level since the summer, that American forces are taking more damage than the Pentagon has admitted, and that the US is intercepting roughly a dozen drones a day.",
+       "In the second half of November Iran struck at least 15 commercial ships and shot down eight US drones, each worth more than $20 million. American strikes on Iranian launch sites, almost every other day for the past 10 days, have done little to slow the attacks and are straining US weapons stocks. The White House insists supplies are ample. Houthi attacks on Saudi energy sites are also rising.",
+       "The energy picture is shifting too. Reuters' Ron Bousso notes Brent is in the mid-$90s, down from $118 in late October, but Hormuz exports fell in November. Saudi Arabia, the UAE and Iraq have expanded pipelines that bypass the strait, and Gulf producers are buying overseas oil and gas assets as insurance.",
+       "Politically, Trump has wanted out for eight months; Netanyahu is privately pushing for escalation, while Trump told Axios Israel should avoid major combat until it has a stable government."
+      ],
+      "takeaways": [
+       "Fighting near Hormuz is the heaviest since the summer, per US officials.",
+       "At least 15 commercial ships were hit in late November; 8 US drones (over $20 million each) were downed last month.",
+       "US strikes on launch sites have not slowed Iranian attacks and are draining munitions.",
+       "Brent sits in the mid-$90s, down from $118 in late October, as Gulf states build bypass pipelines and overseas hedges.",
+       "Trump wants out; Netanyahu is lobbying for escalation."
+      ],
+      "quote": [
+       "more than enough munitions, ammo and stockpiles",
+       "NYT"
+      ],
+      "why": "A long, grinding Gulf conflict keeps energy, shipping and insurance costs volatile into 2027 planning cycles.",
+      "angles": [
+       [
+        "NYT",
+        "the military strain and US casualties being underplayed."
+       ],
+       [
+        "Reuters",
+        "Gulf producers treating overseas deals as an expensive war hedge."
+       ]
+      ],
+      "sources": "NYT · Reuters",
+      "url": "https://www.reuters.com/commentary/reuters-open-interest/gulf-energy-giants-head-overseas-hedge-iran-war-risks-2026-12-03/",
+      "pills": []
+     },
+     {
+      "k": "russia-kaliningrad",
+      "h": "Moscow cites a disputed UK–France call to threaten the West over Kaliningrad",
+      "s": "Kremlin talks nuclear war over a call London and Paris say never happened; Russia builds up near Finland.",
+      "facts": "Russia accused Britain and France of plotting to seize Kaliningrad, citing an apparently fabricated transcript of a Macron–Burnham call. Separately Rubio told NATO diplomats Russia is not serious about peace, and five staff died in a fire at a Russian nuclear-weapons research centre.",
+      "story": [
+       "Russia has accused the UK and France of planning to take over Kaliningrad, its Baltic exclave, pointing to what appears to be a made-up transcript of a call between Emmanuel Macron and British Prime Minister Andy Burnham. Both governments say the call did not take place. Kremlin spokesman Dmitry Peskov went further, accusing the leaders of preparing for nuclear war and hinting that any siege of Kaliningrad would trigger Russia's nuclear arsenal.",
+       "Analysts quoted by the NYT and WSJ read it as an influence operation meant to weaken Western backing for Ukraine and rally Russians at home. It lands as Reuters reports Russia rapidly expanding military sites along NATO's northeastern flank near Finland.",
+       "Behind closed doors, Secretary of State Marco Rubio told NATO foreign ministers that Moscow is not serious about a peace deal, a view at odds with Trump envoys Steve Witkoff and Jared Kushner. Meanwhile five workers died in a fire during an unspecified serious incident at Russia's Sarov nuclear-weapons research centre, and a Russian drone strike damaged Kyiv's opera house."
+      ],
+      "takeaways": [
+       "Russia cites a call between Macron and Burnham that both governments deny ever happened.",
+       "Peskov linked any siege of Kaliningrad to possible nuclear use.",
+       "Russia is expanding military sites near Finland on NATO's northeastern flank.",
+       "Rubio told NATO Russia is not serious about peace, diverging from Trump's envoys.",
+       "Five died in a fire at the Sarov nuclear-weapons research centre."
+      ],
+      "quote": [
+       "has all the hallmarks of a state-sponsored disinformation campaign",
+       "NYT"
+      ],
+      "why": "Escalating Russian rhetoric toward the UK raises defence-spending and security-of-supply questions for British clients.",
+      "angles": [
+       [
+        "WSJ",
+        "the threat itself and the denial from London and Paris."
+       ],
+       [
+        "NYT",
+        "the disinformation playbook behind it."
+       ]
+      ],
+      "sources": "WSJ · NYT · Reuters",
+      "url": "https://www.wsj.com/world/russia/moscow-threatens-the-west-over-a-call-the-u-k-and-france-say-didnt-happen-2fdfb24c",
+      "pills": []
+     },
+     {
+      "k": "netanyahu-ouster",
+      "h": "Netanyahu on the brink as Eisenkot works to form a government",
+      "s": "After losing his majority in October, Netanyahu's fate may rest with two elderly rabbis and an ultra-Orthodox party.",
+      "facts": "Netanyahu's coalition lost its majority in the Oct. 27 election. Rival Gadi Eisenkot is trying to assemble a governing coalition, and an ultra-Orthodox party guided by two rabbis in their nineties may decide the outcome.",
+      "story": [
+       "Israel's long-serving prime minister is close to losing power. His coalition fell short of a majority in the October 27 election, and opposition figure Gadi Eisenkot, a former military chief of staff, is now working to put together a government that would replace him.",
+       "The NYT reports that the deciding votes may come from an ultra-Orthodox party whose direction is set by two rabbis in their nineties. Their choice could determine whether Netanyahu stays on in a caretaker role or is replaced outright.",
+       "The timing matters well beyond Israel. Netanyahu is pressing Washington to escalate against Iran, while Trump has said Israel should not launch major combat until it has a stable government. A new coalition could change Israel's posture on the Gulf war and on Gaza."
+      ],
+      "takeaways": [
+       "Netanyahu lost his majority in the October 27 election.",
+       "Gadi Eisenkot is trying to form a replacement government.",
+       "An ultra-Orthodox party steered by two nonagenarian rabbis may be the kingmaker.",
+       "Trump wants a stable Israeli government before any major new combat."
+      ],
+      "quote": [
+       "Netanyahu is, after all, only the stopgap prime minister now.",
+       "NYT"
+      ],
+      "why": "A change of government in Israel would reshape the risk outlook for the wider Gulf conflict.",
+      "sources": "NYT",
+      "pills": []
+     },
+     {
+      "k": "us-politics",
+      "h": "Congress forces out the Epstein files as Trump's political capital drains",
+      "s": "Epstein disclosure bill passes 419-4; Trump's super PAC spent $471 million in losing midterms.",
+      "facts": "The House passed the Epstein records bill 419-4 and the Senate cleared it by unanimous consent; the White House has not said whether Trump will sign it. MAGA Inc. spent $471 million, nearly all its cash, and Democrats have now won 260 House seats.",
+      "story": [
+       "Congress has sent Trump a bill to pry loose more of the Justice Department's Epstein records. It passed the House 419-4 and the Senate by unanimous consent after Republicans defied their leaders to force a vote. The bill lets survivors and state prosecutors sue the department over withheld or redacted files and gives lawmakers a route to unredacted copies. The DOJ called it deeply flawed, and the White House has not said whether Trump will sign.",
+       "The vote is one sign of a president entering his lame-duck phase. Trump's super PAC, MAGA Inc., burned through $471 million in the midterms and had just $3.5 million left in late November. Democrats clinched their 260th House seat, and they take the Senate in January.",
+       "Trump has called re-elected Democratic leader Chuck Schumer about possible deals on health care and immigration. Democrats say they are united on reversing Medicaid and food-aid cuts and restoring health subsidies, while JD Vance is leaning into economic populism ahead of a possible 2028 run."
+      ],
+      "takeaways": [
+       "Epstein files bill passed 419-4 in the House and unanimously in the Senate.",
+       "Survivors and state prosecutors could sue the DOJ over withheld records.",
+       "MAGA Inc. spent $471 million and had $3.5 million left.",
+       "Democrats hold 260 House seats and take the Senate in January.",
+       "Trump has opened talks with Schumer on health care and immigration."
+      ],
+      "quote": [
+       "deeply flawed",
+       "WSJ"
+      ],
+      "why": "A divided, weaker Washington means more gridlock on regulation and budgets in 2027.",
+      "angles": [
+       [
+        "WSJ",
+        "Democrats rallying around economic populism."
+       ],
+       [
+        "NYT",
+        "Trump's fading grip and the cost of the midterm loss."
+       ]
+      ],
+      "sources": "WSJ · NYT",
+      "url": "https://www.wsj.com/politics/policy/house-passes-bill-promising-more-access-to-epstein-files-2932cc39",
+      "pills": []
+     },
+     {
+      "k": "us-economy",
+      "h": "Fed expected to raise rates next week as US jobs data lands",
+      "s": "A strong November payrolls number could revive talk of a half-point hike; workers' income share falls below 50%.",
+      "facts": "The Fed is expected to raise rates next week despite Trump's push for cheaper money; economists forecast about 90,000 November jobs. Commerce data show pay and benefits fell below half of US gross domestic income in Q3.",
+      "story": [
+       "The Federal Reserve is widely expected to raise interest rates at next week's meeting, even as Trump presses for lower borrowing costs. The November jobs report was due on Friday, with analysts forecasting around 90,000 new jobs after a strong October; DealBook notes a hot number could bring back talk of a half-point increase. Trump said Fed chair Kevin Warsh had called him to praise the economy.",
+       "Markets are already pricing tighter money. The 10-year Treasury yield stood at 5.08 on Friday morning, and Wall Street brokerages now expect further hikes in 2027 as inflation persists.",
+       "Underneath, the labour market is changing shape. The WSJ reports that wages and benefits made up less than half of US gross domestic income in the third quarter, putting 2026 on course to be the first year since 1929 below that line. The NYT says the US population may shrink this year for the first time on record, and the labour force fell sharply in the first half, linked to immigration policy."
+      ],
+      "takeaways": [
+       "A Fed rate rise is expected next week.",
+       "November payrolls were forecast at about 90,000.",
+       "The 10-year Treasury yield is around 5.08.",
+       "Workers' share of US income fell below 50% in Q3, a first since 1929 on an annual basis if it holds.",
+       "The US population may shrink this year for the first recorded time."
+      ],
+      "quote": [
+       "less than half of the income",
+       "WSJ"
+      ],
+      "why": "Rising US rates alongside a shrinking labour pool squeeze client margins and push automation business cases.",
+      "sources": "NYT · WSJ · Reuters",
+      "url": "https://www.reuters.com/world/us/slower-pace-us-job-growth-anticipated-november-after-octobers-surge-2026-12-04/",
+      "pills": []
+     }
+    ],
+    "quick": "Houthis keep hitting Saudi energy sites · Norway's ruling party ousts the Nobel Peace Prize committee chair · Hezbollah supporters clash with Beirut police over disarmament · Iran-linked hackers stole US inmate data and sent bomb threats to jails (Reuters) · US G-20 at Trump's Doral club later this month · UK committee rules against round-the-clock publicly funded security for Prince Harry."
+   },
+   {
+    "id": "ai",
+    "name": "AI & tech",
+    "minutes": 6,
+    "items": [
+     {
+      "k": "huang-senate",
+      "h": "Senators of both parties savage Jensen Huang at first public hearing",
+      "s": "Nvidia's CEO concedes chips were smuggled into China and faces more hearings and a possible board subpoena.",
+      "facts": "In a roughly three-hour Senate Banking hearing on Dec 3, Huang admitted Nvidia chips reached China despite export controls, blamed other companies, and said lawyers advised him not to disclose his affair with Alice Huang. The committee voted to subpoena Commerce Secretary Howard Lutnick and is discussing subpoenaing Nvidia's board.",
+      "story": [
+       "Jensen Huang's first on-camera testimony since the Nvidia scandal broke went badly. Over about three hours, Republican and Democratic members of the Senate Banking Committee pressed him on his affair with Alice Huang, a former Megaspeed executive whom US officials link to Chinese intelligence, and on how Nvidia chips reached China.",
+       "Huang conceded for the first time that chips had been smuggled into China, while blaming other companies and insisting Nvidia follows export rules. He said the relationship ran from late 2024 into early this year, continued after Megaspeed was put on a no-sell list, and went undisclosed on his security-clearance forms on legal advice. He also acknowledged an affair with a direct report, Kimberly Powell, which he said was why he resigned. Lawmakers had already flagged contradictions between his closed-door House testimony and that of general counsel Tim Teter.",
+       "It is not over. Sen. John Kennedy wants him back, chair Tim Scott is discussing a subpoena of Nvidia's board, and the committee voted to subpoena Howard Lutnick, who is due to testify publicly on Dec 17. Trump told the NYT Republicans should feel free to investigate and that he could change his mind about Huang, whom he had helped reinstate."
+      ],
+      "takeaways": [
+       "Huang admitted Nvidia chips were smuggled into China but blamed other firms.",
+       "He said lawyers told him he did not need to disclose the Alice Huang affair despite his clearance.",
+       "Senators are discussing a subpoena of Nvidia's board; Lutnick testifies on Dec 17.",
+       "Trump has signalled his support for Huang is conditional.",
+       "Analysts point to customers building their own chips as a longer-term headwind."
+      ],
+      "quote": [
+       "You can be part of the cleanup crew or the cover-up crew.",
+       "NYT"
+      ],
+      "why": "A governance crisis at the AI economy's key supplier is a live case study in board oversight and key-person risk.",
+      "angles": [
+       [
+        "WSJ",
+        "the board's reinstatement of Huang left it in the worst of all worlds."
+       ],
+       [
+        "NYT DealBook",
+        "Huang as a bipartisan target, with Nvidia's moat also under pressure."
+       ],
+       [
+        "Economist",
+        "fresh doubts about export compliance and Nvidia's closeness to the administration."
+       ]
+      ],
+      "sources": "Reuters · NYT · WSJ · Economist",
+      "url": "https://www.reuters.com/world/china/us-senators-grill-nvidia-ceo-jensen-huang-over-china-first-public-hearing-2026-12-03/",
+      "pills": []
+     },
+     {
+      "k": "ai-encryption",
+      "h": "Big Tech and the NSA urge urgent encryption upgrades, sinking crypto",
+      "s": "AI-driven code-breaking fears push bitcoin to just below $52,000 and lift cybersecurity stocks.",
+      "facts": "Anthropic, Apple, Google, OpenAI, Cloudflare and others backed an NSA call for organisations to move to post-quantum cryptography as soon as possible. Bitcoin fell more than 10% to just below $52,000 and total crypto value dropped below $2 trillion.",
+      "story": [
+       "An unusual coalition of tech companies has joined the US National Security Agency in telling organisations to switch to stronger, post-quantum encryption without delay. The alarm began with Anthropic, which said on Monday that an unreleased Claude model had found a theoretical weakness that could expose some next-generation encryption to powerful quantum computers. Amazon, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle publicly backed the push.",
+       "Markets reacted fast. Bitcoin fell more than 10% on Thursday to just below $52,000, near a two-year low, and the crypto market's total value slid under $2 trillion. Strategy dropped more than 15%, and Coinbase's CEO declared a 'Code Red' on post-quantum protection. Cybersecurity names such as CrowdStrike, Palo Alto Networks and F5, plus quantum-computing stocks, rallied.",
+       "Experts urged calm: analysts estimate about a third of crypto is exposed, but exploitation could be years away, and Reuters reports specialists recommending action rather than panic. Governments and central banks are now drafting upgrade plans, and Spain and Portugal are looking at quantum-proof payments encryption."
+      ],
+      "takeaways": [
+       "Major AI and cloud firms backed an NSA call for immediate post-quantum migration.",
+       "Anthropic first flagged the issue after an unreleased model found a theoretical flaw.",
+       "Bitcoin fell over 10% to just below $52,000; crypto market value dropped under $2 trillion.",
+       "Cybersecurity and quantum stocks rose.",
+       "Experts say real-world exploitation may be years off."
+      ],
+      "quote": [
+       "Do not ignore this. Do not underestimate it.",
+       "Reuters"
+      ],
+      "why": "Every client with long-lived sensitive data now needs a cryptography migration plan; a sizeable advisory opportunity.",
+      "angles": [
+       [
+        "WSJ",
+        "a markets story: AI threatening to swallow the crypto trade."
+       ],
+       [
+        "NYT",
+        "adds experts tempering the alarm."
+       ]
+      ],
+      "sources": "Reuters · WSJ · NYT · Economist",
+      "url": "https://www.reuters.com/business/retail-consumer/us-tech-companies-tell-organizations-migrate-advanced-encryption-as-soon-2026-12-03/",
+      "pills": []
+     },
+     {
+      "k": "openai-revenue",
+      "h": "OpenAI misses its own revenue target, hitting AI stocks",
+      "s": "Annualised revenue of $50 billion is about 20% below plan; investors rotate into consumer staples.",
+      "facts": "The WSJ reports OpenAI's annualised revenue reached $50 billion at the end of November, roughly 20% short of its internal target, partly due to weak uptake of its latest model. Nasdaq 100 futures fell 1.80% on Friday morning.",
+      "story": [
+       "OpenAI is running behind its own sales plan as it eyes a possible stock-market listing. According to a WSJ exclusive, its annualised revenue reached $50 billion at the end of November, about a fifth below target, with disappointing adoption of its newest model among the causes.",
+       "The news hit the whole AI supply chain on Friday morning. Nasdaq 100 futures fell 1.80% and S&P futures 0.61%, with Nvidia, AMD, Micron, Intel and Sandisk lower alongside neocloud operators CoreWeave and Nebius and hyperscalers, especially Oracle, which signed a $300 billion data-centre deal with OpenAI last year. British data-centre company Nscale has reportedly pushed its IPO to the first quarter of 2027.",
+       "Money is moving to defensive names. WSJ's Spencer Jakab notes consumer staples have beaten the Nasdaq-100 by 24 percentage points since October. He warns that such a rally can precede a slowdown, and that staples like Costco now trade at far richer multiples than in 2000."
+      ],
+      "takeaways": [
+       "OpenAI's annualised revenue is $50 billion, about 20% under its internal goal.",
+       "AI chip, cloud and data-centre stocks fell premarket; Oracle is especially exposed.",
+       "Nscale reportedly delayed its IPO to Q1 2027.",
+       "Staples have beaten the Nasdaq-100 by 24 points since October."
+      ],
+      "quote": [
+       "That has negative implications for a web of companies, and even for direct competitors.",
+       "WSJ"
+      ],
+      "why": "If frontier-model revenue lags, AI capex plans and vendor valuations clients rely on get re-examined.",
+      "sources": "WSJ · NYT",
+      "url": "https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56",
+      "pills": []
+     }
+    ],
+    "quick": "NYT shuts its APIs to protect content from unauthorised use (Reuters) · SK Hynix drops a $45 billion New York chip plant, sources say · New US chip curbs tighten bank scrutiny of Asia AI data-centre financing · Chinese AI firms pause IPO plans · DeepSeek limits open-source releases · EU accuses Meta over AI scams · Bill Gates urges lawmakers to require frontier labs to share safety tests."
+   },
+   {
+    "id": "consulting",
+    "name": "Consulting & business",
+    "minutes": 5,
+    "items": [
+     {
+      "k": "mck-ai-value",
+      "h": "McKinsey: the few winning with AI pick problems and redesign roles",
+      "s": "From its Media Day and AWS re:Invent: most AI spending still isn't paying back.",
+      "facts": "McKinsey leaders argue that heavy AI spending rarely produces returns, and that the few successful firms choose specific problems and redesign jobs around AI. A related piece says only a few software teams see real impact unless the whole product-development system is redesigned.",
+      "story": [
+       "McKinsey used its Media Day and an AWS re:Invent tie-in to push one message: spending on AI is not the same as getting value from it. Its leaders say the minority of companies seeing returns are disciplined about which problems they attack and are rebuilding roles and workflows rather than bolting tools onto old processes.",
+       "In a conversation with AWS vice-president Greg Pearson, Liz Hilton Segel draws out four lessons: tie AI to business goals, build the data foundations, redesign workflows, and invest in change management. A companion article on software teams argues the gains come from redesigning the entire product-development system, not from adding coding copilots.",
+       "The firm also points readers to its State of AI 2026 report, framed around the road to ROI, and to MGI work on the workforce in motion."
+      ],
+      "takeaways": [
+       "Most companies spending on AI are not yet seeing returns.",
+       "Winners choose specific problems and redesign roles around them.",
+       "Four lessons: business alignment, data foundations, workflow redesign, change management.",
+       "Software gains need a redesign of the whole product-development system."
+      ],
+      "quote": [
+       "Companies are pouring money into AI, but few see returns.",
+       "McKinsey"
+      ],
+      "why": "A ready framing for client AI conversations: shift from tools and pilots to problem selection and operating-model redesign.",
+      "sources": "McKinsey",
+      "url": "https://email.mckinsey.com/featured-insights/what-it-really-takes-to-get-value-from-ai-highlights-from-mckinsey-media-day",
+      "pills": [
+       "Insight"
+      ]
+     },
+     {
+      "k": "bcg-cio-ai",
+      "h": "BCG: AI fails when it is run as an IT project",
+      "s": "CIOs add value by working with business leaders and learning to track what AI really costs.",
+      "facts": "BCG argues CIOs create AI value when they lean in, build management and finance skills and collaborate with functional leaders. Companion pieces say leaders cannot prioritise use cases without understanding AI's costs.",
+      "story": [
+       "BCG's weekly recap leads with a warning for technology chiefs: AI programmes stall when they are treated as IT projects. The firm says CIOs who deliver value step beyond infrastructure, build management and financial skills, and work hand in hand with the heads of business functions.",
+       "Two companion pieces sharpen the point. One argues that scaling AI depends on a clear view of its full cost, without which leaders cannot decide which use cases to fund. The other describes 'AI-first' CIOs who partner with the rest of the C-suite to shorten delivery cycles.",
+       "The same recap covers energy security in Asia-Pacific after the Hormuz crisis, coalition pledges at COP31 and a roughly $200bn water-resilience opportunity in Africa."
+      ],
+      "takeaways": [
+       "AI transformations led purely by IT tend to fail.",
+       "CIOs need management and finance skills, not just technical depth.",
+       "Knowing AI's true cost is a precondition for choosing use cases.",
+       "AI-first CIOs work closely with other executives to speed delivery."
+      ],
+      "quote": [
+       "AI transformations fail when they are primarily IT projects.",
+       "BCG"
+      ],
+      "why": "Useful for structuring AI governance work: who owns value, who owns cost.",
+      "sources": "BCG",
+      "pills": [
+       "Weekly"
+      ]
+     },
+     {
+      "k": "mck-compute-value",
+      "h": "McKinsey: up to $68 billion of value hiding in existing compute",
+      "s": "QuantumBlack argues better use of current computing capacity can make more AI use cases pay.",
+      "facts": "McKinsey's Weekend Read asks whether $68 billion in economic value could be unlocked from computing power companies already own. It pairs this with pieces on using AI agents to spot supply-chain disruption and on using cash optimisation to fund AI.",
+      "story": [
+       "Rather than buying more chips, McKinsey's QuantumBlack team argues firms can squeeze far more from the computing capacity they already have, potentially worth $68 billion in economic value. Better utilisation, it says, could make AI viable for demanding uses such as real-time manufacturing control and portable medical diagnostics.",
+       "The same Weekend Read features a piece co-authored by Bob Sternfels on agentic supply chains: using AI agents to find a company's biggest vulnerabilities and prepare for shocks without stockpiling or raising costs across the board. Another article urges manufacturers to free up working capital with AI so that early projects fund the next wave.",
+       "A UK case study describes infrastructure-services group M Group achieving a 16 percent productivity gain in 18 months from a platform-led operating model."
+      ],
+      "takeaways": [
+       "McKinsey sizes the prize from better compute use at up to $68 billion.",
+       "AI agents can map supply-chain weak points without costly stockpiles.",
+       "Cash optimisation can let AI pay for further AI investment.",
+       "M Group saw a 16 percent productivity gain in 18 months."
+      ],
+      "quote": [
+       "What if another $68 billion in economic value is hiding",
+       "McKinsey"
+      ],
+      "why": "With compute scarce and expensive, utilisation is an underused lever in AI cost cases.",
+      "sources": "McKinsey",
+      "url": "https://email.mckinsey.com/capabilities/quantumblack/our-insights/fixing-the-ai-bottleneck-get-more-value-from-the-compute-you-already-have",
+      "pills": [
+       "Weekly"
+      ]
+     },
+     {
+      "k": "mck-uk-growth",
+      "h": "McKinsey Global Institute sets out a UK growth blueprint",
+      "s": "After years of stagnation, MGI says investment can renew Britain's economic dynamism.",
+      "facts": "MGI's new UK report argues the country can escape stagnation through investment. It is published alongside pieces on the next decade for UK banking and on reshaping Britain's balance sheet.",
+      "story": [
+       "The McKinsey Global Institute has published a blueprint for the UK's next phase of growth. Its central claim is that, after a long period of weak growth, Britain has a chance to restore economic dynamism if it raises investment.",
+       "The report is part of a UK series that also looks at how banking will be redefined over the next decade and at reworking the national balance sheet to support growth and prosperity. The email gives no headline figures, so the detail is in the full report.",
+       "For UK-focused advisers it is a timely reference as the government and businesses plan capital spending into 2027."
+      ],
+      "takeaways": [
+       "MGI argues investment is the route out of UK stagnation.",
+       "Companion reports cover UK banking and the national balance sheet.",
+       "No figures were given in the email; see the report for sizing."
+      ],
+      "quote": [
+       "Turn stagnation into growth",
+       "McKinsey"
+      ],
+      "why": "A citable source for UK clients' investment cases and public-sector growth work.",
+      "sources": "McKinsey",
+      "url": "https://email.mckinsey.com/uk/our-insights/a-blueprint-for-the-united-kingdoms-next-era-of-growth",
+      "pills": [
+       "Low source depth"
+      ]
+     }
+    ],
+    "quick": "McKinsey QuantumBlack explains the 'agentic factory' for financial services · Bain: climate shocks shift value to companies that prepared (analysis of nearly 150,000 assets) · BCG: Hormuz crisis makes security of supply Asia-Pacific's new energy priority."
+   },
+   {
+    "id": "law",
+    "name": "Law",
+    "minutes": 4,
+    "items": [
+     {
+      "k": "scotus-ar15",
+      "h": "Supreme Court looks set to strike down AR-15 bans, with Barrett holding the key",
+      "s": "Justices sounded sceptical of Connecticut and Cook County bans but hinted states could still regulate heavily.",
+      "facts": "The Court heard challenges on Dec 2 to bans in Connecticut and Cook County, Illinois, which lower courts upheld. A ruling, expected by end of June, could affect laws in 11 states and DC.",
+      "story": [
+       "The US Supreme Court heard a two-hour argument on Wednesday over whether bans on AR-15-style rifles in Connecticut and Cook County, Illinois, breach the Second Amendment. Reuters says the conservative majority sounded ready to strike them down, a result that could upend similar laws in 11 states and Washington, DC.",
+       "The case builds on Heller, the 2008 handgun ruling written by Justice Scalia. Justice Amy Coney Barrett, his former clerk, asked around 18 questions and is widely seen as the controlling vote. She asked how semi-automatic rifles could be treated differently from handguns already protected, yet also signalled that states might license, tax or restrict where such guns are carried. Chief Justice Roberts questioned whether popularity alone guarantees protection.",
+       "The Trump administration, through Solicitor General D. John Sauer, sided with the challengers; Elizabeth Prelogar defended Connecticut, whose ban followed the 2012 Sandy Hook shooting. A decision is due by the end of June."
+      ],
+      "takeaways": [
+       "The Court appears inclined to strike down categorical AR-15 bans.",
+       "Justice Barrett is seen as the decisive vote.",
+       "She hinted states could still regulate such guns heavily.",
+       "Laws in 11 states and DC could be affected; a ruling is due by end of June."
+      ],
+      "quote": [
+       "You could maybe regulate the heck out of it",
+       "NYT"
+      ],
+      "why": "Shows how a narrow ruling can still leave room for regulation: a pattern relevant to many compliance briefs.",
+      "angles": [
+       [
+        "Reuters",
+        "the Court looks ready to strike the bans."
+       ],
+       [
+        "WSJ",
+        "the justices seemed hesitant and neither Roberts nor Barrett backed outright bans."
+       ]
+      ],
+      "sources": "Reuters · NYT · WSJ",
+      "url": "https://www.reuters.com/legal/government/us-supreme-court-assault-weapons-case-justice-scalias-legacy-endures-2026-12-03/",
+      "pills": []
+     },
+     {
+      "k": "law-ai-pricing",
+      "h": "Linklaters plans to price half its work on fixed fees as AI spreads",
+      "s": "The magic circle firm moves away from the billable hour; Simpson Thacher commits a million hours to AI.",
+      "facts": "Linklaters aims for at least half its legal work to be on fixed fees within five years, as it uses more AI. Simpson Thacher expects to devote more than one million lawyer hours to AI development over five years.",
+      "story": [
+       "Linklaters intends to move at least half of its legal work onto fixed-fee pricing within five years, The Lawyer reports, as it steps back from the billable hour and puts more AI into how it delivers advice.",
+       "It is not alone in reshaping around AI. Reuters reports Simpson Thacher expects to spend more than one million lawyer hours on AI development over the next five years. On the client side, an in-house counsel interviewed by The Lawyer describes using AI tools to run a five-person legal team, and asks whether external bills should fall when AI does the work.",
+       "The pressure points are obvious: if AI cuts hours, hourly billing cuts revenue, so firms want to capture efficiency as margin through fixed prices."
+      ],
+      "takeaways": [
+       "Linklaters targets fixed fees for at least half its work within five years.",
+       "The aim is to move away from billable hours and use more AI.",
+       "Simpson Thacher plans over one million lawyer hours on AI development.",
+       "In-house teams are questioning whether AI should lower legal bills."
+      ],
+      "quote": [
+       "The revolution begins",
+       "The Lawyer"
+      ],
+      "why": "A bellwether for professional-services pricing, including consulting: AI shifts value from hours to outcomes.",
+      "sources": "The Lawyer · Reuters",
+      "pills": [
+       "Low source depth"
+      ]
+     },
+     {
+      "k": "weil-fallout",
+      "h": "Weil's break-up reshapes Big Law in Europe",
+      "s": "Milbank takes Weil's Paris office as lawyers scatter after the dissolution vote.",
+      "facts": "Milbank's takeover of Weil's Paris office makes it a major US presence in Europe overnight. More Weil lawyers have found new firms since the dissolution vote, and Sidley may inherit Weil's €3bn Advent deal work.",
+      "story": [
+       "The collapse of Weil, Gotshal & Manges continues to reshuffle the legal market. Milbank has taken over Weil's Paris office, which The Lawyer says turns it into one of the most important US firms in Europe and a new rival to Latham.",
+       "Reuters reports more Weil lawyers finding new homes following the partnership's dissolution vote. The Lawyer's data show that more than a quarter of Weil's global partners had joined in the past three years, a late hiring spree that now looks costly.",
+       "Client work is moving too: Sidley Austin may take over Weil's role on Advent's €3bn sale of an Italian food group to CVC, a deal that has hit trouble and could turn into a dispute."
+      ],
+      "takeaways": [
+       "Milbank has absorbed Weil's Paris office.",
+       "Over a quarter of Weil's partners joined in the past three years.",
+       "Weil lawyers are moving to other firms after the dissolution vote.",
+       "Sidley may inherit Weil's €3bn Advent deal, now in difficulty."
+      ],
+      "quote": [
+       "Milbank has suddenly become Latham’s biggest challenger",
+       "The Lawyer"
+      ],
+      "why": "A live example of how quickly talent and client relationships move when a professional-services partnership fails.",
+      "sources": "The Lawyer · Reuters",
+      "url": "https://www.reuters.com/legal/legalindustry/more-weil-gotshal-lawyers-find-new-firms-after-dissolution-vote-2026-12-01/",
+      "pills": []
+     }
+    ],
+    "quick": "Apple wins its UK Supreme Court appeal against Optis over a $502m FRAND rate; case goes back to the High Court · ABA and Texas bar take websites down after AI-powered cyberattacks · Trump reaches 300 judicial appointments · Freshfields publishes trainee retention; Linklaters yet to report · Ashurst Perkins Coie names 48 promotions · Amal Clooney joins Foley Hoag."
+   },
+   {
+    "id": "climate",
+    "name": "Climate & energy",
+    "minutes": 3,
+    "items": [
+     {
+      "k": "heat-record",
+      "h": "Earth tops 2°C of warming for 13 days in a row as El Niño intensifies",
+      "s": "The 13 most abnormally warm days since 1940 are the last 13; the WMO sees El Niño lasting into 2027.",
+      "facts": "Global temperatures ran more than 2°C above pre-industrial levels for 13 consecutive days, versus just two such days before November. The WMO gives a near-100% chance the strongest El Niño since 1950 persists through March 2027.",
+      "story": [
+       "Global average temperatures have now spent 13 straight days more than 2°C above pre-industrial levels. Before November that threshold had been crossed on only two days in the record. The NYT notes that of 31,747 days measured since 1940, the 13 most abnormally warm are the most recent 13, driven by long-term warming of about 1.4°C, a strong El Niño and an Arctic heat wave.",
+       "The El Niño is the strongest since modern records began in 1950, and the World Meteorological Organization sees a near-100% chance it lasts through March 2027. A normal event adds about 0.2°C; this one could add 0.3 to 0.4°C, putting 2027 at around 1.7 to 1.8°C. Reuters says it could push an additional 49 million people into acute food insecurity by end-2027, and emergencies have already been declared from Peru and Ecuador to Pacific islands.",
+       "A Reuters investigation of more than 1,000 fires shows how 'heat storms' are fuelling wildfires that create their own weather systems."
+      ],
+      "takeaways": [
+       "13 consecutive days above 2°C, the warmest anomalies on record.",
+       "El Niño is the strongest since 1950 and is likely to last into March 2027.",
+       "2027 could run 1.7–1.8°C above pre-industrial.",
+       "Up to 49 million more people may face acute food insecurity.",
+       "Fire-driven storms are spreading to new regions."
+      ],
+      "quote": [
+       "Pyrocumulonimbus clouds can spark lightning and tornadoes.",
+       "Reuters"
+      ],
+      "why": "Physical climate risk is moving from scenario to near-term operating risk for supply chains and insurance.",
+      "angles": [
+       [
+        "NYT",
+        "the 2°C line and tipping-point risk."
+       ],
+       [
+        "Reuters",
+        "humanitarian and wildfire consequences."
+       ]
+      ],
+      "sources": "NYT · Reuters",
+      "url": "https://www.reuters.com/business/environment/supersized-el-nino-persist-into-2027-prolonging-extreme-weather-risk-wmo-says-2026-12-03/",
+      "pills": []
+     },
+     {
+      "k": "us-permitting",
+      "h": "US permitting overhaul becomes law, and data centres will pay more for the grid",
+      "s": "The bipartisan bill speeds energy approvals and makes big data centres fund transmission upgrades.",
+      "facts": "The Bipartisan American Affordability and Jobs Act passed the House 249-176 and Trump signed it. It sets two-year targets for major environmental reviews, a 150-day window for many court appeals and makes large data centres help pay for grid upgrades.",
+      "story": [
+       "Trump has signed the Bipartisan American Affordability and Jobs Act, the outcome of a four-year push to speed approvals for power plants, transmission lines and data centres. It cleared the House 249-176. The law sets a two-year target for major environmental reviews, coordinates agency sign-offs, adds decision deadlines, limits when permits can be revoked, and allows 150 days for many legal challenges.",
+       "It also requires large data centres to contribute to the grid upgrades they need. Grid Strategies estimates they could pay an extra $35 billion over 10 years for transmission, on top of $20 billion under current rules, and around 15 states are working on their own measures to stop households subsidising the AI build-out. Michigan, for example, has approved 19- and 20-year contracts with minimum bills and steep exit fees.",
+       "The coalition behind it is fraying: clean-energy developers welcomed faster approvals, while environmental and Tribal groups say protections were weakened, and Democrats are now trying to rebuild those ties."
+      ],
+      "takeaways": [
+       "The permitting law passed the House 249-176 and has been signed.",
+       "It targets two-year reviews and limits court challenges to 150 days in many cases.",
+       "Data centres could pay about $35 billion extra for transmission over 10 years.",
+       "Around 15 states are acting to shield households from AI-driven grid costs.",
+       "Environmental and Tribal groups oppose parts of the law."
+      ],
+      "quote": [
+       "We feel betrayed.",
+       "NYT"
+      ],
+      "why": "Faster permits plus cost-reflective grid charges change the economics of data-centre siting and energy projects.",
+      "angles": [
+       [
+        "Reuters",
+        "the scope of the reforms and the political rift."
+       ],
+       [
+        "WSJ",
+        "who pays for the grid behind AI."
+       ],
+       [
+        "NYT",
+        "Tribal groups' sense of betrayal."
+       ]
+      ],
+      "sources": "Reuters · WSJ · NYT",
+      "url": "https://www.reuters.com/legal/litigation/us-house-vote-sweeping-energy-infrastructure-permitting-bill-2026-12-01/",
+      "pills": []
+     }
+    ],
+    "quick": "Carney says Canada will not meet Trudeau-era climate targets · IMO shipping net-zero plan delayed again · COP31: 75+ countries pledge electricity at 35% of final energy use by 2035 (BCG)."
+   }
+  ],
+  "save": {
+   "title": "How heat storms fuel apocalypse fires (Reuters special report)",
+   "url": "https://www.reuters.com/investigates/special-report/climate-heatstorms-pyrocb/",
+   "why": "A deep, data-led look at how extreme heat turns wildfires into self-sustaining storm systems."
+  },
+  "held": "Warren Buffett's death: Berkshire braces for activists (WSJ, DealBook) · Tesla–SpaceX merger talks; no deal yet, says Tesla's chair · Databricks in talks at a $232 billion valuation · Hershey buys Built for $2.8 billion · UniCredit forces a Commerzbank vote on Feb 4 · EU public banks plan €500 million in defence-infrastructure funds · Saudi Arabia expects its economy to shrink 2.1% this year.",
+  "feeds": "Read: Reuters (Daily Briefing, Technology, Global Investor, Daily & Afternoon Docket, Sustainable Switch, Power Up, One Essential Read) · NYT (Today's Headlines, The Morning, DealBook, On Tech, The Docket, Climate Forward) · WSJ (What's News, 10-Point, CEO Brief, Markets A.M., Climate & Energy) · Economist (Today, This Week) · The Lawyer · McKinsey · BCG · Bain. No expected daily missing. Skipped promos from WSJ and The Economist. Older backlog in the Newsletters label filed unread."
+ },
+ {
   "id": "sample-10-nov",
   "date": "2026-11-10",
   "kind": "sample",
