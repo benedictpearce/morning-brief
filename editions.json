@@ -1,5 +1,400 @@
 [
  {
+  "id": "2026-12-06",
+  "date": "2026-12-06",
+  "kind": "sunday",
+  "minutes": 15,
+  "note": "Week in review, 30 Nov – 5 Dec. Only one daily edition (4 Dec) was published this week, so this review also draws on the week's filed newsletters.",
+  "inbox": 0,
+  "updated": "06:51",
+  "glance": [
+   [
+    "Nvidia:",
+    "Huang's week on Capitol Hill ended with a delayed quarterly filing and a 7.8% share drop.",
+    "huang-week"
+   ],
+   [
+    "Encryption scare:",
+    "an AI-found flaw in quantum-proof standards spread from a lab result to a market rout.",
+    "encryption-week"
+   ],
+   [
+    "Hormuz:",
+    "a US F-16 went down near Iran as the Gulf fighting reached its worst since summer.",
+    "hormuz-week"
+   ],
+   [
+    "Warren Buffett",
+    "died at 96, leaving Berkshire Hathaway without its long-time leader.",
+    "buffett"
+   ],
+   [
+    "US jobs:",
+    "payrolls fell by 6,000 in November, yet the Fed is still expected to raise rates.",
+    "us-jobs-week"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "world",
+    "name": "World & geopolitics",
+    "minutes": 5,
+    "items": [
+     {
+      "k": "hormuz-week",
+      "h": "Gulf war flares: a US F-16 goes down near the Strait of Hormuz",
+      "s": "The Iran conflict had its roughest week since summer, capped by a downed US jet.",
+      "facts": "An F-16 crashed near the Strait of Hormuz on Dec 4 and its pilot was picked up by an American drone boat within an hour. It is unclear whether an Iranian missile hit the jet. Earlier in the week US officials described the fighting as the heaviest since summer.",
+      "story": [
+       "The war with Iran escalated through the week. US officials said fighting around the Strait of Hormuz had reached its most intense level since the summer, with Iranian drones and missiles striking commercial ships and American drones. On Friday an Air Force F-16 went down near the strait; the pilot spent less than an hour in the water before an unmanned US boat rescued him. Officials have not said whether Iranian fire brought the jet down.",
+       "The energy side is fraying too. OPEC+ ended its weekend meeting without agreeing key issues after Iraq held up a review of members' production capacity, leaving 2027 output policy unclear as the war and pressure from Washington split the group. Gulf producers are leaning on pipelines that bypass the strait and buying assets abroad as a hedge.",
+       "Politically, Washington wants out but has no clear exit, and Israel's own government crisis (an opposition deadline to form a coalition falls today) adds uncertainty. Next week: whether the US confirms the cause of the crash, and how oil prices react."
+      ],
+      "takeaways": [
+       "A US F-16 crashed near Hormuz on Dec 4; the pilot was rescued by a drone boat.",
+       "US officials call the fighting the most intense since summer.",
+       "OPEC+ failed to agree key issues after Iraq blocked a capacity review, clouding 2027 output.",
+       "Gulf producers are hedging with bypass pipelines and overseas assets.",
+       "Watch: cause of the crash and Israel's coalition deadline today."
+      ],
+      "quote": [
+       "rescued by drone boat after a US jet was downed near Iran",
+       "Reuters"
+      ],
+      "why": "Shipping, insurance and energy-cost assumptions for 2027 plans should carry a prolonged-conflict scenario.",
+      "angles": [
+       [
+        "NYT",
+        "whether the crash was caused by Iranian fire remains unclear"
+       ],
+       [
+        "Reuters",
+        "the cartel split over capacity matters as much as the fighting"
+       ]
+      ],
+      "sources": "Reuters · WSJ · NYT",
+      "url": "https://www.reuters.com/world/middle-east/f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-wsj-reports-2026-12-04/",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "spain-right",
+      "h": "Spain swings right, putting Vox on course for national government",
+      "s": "The People's Party won Spain's snap election and is expected to govern with hard-right Vox.",
+      "facts": "The centre-right People's Party won the Nov 29 snap election and is expected to form a majority with Vox. That would bring the far right into Spain's central government for the first time since Franco. PP leader Alberto Nunez Feijoo is set to become prime minister if the coalition holds.",
+      "story": [
+       "Spain, until now home to one of Europe's most prominent left-wing governments, voted decisively to the right last Sunday. The People's Party won the snap election and is expected to form a majority coalition with Vox, which would make it the first far-right party in central government since the Franco dictatorship. Pedro Sanchez conceded defeat.",
+       "The campaign was shaped by a deadly train crash and a migration crisis, and PP leader Alberto Nunez Feijoo pitched himself as a careful technocrat. How much policy influence Vox wins in coalition talks is still open, the NYT notes.",
+       "Across Europe the result is being read as a possible sign of further nationalist gains in the coming year, though analysts caution the picture differs country by country. Elsewhere this week, Kim Jong Un accepted an invitation for a state visit to China, and Rodrigo Duterte pleaded not guilty as his ICC trial opened."
+      ],
+      "takeaways": [
+       "PP won Spain's Nov 29 snap election; Sanchez conceded.",
+       "A PP–Vox coalition would put the far right in central government for the first time since Franco.",
+       "Vox's policy leverage depends on coalition talks.",
+       "Europe watches for a broader nationalist wave in 2027."
+      ],
+      "quote": [
+       "formerly one of the continent's loudest left-wing governments",
+       "Reuters"
+      ],
+      "why": "A rightward Spain shifts EU votes on migration, climate and fiscal rules; clients with Spanish exposure should map policy risk.",
+      "angles": [
+       [
+        "NYT",
+        "asks whether this is a prelude to a wider European wave, but stresses complexity"
+       ]
+      ],
+      "sources": "Reuters · NYT",
+      "url": "https://www.reuters.com/world/europe/europe-loses-its-loudest-left-wing-leader-spains-sanchez-defeated-2026-11-29/",
+      "pills": []
+     },
+     {
+      "k": "us-jobs-week",
+      "h": "US loses 6,000 jobs in November, but the Fed is still set to tighten",
+      "s": "First job losses since July; unemployment dipped to 4% as the workforce shrinks.",
+      "facts": "Payrolls fell by 6,000 in November and wage growth slowed, while the unemployment rate fell from 4.1% to 4%. A shrinking labour force, from lower birth rates and fewer immigrant workers, explains the gap. The Fed is still expected to raise rates when it meets next week.",
+      "story": [
+       "Friday's jobs report showed the US economy shed 6,000 jobs in November, the first decline since July and well below the roughly 90,000 gain economists had expected. Wage growth also cooled.",
+       "Yet unemployment fell to 4% from 4.1%. The explanation is supply: fewer people are entering the workforce because of lower birth rates and reduced immigration, so the economy needs far fewer new jobs each month to keep unemployment steady.",
+       "That is why the weak headline is unlikely to stop the Federal Reserve raising rates next week, despite pressure from President Trump for cheaper money. Markets took the data badly, adding to a tech sell-off on Friday."
+      ],
+      "takeaways": [
+       "November payrolls: –6,000, first fall since July.",
+       "Unemployment eased to 4% from 4.1% as the labour force shrinks.",
+       "Wage growth slowed.",
+       "The Fed is still expected to raise rates next week."
+      ],
+      "quote": [
+       "the first time since July that the economy registered job losses",
+       "WSJ"
+      ],
+      "why": "A tight-but-shrinking labour market means wage and hiring plans should assume scarcity even in a slowdown.",
+      "angles": [],
+      "sources": "WSJ · NYT",
+      "url": "https://www.wsj.com/economy/jobs/november-jobs-report-unemployment-e76d4d63",
+      "pills": [
+       "Update"
+      ]
+     }
+    ],
+    "quick": "Israel agreed to let Trump's International Stabilization Force into Gaza; its commander says up to 500 personnel within 60 days · John Bolton sentenced to six months for mishandling classified information · UN ambassador Mike Waltz named White House press secretary · Senate Democrats kept Chuck Schumer as leader over Chris Van Hollen · Estonia closed Russia border crossings · Britain is blocking an Emirati bid to lead the UN over Sudan."
+   },
+   {
+    "id": "ai",
+    "name": "AI & tech",
+    "minutes": 5,
+    "items": [
+     {
+      "k": "huang-week",
+      "h": "Nvidia's week of reckoning ends with a delayed filing and a share slump",
+      "s": "Huang's testimony failed to calm Congress; Nvidia then admitted control failures and missed its SEC deadline.",
+      "facts": "Huang met House leaders behind closed doors on Dec 1, faced a bruising Senate Banking hearing on Dec 3, and reportedly said he could not recall 138 times in a House interview. On Dec 4 Nvidia missed its quarterly filing deadline, citing material weaknesses tied to his conduct; the shares fell 7.8%. He appears before the House intelligence panel on Dec 10.",
+      "story": [
+       "Nvidia's chief executive spent the week answering for his affair with a woman US intelligence links to China and for chips that reached China despite export controls. In closed sessions he denied sharing confidential information and, according to the NYT, said he could not recall 138 times. At Thursday's public Senate hearing, senators from both parties tore into him.",
+       "The bigger corporate blow came on Friday. Nvidia said it would miss the deadline for its quarterly report because it had found material weaknesses in internal controls over financial reporting, tied to improper conduct by Huang, and set out failures in communications and controls. It plans to file within the SEC extension window. The stock dropped 7.8% and the Nasdaq 2.4%.",
+       "President Trump said he saw nothing criminal, but lawmakers signalled the soft approach to China is over and are weighing subpoenas for Nvidia's board. Huang returns to Capitol Hill on Dec 10."
+      ],
+      "takeaways": [
+       "Nvidia missed its 10-Q deadline, citing material control weaknesses linked to Huang.",
+       "Shares fell 7.8% on Friday; the Nasdaq lost 2.4%.",
+       "Huang reportedly said 'I do not recall' 138 times in a House interview.",
+       "Bipartisan pressure signals a tougher US line on China tech.",
+       "Next: House intelligence committee appearance on Dec 10."
+      ],
+      "quote": [
+       "identified material weaknesses in its internal control over financial reporting",
+       "WSJ"
+      ],
+      "why": "A governance failure at the AI supply chain's keystone is a live case study in key-person and controls risk for every board.",
+      "angles": [
+       [
+        "WSJ (Greg Ip)",
+        "treating Nvidia as a national champion makes the industry more fragile"
+       ],
+       [
+        "Reuters",
+        "the filing delay is an admission of management failings"
+       ]
+      ],
+      "sources": "WSJ · NYT · Reuters",
+      "url": "https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "encryption-week",
+      "h": "From lab finding to market rout: the week encryption fears went mainstream",
+      "s": "An AI-found flaw in post-quantum standards led to an industry alarm, browser changes and a crypto crash.",
+      "facts": "Research by Anthropic's AI found a weakness in encryption standards designed to resist quantum computers. Big Tech and the NSA then urged rapid upgrades, and on Dec 5 Google and Mozilla moved to drop a widely used standard. Bitcoin fell 13.8% to $41,399.",
+      "story": [
+       "The week opened with news that Anthropic's AI had found a crack in the encryption standards meant to withstand quantum computers. People briefed on the work stressed it was a danger for future systems rather than today's, but it set off a chain reaction.",
+       "By midweek Anthropic, Apple, Google, OpenAI and others had backed an NSA call for organisations to upgrade their security foundations as soon as possible. On Friday Google and Mozilla moved to abandon a widely used cryptographic standard, Italy urged companies to map their encryption systems, and Binance launched a $10 million programme to prepare crypto for AI-driven threats. Separately, officials said China-linked hackers used AI in recent breaches at US agencies including the CIA and FBI.",
+       "Crypto took the hardest hit, because ownership rests on cryptography: bitcoin fell 13.8% to $41,399, its lowest in more than two years. Anthropic's chief executive also called for legislated limits on how fast powerful models are developed."
+      ],
+      "takeaways": [
+       "Anthropic's AI found a weakness in post-quantum encryption standards; no immediate threat to current systems.",
+       "Big Tech and the NSA urged rapid migration; Google and Mozilla are dropping a widely used standard.",
+       "Bitcoin fell 13.8% to $41,399.",
+       "China-linked hackers reportedly used AI to breach US agencies.",
+       "Expect cryptography audits to become a board-level item."
+      ],
+      "quote": [
+       "theoretical danger for future systems",
+       "WSJ"
+      ],
+      "why": "Crypto-agility (knowing where encryption sits and swapping it fast) becomes an urgent client workstream.",
+      "angles": [
+       [
+        "WSJ",
+        "the risk is theoretical and for future systems"
+       ],
+       [
+        "Reuters",
+        "industry and governments are acting as if it is urgent"
+       ]
+      ],
+      "sources": "Reuters · WSJ · NYT",
+      "url": "https://www.reuters.com/technology/google-mozilla-move-ditch-widely-used-cryptographic-standard-after-nsa-warning-2026-12-05/",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "ai-trade-week",
+      "h": "Investors lose patience with the AI trade",
+      "s": "An OpenAI revenue shortfall and Nvidia's troubles wiped out the Nasdaq's weekly gains.",
+      "facts": "November was Wall Street's third straight losing month and the S&P 500's worst since March. A report that OpenAI's revenue is about 20% short of its internal target and Nvidia's turmoil sent the Nasdaq down 2.4% on Friday. A wave of large IPOs could add to share supply.",
+      "story": [
+       "The AI-led market is wobbling. November ended with the S&P 500's worst month since March and a third consecutive monthly loss as the AI trade unwound. A late-week rally faded on Friday when a report that OpenAI was falling behind its internal fourth-quarter revenue goals combined with Nvidia's filing delay; the Nasdaq dropped 2.4%, erasing nearly all of its weekly gains.",
+       "The WSJ argues investors who once paid for promised future earnings now want evidence of returns. Another pressure is supply: after years in which buybacks and buyouts shrank the pool of listed shares, a pipeline of blockbuster IPOs could bring a lot of new stock to market.",
+       "Further from markets, SK Hynix dropped a $45 billion New York chip plant and TSMC said it had not raised its Arizona investment, a sign that physical AI build-out plans are being re-examined too."
+      ],
+      "takeaways": [
+       "S&P 500 had its worst month since March in November.",
+       "OpenAI is reported to be about 20% behind its revenue target.",
+       "Nasdaq fell 2.4% on Friday, erasing the week's gains.",
+       "Large IPOs could increase share supply.",
+       "SK Hynix scrapped a $45 billion New York plant."
+      ],
+      "quote": [
+       "investors are increasingly eager to see some payoff",
+       "WSJ"
+      ],
+      "why": "Clients' AI business cases will face the same 'show me the return' test their investors now apply.",
+      "angles": [],
+      "sources": "WSJ · NYT · Reuters",
+      "url": "https://www.wsj.com/finance/stocks/wall-streets-jensen-huang-comeback-party-is-running-on-fumes-e608a361",
+      "pills": [
+       "Update"
+      ]
+     }
+    ],
+    "quick": "Parents in eight states filed a class action against Google over AI in its education tools · Oxford's word of the year is 'slopaganda' · The Economist: watermarking AI text is getting easier, but labs are reluctant to sign their output · NYT shut its APIs to protect its content."
+   },
+   {
+    "id": "consulting",
+    "name": "Consulting & business",
+    "minutes": 3,
+    "items": [
+     {
+      "k": "buffett",
+      "h": "Warren Buffett dies at 96",
+      "s": "The investor who built Berkshire Hathaway into a US giant died on Dec 1.",
+      "facts": "Berkshire Hathaway announced Buffett's death at 96. Over more than 70 years he turned the company into one of the largest US firms by market value. Attention now turns to Berkshire's future without him and possible activist pressure.",
+      "story": [
+       "Warren Buffett died on Dec 1 aged 96, Berkshire Hathaway said. Across a career of more than 70 years he turned Berkshire into one of the biggest US companies by market value and became the world's most widely admired investor.",
+       "Tributes stressed his curiosity, patience, scepticism and humility as much as his returns; the WSJ's Jason Zweig recalled a first meeting in which Buffett asked most of the questions and talked until after midnight. He even became a minor screen star through the comedy films made for Berkshire's annual meetings.",
+       "For Berkshire, the question is how the conglomerate holds together without the leader whose authority defined it, with reports earlier in the week that the company is bracing for activist investors."
+      ],
+      "takeaways": [
+       "Buffett died at 96 on Dec 1.",
+       "He built Berkshire into one of the largest US companies by market value.",
+       "Berkshire now faces life without its long-time leader and possible activist pressure.",
+       "Admired for patience, scepticism and humility as much as for returns."
+      ],
+      "quote": [
+       "a beacon of moral rectitude in business",
+       "WSJ"
+      ],
+      "why": "Succession at a conglomerate defined by one leader is a textbook governance moment worth following.",
+      "angles": [],
+      "sources": "WSJ · NYT",
+      "url": "https://www.wsj.com/finance/investing/warren-buffett-the-oracle-of-omaha-dies-at-96-16de725d",
+      "pills": []
+     },
+     {
+      "k": "mck-ai-value-week",
+      "h": "McKinsey: AI is everywhere, but the value isn't, yet",
+      "s": "McKinsey's December output says AI returns go to those who redesign marketing, banking and operations around it.",
+      "facts": "McKinsey's CMO research finds AI value creation lagging adoption and calls for always-on, AI-first marketing. Its Global Banking Annual Review says banks earned a record $1.3 trillion in 2025 and the AI dividend will go to the fastest movers. A separate piece argues AI can codify executive judgement across an organisation.",
+      "story": [
+       "McKinsey spent the week hammering one theme: adoption is not value. In new marketing research, partners argue the last 18 months show AI spreading widely without creating much value, and that marketers must shift from campaigns to continuous, AI-run growth built on five capabilities.",
+       "Its Global Banking Annual Review notes banks earned a record $1.3 trillion in profits in 2025 and says the next prize, the AI disruption dividend, will go to banks that move with precision and speed. Its QuantumBlack unit pitches an 'agentic factory' for financial services, and another article says AI can capture leaders' tacit judgement and spread it through the firm.",
+       "BCG's Deborah Lovich added a people angle in DealBook: in one retailer study, staff who enjoyed their jobs sold 25% more per hour."
+      ],
+      "takeaways": [
+       "McKinsey: AI adoption is widespread but value creation is not.",
+       "AI-first marketing means moving from campaigns to always-on growth.",
+       "Banks earned a record $1.3 trillion in 2025; AI gains go to fast movers.",
+       "BCG: employees who enjoy work sold 25% more per hour in one study."
+      ],
+      "quote": [
+       "AI is everywhere, but value creation is not",
+       "McKinsey"
+      ],
+      "why": "A ready-made framing for client AI conversations: move from pilots to redesigned processes with measurable value.",
+      "angles": [],
+      "sources": "McKinsey · NYT",
+      "url": "https://email.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/ai-is-changing-the-way-consumers-shop-are-cmos-ready",
+      "pills": [
+       "Insight"
+      ]
+     }
+    ],
+    "quick": "Bank of America investors privately question CEO Brian Moynihan's future; shares up about 7% in five years versus about 100% at rivals (WSJ) · Ford will end car production in Cologne, cutting about 2,300 jobs · MLB owners locked out players over a salary cap · Lagarde offered the top job at the World Economic Forum."
+   },
+   {
+    "id": "law",
+    "name": "Law",
+    "minutes": 1,
+    "items": [
+     {
+      "k": "law-pe-week",
+      "h": "Private equity circles Big Law",
+      "s": "After accounting, buyout firms are taking stakes in US law firms; a $700 million deal sets the mark.",
+      "facts": "Charlesbank bought a stake in litigation firm Wood Smith Henning & Berman in a deal worth about $700 million, the largest PE deal for a US law firm so far. Other firms, including full-service giants, are exploring similar deals. In Europe, Weil's break-up keeps reshaping the market.",
+      "story": [
+       "Private equity, which has already reshaped accounting, is moving on law. Last month Charlesbank acquired a stake in litigation defence firm Wood Smith Henning & Berman, valued at about $700 million, the biggest such deal for a US law firm to date. The WSJ reports that other firms, including full-service giants, are now exploring deals.",
+       "The attraction for partners is upfront payouts plus capital for recruiting and AI investment, the same pressures driving Linklaters' push towards fixed fees and Simpson Thacher's plan to put more than a million lawyer hours into AI.",
+       "In Europe the market is still absorbing Weil's dissolution, with Milbank's takeover of its Paris office turning it into a major US presence overnight. At the Supreme Court, this week's AR-15 arguments suggested bans in Connecticut and Cook County may fall."
+      ],
+      "takeaways": [
+       "Charlesbank's stake in Wood Smith Henning & Berman, worth about $700 million, is the largest US law-firm PE deal yet.",
+       "More firms are exploring outside capital to fund talent and AI.",
+       "Weil's break-up continues to reshape European legal markets.",
+       "The Supreme Court looks inclined to strike down AR-15 bans."
+      ],
+      "quote": [
+       "the biggest private-equity deal for a U.S. law firm yet",
+       "WSJ"
+      ],
+      "why": "Law-firm ownership reform opens advisory work on valuation, operating models and AI investment.",
+      "angles": [],
+      "sources": "WSJ · The Lawyer · Reuters",
+      "url": "https://www.wsj.com/finance/investing/private-equity-ate-up-the-accounting-industry-now-its-circling-big-law-80d75361",
+      "pills": []
+     }
+    ],
+    "quick": "Apple won its UK Supreme Court appeal against Optis over FRAND rates · ABA and Texas bar websites hit by AI-powered cyberattacks · Trump reached 300 judicial appointments · The State Department's top lawyer resigned after under six months."
+   },
+   {
+    "id": "climate",
+    "name": "Climate & energy",
+    "minutes": 1,
+    "items": [
+     {
+      "k": "el-nino-week",
+      "h": "Record heat and a supersized El Niño start to bite",
+      "s": "Global temperatures stayed above 2°C of warming while drought spreads across Pacific islands.",
+      "facts": "Global temperatures ran more than 2°C above pre-industrial levels for 13 days in a row, and the WMO expects the strongest El Niño since 1950 to last through March 2027. In Fiji and other Pacific islands, rain has fallen away and food and fuel prices are rising.",
+      "story": [
+       "The week's climate data were stark: global temperatures stayed more than 2°C above pre-industrial levels for 13 straight days, compared with just two such days before November, and the WMO gives near certainty that the strongest El Niño since 1950 persists into 2027.",
+       "The effects are already visible. Reuters reports that across the Pacific islands El Niño is cutting rainfall, drying water sources and gardens and pushing up food and fuel costs; on Fiji's Vatulele island a primary school has shut.",
+       "Policy moved the other way in the US, where a permitting overhaul that speeds energy approvals and makes large data centres pay towards grid upgrades became law."
+      ],
+      "takeaways": [
+       "13 consecutive days above 2°C of warming.",
+       "WMO: strongest El Niño since 1950 likely to last through March 2027.",
+       "Pacific islands face failing crops, water rationing and higher costs.",
+       "US permitting law speeds energy projects and charges data centres for grid upgrades."
+      ],
+      "quote": [
+       "root crops are failing, families are rationing water",
+       "Reuters"
+      ],
+      "why": "Physical climate risk is now a near-term operating issue for supply chains and insurers, not a 2050 scenario.",
+      "angles": [],
+      "sources": "Reuters · NYT",
+      "url": "https://www.reuters.com/business/environment/pacific-islands-drought-deepens-el-nino-pushes-island-communities-brink-2026-12-02/",
+      "pills": [
+       "Update"
+      ]
+     }
+    ],
+    "quick": "Bain: climate shocks shift value to companies that prepared · Carney says Canada will miss Trudeau-era targets."
+   }
+  ],
+  "save": {
+   "title": "Nvidia should not be too big to fail (WSJ, Greg Ip)",
+   "url": "https://www.wsj.com/tech/ai/nvidia-should-not-be-too-big-to-fail-d8e8faea",
+   "why": "A sharp argument on the systemic risk of treating one chip maker as a national champion, and what regulators could do about it."
+  },
+  "held": "",
+  "feeds": "Week read: Reuters (Daily & Weekend Briefing, Technology Roundup), NYT (Today's Headlines, DealBook), WSJ (What's News, 10-Point), Economist Today, McKinsey, plus the 4 Dec edition. Filed after skimming headers only: Economist This Week (best books), NYT The Morning (annual review), McKinsey tribute email, WSJ Investing Challenge. Skipped promos from The Economist (2). No daily edition was published Mon–Wed or Fri this week."
+ },
+ {
   "id": "2026-12-04",
   "date": "2026-12-04",
   "kind": "daily",
