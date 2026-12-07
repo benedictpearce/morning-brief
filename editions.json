@@ -1,5 +1,585 @@
 [
  {
+  "id": "2026-12-07",
+  "date": "2026-12-07",
+  "kind": "daily",
+  "minutes": 21,
+  "note": "Monday edition built mostly from Sunday's newsletters, which carry less detail than weekday ones, so some write-ups are shorter than usual.",
+  "inbox": 0,
+  "updated": "06:52",
+  "glance": [
+   [
+    "Encryption:",
+    "OpenAI and Anthropic confirm separate discoveries of weaknesses and lock down the research.",
+    "crypto-lockdown"
+   ],
+   [
+    "China",
+    "has tested a space-based weapon, a US official says.",
+    "china-space-weapon"
+   ],
+   [
+    "Markets:",
+    "the Fed is expected to raise rates on Wednesday as investors argue over what shares are worth.",
+    "markets-week"
+   ],
+   [
+    "Jobs and AI:",
+    "senior postings are up 18% in a year while entry-level listings slip.",
+    "veteran-workers"
+   ],
+   [
+    "Hormuz:",
+    "the US is checking whether friendly fire brought down its own F-16.",
+    "f16-friendly-fire"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "world",
+    "name": "World & geopolitics",
+    "minutes": 6,
+    "items": [
+     {
+      "k": "china-space-weapon",
+      "h": "China has tested a weapon in space, a US official says",
+      "s": "The reported test raises fears that orbit is becoming a battlefield.",
+      "facts": "A US official told the New York Times that China tested a space-based weapon. Military experts read it as a warning about how quickly space could be weaponised.",
+      "story": [
+       "China has tested a weapon based in space, according to a US official cited by the New York Times. The newsletters give no detail on what was tested, when, or against what kind of target, so the claim rests for now on American sourcing.",
+       "Military experts quoted by the paper take it as a signal that orbit could turn into a contested military zone quickly. Their argument is that the United States has long held the upper hand there and will have to spend to keep it.",
+       "The timing matters. Washington is already hardening its line on Chinese technology after the Nvidia chip-smuggling hearings, and US officials have linked China-based hackers to AI-assisted breaches at federal agencies. A space test adds a military strand to a dispute that has mostly been about chips and espionage. The things to watch are any response from Beijing and whether the incoming Democratic Congress backs extra space spending."
+      ],
+      "takeaways": [
+       "A US official says China tested a space-based weapon.",
+       "Experts see a warning that space could be weaponised rapidly.",
+       "They argue the US must invest to protect its long-held advantage.",
+       "Details of the weapon and the test are not in the newsletters read."
+      ],
+      "why": "Satellites underpin navigation, payments timing and communications: expect more client questions about space dependency in resilience work.",
+      "sources": "NYT",
+      "quote": [
+       "space may rapidly become weaponized",
+       "NYT"
+      ],
+      "pills": []
+     },
+     {
+      "k": "f16-friendly-fire",
+      "h": "Was the F-16 lost near Hormuz shot down by its own side?",
+      "s": "The US is examining whether friendly fire caused Friday's crash near Iran.",
+      "facts": "US investigators are considering friendly fire as a possible cause of the F-16 crash near the Strait of Hormuz on Friday. The cause has not been established.",
+      "story": [
+       "The United States is looking into whether one of its own F-16s was brought down by friendly fire near the Strait of Hormuz, the Wall Street Journal reports. The jet crashed on Friday; its pilot was pulled from the water by an unmanned American boat after less than an hour.",
+       "Until now the open question was whether Iran had hit the aircraft. Friendly fire is only one possibility under examination, but it would change the story: from an Iranian success to a sign of how crowded and dangerous the airspace has become.",
+       "The crash came during what US officials describe as the heaviest fighting around the strait since the summer, with Iranian drones and missiles aimed at merchant ships and American drones. Gulf producers have been leaning on pipelines that avoid the waterway and buying assets overseas. The next marker is an official finding on the cause."
+      ],
+      "takeaways": [
+       "Friendly fire is one possible cause under investigation; nothing is confirmed.",
+       "The F-16 crashed on Friday and the pilot was rescued by a drone boat.",
+       "If confirmed, it would point to coordination problems rather than an Iranian hit.",
+       "Fighting around Hormuz is at its most intense since the summer."
+      ],
+      "why": "For energy and shipping clients the risk premium depends on accidents as much as intent; scenario plans should include both.",
+      "sources": "WSJ · Reuters",
+      "quote": [
+       "friendly fire took down the F-16",
+       "WSJ"
+      ],
+      "url": "https://www.wsj.com/politics/national-security/u-s-investigating-whether-friendly-fire-brought-down-f-16-near-iran-f2223c94",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "poland-border",
+      "h": "Drones near the border leave eastern Poland in a grey zone",
+      "s": "Strikes close to the frontier and incursions into Poland now happen almost daily.",
+      "facts": "Drone strikes near the Polish–Ukrainian border, and incursions into Poland itself, have become close to a daily event, the WSJ reports.",
+      "story": [
+       "People living along Poland's border with Ukraine are dealing with a war that keeps spilling over. The Wall Street Journal reports that drone strikes close to the frontier, and incursions into Polish territory, now happen nearly every day.",
+       "The result is an odd in-between state on NATO's eastern edge. Poland is not a party to the war, yet residents no longer feel they live in peacetime. That ambiguity is itself the problem for the alliance: frequent, low-level incidents are hard to answer without either escalating or letting them become normal.",
+       "It fits a wider pattern of pressure. Last week Moscow threatened the West over Kaliningrad, the Russian exclave that borders Poland, citing a UK–French phone call that both governments say never took place. Reuters has also reported Russia expanding military sites near Finland. And Secretary of State Marco Rubio told NATO foreign ministers privately that he does not think Moscow is serious about a peace deal."
+      ],
+      "takeaways": [
+       "Drone incidents near or inside Poland are now almost daily.",
+       "Residents on NATO's eastern flank feel neither at war nor at peace.",
+       "Repeated small incursions are difficult for NATO to answer proportionately.",
+       "It follows Russian threats over Kaliningrad and a build-up near Finland."
+      ],
+      "why": "Eastern Poland is a logistics and nearshoring hub; insurance, continuity and site-selection assumptions there need refreshing.",
+      "sources": "WSJ",
+      "quote": [
+       "feeling neither at war nor at peace",
+       "WSJ"
+      ],
+      "url": "https://www.wsj.com/world/europe/in-poland-the-ukraine-war-feels-closer-than-ever-before-d4e379d6",
+      "pills": []
+     },
+     {
+      "k": "lepen-eu",
+      "h": "Le Pen courts Meloni, and Brussels wonders what a Le Pen presidency would do",
+      "s": "The Economist warns she could cripple the EU if she wins France's election next year.",
+      "facts": "Marine Le Pen met Giorgia Meloni in Rome on Sunday and attacked the EU. The Economist argues a Le Pen presidency could cripple the union.",
+      "story": [
+       "Marine Le Pen was in Rome on Sunday, where she embraced Italian prime minister Giorgia Meloni and used the visit to attack the European Union. France chooses a new president next year, and The Economist is already asking what happens to Europe if she wins.",
+       "The two are often grouped together as nationalist leaders of the populist right, but they part ways on international institutions. The Economist says Ms Le Pen regards Europe as an instrument of German power, and its headline warning is that as president she could cripple the bloc.",
+       "The open question is whether office would moderate her or whether she would set out to dismantle the union from within. The backdrop is a continent moving right: Spain's People's Party won the 29 November snap election and is expected to govern with the hard-right Vox. A eurosceptic French president would be a different order of problem, given France's weight in EU decisions."
+      ],
+      "takeaways": [
+       "Le Pen met Meloni in Rome and criticised the EU.",
+       "The two differ on how to treat international institutions.",
+       "The Economist says a Le Pen presidency could cripple the EU.",
+       "France votes next year; Spain has just swung right."
+      ],
+      "why": "EU policy risk (energy, defence procurement, digital rules) is becoming an election-calendar question that clients should plan around.",
+      "sources": "The Economist",
+      "quote": [
+       "thinks Europe is a tool of Germany",
+       "The Economist"
+      ],
+      "pills": []
+     },
+     {
+      "k": "us-power-shift",
+      "h": "Washington regroups: Schumer to bow out as Miller plans a harder push",
+      "s": "Democrats' Senate leader won't run in 2028; Trump's new chief of staff wants bolder executive action.",
+      "facts": "Chuck Schumer will not seek re-election in 2028 but stays Senate Democratic leader for two years. Stephen Miller, Trump's new chief of staff, plans to speed up the use of executive power.",
+      "story": [
+       "Chuck Schumer, 76, will not stand again in 2028, ending a congressional career that began with his election in 1980. He remains Democratic leader in the Senate for the next two years after beating a challenge from Chris Van Hollen. Many in his party credit his recruiting and fundraising for its midterm wins, but progressives had been pressing him and a primary fight looked possible.",
+       "At the White House, new chief of staff Stephen Miller intends to step up the aggressive use of executive authority that has marked President Trump's second term, people close to him told the Wall Street Journal. Some Republicans consider that risky.",
+       "Resistance is organising. Newly elected Democratic governors, prosecutors and state legislators plan to stop cooperating with the administration's immigration crackdown. Republicans are arguing among themselves too: Trump's choice to chair the party's national committee faces a challenge, and Wisconsin Republicans have voted out their state chairman. The Economist expects divided government to produce few laws but plenty of investigations."
+      ],
+      "takeaways": [
+       "Schumer will leave the Senate after his current term but leads Democrats for two more years.",
+       "Miller plans to accelerate executive action, according to people close to him.",
+       "Newly Democratic states intend to withdraw cooperation on immigration enforcement.",
+       "Republicans are split over their leadership after the midterm defeats.",
+       "Expect investigations rather than legislation in 2027."
+      ],
+      "why": "Policy in 2027 is likely to arrive by executive order, court ruling and subpoena: harder to forecast than legislation and quicker to change.",
+      "sources": "WSJ · NYT · The Economist",
+      "quote": [
+       "Some Republicans think that is a risky strategy.",
+       "WSJ"
+      ],
+      "angles": [
+       [
+        "WSJ",
+        "Miller as an operator who has spent years learning how to bend the bureaucracy"
+       ],
+       [
+        "The Economist",
+        "Congress is about to reassert itself under the Democrats"
+       ]
+      ],
+      "url": "https://www.wsj.com/politics/policy/stephen-miller-trump-chief-of-staff-b178cf1f",
+      "pills": []
+     }
+    ],
+    "quick": "Hezbollah's chief cast the dispute over disarmament as a fight for survival as Beirut protests grew · The Fort Hood gunman was executed by firing squad, the US military's first such execution of a service member since the Second World War · An immigration agent shot and wounded a man in San Antonio · The Economist says an overhaul of India's parliament will weaken its democracy."
+   },
+   {
+    "id": "ai",
+    "name": "AI & tech",
+    "minutes": 5,
+    "items": [
+     {
+      "k": "crypto-lockdown",
+      "h": "OpenAI and Anthropic lock down their code-breaking research",
+      "s": "The rivals confirm they separately found weaknesses in the cryptography protecting the internet.",
+      "facts": "Anthropic and OpenAI are restricting access to cryptographic research and coordinating disclosure with the US government. They confirmed separate findings of weaknesses in some internet cryptography.",
+      "story": [
+       "Two of the biggest AI labs are closing the doors on some of their own work. In a joint statement, Anthropic and OpenAI said they are limiting access to cryptographic research and coordinating with the US government on how findings are disclosed.",
+       "The notable part is the confirmation that each had independently discovered weaknesses in some of the cryptography that secures the internet, and had reported them to federal authorities. Earlier coverage centred on Anthropic alone, whose AI found a flaw in standards designed to survive quantum computers. Two labs arriving separately at problems suggests others could as well.",
+       "The statement follows a frantic week. The National Security Agency and large technology companies urged organisations to upgrade quickly, Google and Mozilla moved to drop a widely used standard, and bitcoin fell 13.8% to $41,399. The trade-off now is between secrecy, which buys time for fixes, and openness, which lets defenders outside the labs see what they are up against."
+      ],
+      "takeaways": [
+       "Both labs confirm separate discoveries of cryptographic weaknesses.",
+       "Findings were reported to the US government, and disclosure is being coordinated.",
+       "Access to the research is being restricted.",
+       "It follows the NSA warning and browser makers dropping a common standard."
+      ],
+      "why": "This moves from \"monitor\" to \"act\": clients need an inventory of where cryptography sits in their systems and which suppliers control it.",
+      "sources": "WSJ · Reuters",
+      "quote": [
+       "separately found weaknesses in some of the cryptography that protects the internet",
+       "WSJ"
+      ],
+      "url": "https://www.wsj.com/tech/ai/anthropic-and-openai-lock-down-cryptographic-research-after-fresh-findings-9b53f95a",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "veteran-workers",
+      "h": "AI is splitting the job market: seniors in demand, juniors shut out",
+      "s": "Senior job postings are up 18% in a year while entry-level listings have slipped.",
+      "facts": "US senior-level job postings rose 18% over the past year while entry-level listings edged down. Employers want experienced staff who can supervise AI output.",
+      "story": [
+       "AI is dividing the American labour market by experience. Senior-level job postings have risen 18% over the past year, while entry-level listings have edged lower, the Wall Street Journal reports.",
+       "The logic is simple. Chatbots can now put together the spreadsheets and slide decks that junior staff used to produce, so firms need fewer of those people. What they need more of is experienced workers who can direct the tools and catch their errors. Demand for advanced training and long experience is rising across industries, and well-paid senior staff also gain from higher share prices. Younger workers in areas such as data entry and customer service are seeing their prospects narrow.",
+       "The costs arrive later. Graduates who fail to find work soon after leaving university often never catch up. And if companies stop hiring juniors, they stop producing the experienced people they currently prize. That is a talent pipeline problem no single employer has much incentive to solve alone."
+      ],
+      "takeaways": [
+       "Senior postings are up 18% in a year; entry-level listings are slightly down.",
+       "AI is taking on the spreadsheets and slides juniors used to make.",
+       "Experienced staff are wanted to oversee AI and spot mistakes.",
+       "Graduates who start late often fall behind permanently.",
+       "Fewer juniors now means fewer experienced workers later."
+      ],
+      "why": "This is the consulting pyramid described exactly. Juniors who can check, frame and challenge AI output will stand out.",
+      "sources": "WSJ",
+      "quote": [
+       "they need seasoned workers able to oversee AI’s work and spot mistakes",
+       "WSJ"
+      ],
+      "url": "https://www.wsj.com/lifestyle/careers/veteran-workers-are-the-winners-in-americas-ai-economy-5c961698",
+      "pills": []
+     },
+     {
+      "k": "nvidia-accounting",
+      "h": "Nvidia's scandal becomes an accounting problem",
+      "s": "Past audits are now in doubt, and the CIA director has weighed in on Alice Huang.",
+      "facts": "Nvidia says executive conduct exposed control weaknesses that made past audits unreliable. The CIA director has broadly confirmed Alice Huang's ties to Chinese intelligence.",
+      "story": [
+       "The fallout from Jensen Huang's affair has moved from Capitol Hill to Nvidia's books. The company delayed its quarterly report on Friday, and the Wall Street Journal says the conduct of Huang and another senior executive exposed control weaknesses that also made earlier audits unreliable. That widens the issue from one late filing to the assurance investors placed in previous accounts.",
+       "The intelligence side has firmed up too. The CIA director, speaking publicly on the matter for the first time, broadly confirmed that Alice Huang had ties to Chinese intelligence, according to the New York Times. Testimony also revealed that Huang had raised the idea of Nvidia hiring her in May, long after she became a target of chip-smuggling investigations.",
+       "The Justice Department's Todd Blanche, meanwhile, confirmed on Sunday that the US is investigating the company, Reuters reports. In China, commentators have voiced sympathy for Huang, some seeing a racial element in the hearings, while analysts expect tighter chip controls. Huang is due before the House intelligence committee on Thursday."
+      ],
+      "takeaways": [
+       "Earlier Nvidia audits are now considered unreliable, per the WSJ.",
+       "The CIA director broadly confirmed Alice Huang's links to Chinese intelligence.",
+       "Huang floated hiring her in May, after she was already under investigation.",
+       "Chinese analysts see a bipartisan US consensus for stricter chip exports.",
+       "Next: the House intelligence committee on 10 December."
+      ],
+      "why": "A governance case study in the making: key-person risk, disclosure duties and the limits of controls around a dominant founder.",
+      "sources": "WSJ · NYT · Reuters",
+      "quote": [
+       "an accounting nightmare",
+       "WSJ"
+      ],
+      "angles": [
+       [
+        "WSJ",
+        "A financial-reporting and controls failure"
+       ],
+       [
+        "NYT",
+        "In China, sympathy for Huang and anger at how he was questioned"
+       ]
+      ],
+      "url": "https://www.wsj.com/business/why-jensen-huangs-affair-is-now-an-accounting-nightmare-for-nvidia-4d1b3e27",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "cyber-ops",
+      "h": "Cyber risk hits operations: a bank goes offline and a freight group declares force majeure",
+      "s": "Standard Chartered paused digital banking in some markets; South Africa's Transnet suffered a cyber incident.",
+      "facts": "Standard Chartered temporarily suspended digital banking in some markets during security upgrades. Transnet declared force majeure after a cybersecurity incident.",
+      "story": [
+       "Two separate announcements on Sunday showed cybersecurity turning into an operational problem. Standard Chartered temporarily suspended digital banking services in some markets while it carried out security upgrades. In South Africa, the state logistics group Transnet declared force majeure after a cybersecurity incident.",
+       "Both come from Reuters headlines, and the newsletter gives no further detail: not which Standard Chartered markets are affected, how long the suspension will last, or which Transnet operations are down. Nor does it say that either event is connected to the encryption warnings of the past week.",
+       "Even so, they mark the two ends of the same cost. One organisation chose disruption in order to strengthen its systems; the other had it imposed and has had to invoke a clause that can excuse missed contractual obligations. Customers and suppliers of both now carry part of the consequences."
+      ],
+      "takeaways": [
+       "Standard Chartered paused some digital banking for security upgrades.",
+       "Transnet declared force majeure after a cyber incident.",
+       "Scope and duration are not given in the newsletter.",
+       "No link to the encryption findings has been reported."
+      ],
+      "why": "Planned downtime for security work is now a customer-facing decision. Check what force majeure clauses say about cyber incidents.",
+      "sources": "Reuters",
+      "quote": [
+       "temporarily suspends digital banking services in some markets amid security upgrades",
+       "Reuters"
+      ],
+      "url": "https://www.reuters.com/business/finance/standard-chartered-temporarily-suspends-digital-banking-services-some-markets-2026-12-06/",
+      "pills": []
+     }
+    ],
+    "quick": "Amazon released a new open-weight model and a chip to run it · An Apollo Research executive says OpenAI is restricting its independent evaluators (TechCrunch) · NYT fact check: Trump has overstated the US lead in AI · Zeynep Tufekci argues AI firms' calls to slow down lift their shares but don't necessarily make the world safer."
+   },
+   {
+    "id": "consulting",
+    "name": "Consulting & business",
+    "minutes": 5,
+    "items": [
+     {
+      "k": "markets-week",
+      "h": "A Fed decision, China's exports and a market nobody can value",
+      "s": "A rate rise is expected on Wednesday as investors argue over whether shares are cheap.",
+      "facts": "The Fed decides on Wednesday and is expected to raise rates. China reports November trade on Tuesday, Broadcom reports on Wednesday and US inflation data are due on Thursday.",
+      "story": [
+       "This is the last big week of the year for markets. China publishes November trade figures on Tuesday, after the value of its exports grew 35% year on year in October. The Federal Reserve announces its final decision of 2026 on Wednesday. Investors still expect another rise, with inflation well above the 2% target, despite Friday's weak jobs report. US consumer-price data follow on Thursday.",
+       "Broadcom also reports on Wednesday. Its shares were caught in the recent Nvidia-led sell-off, although revenue in the previous quarter was up 86% on a year earlier, making the results a test of AI demand.",
+       "Underneath sits an argument about price. The S&P 500 moved by 2% or more in a day five times in November. The Economist says surging profits are scrambling the usual valuation gauges. James Mackintosh of the Wall Street Journal is blunter: shares look like bargains on conventional measures only because earnings forecasts have soared, and remain expensive on longer-term ones."
+      ],
+      "takeaways": [
+       "Tuesday: China trade data, after 35% export growth in October.",
+       "Wednesday: the Fed decision, with a rise expected, and Broadcom earnings.",
+       "Thursday: US consumer-price inflation for November.",
+       "The S&P 500 had five daily moves of 2% or more in November.",
+       "Valuations look cheap only if very high profit forecasts come true."
+      ],
+      "why": "Business cases and deal models built on today's multiples are really bets on AI earnings forecasts. Stress-test those first.",
+      "sources": "The Economist · WSJ",
+      "quote": [
+       "Soaring earnings are confounding the usual gauges",
+       "The Economist"
+      ],
+      "angles": [
+       [
+        "The Economist",
+        "Standard valuation tools have stopped working"
+       ],
+       [
+        "WSJ (Mackintosh)",
+        "The tools flatter shares that are still too expensive"
+       ]
+      ],
+      "url": "https://www.wsj.com/finance/stocks/the-markets-favorite-barometer-is-wrongand-stocks-are-still-too-expensive-5937e9c4",
+      "pills": []
+     },
+     {
+      "k": "bcg-joy",
+      "h": "BCG: staff who enjoy their work sell 25% more",
+      "s": "Deborah Lovich argues leaders should own employee enjoyment, not hand it to HR.",
+      "facts": "A study at a retailer with 5,000 sales reps found those who enjoyed their jobs sold 25% more per hour. BCG's Deborah Lovich sets out five daily habits for leaders.",
+      "story": [
+       "Enjoyment at work is a performance lever, argues Deborah Lovich, a managing director and senior partner at Boston Consulting Group, in an interview with DealBook about her new book, \"Make Work Work\". Her strongest evidence is a study of a large retailer with 5,000 sales reps, published last March. Asked simply whether they enjoyed their job, those who said yes turned out to sell 25% more per hour than those who did not.",
+       "Her point to executives is that this cannot be delegated to human resources, any more than they would let the finance team run their profit and loss for them. Too many companies, she says, still see staff as a cost to control rather than people who decide each day how much effort to give.",
+       "She recommends five daily habits: celebrate someone; go to where the work happens and help; ask people about themselves; involve staff in designing changes; and visibly model the change yourself. To scale it, she suggests building the habits into existing routines such as shift handovers, and letting the best teams teach the others."
+      ],
+      "takeaways": [
+       "Reps who enjoyed their work sold 25% more per hour in a 5,000-person study.",
+       "Lovich says leaders, not HR, should own the issue.",
+       "Five habits: celebrate, help on the ground, ask, involve, model.",
+       "Build them into existing routines rather than launching a programme.",
+       "The study shows a link; it does not prove enjoyment causes the sales."
+      ],
+      "why": "A useful number for change-management pitches, with a caveat: high sellers may enjoy the job because they sell well.",
+      "sources": "NYT DealBook",
+      "quote": [
+       "Employees who enjoyed their work sold 25 percent more per hour",
+       "NYT"
+      ],
+      "pills": [
+       "Insight"
+      ]
+     },
+     {
+      "k": "trading-23h",
+      "h": "Wall Street opens 23 hours a day, but the big traders plan to sleep",
+      "s": "Nasdaq and NYSE Arca extended weekday trading from Sunday night.",
+      "facts": "Nasdaq and NYSE Arca now allow trading in US shares and ETFs 23 hours a day, five days a week. Major institutions plan to sit out the first phase.",
+      "story": [
+       "US share trading went almost round the clock on Sunday night. Nasdaq and the New York Stock Exchange's Arca arm now let investors buy and sell American shares and exchange-traded funds 23 hours a day, five days a week, with a one-hour break at 8 p.m.",
+       "It is a sizeable step towards markets in which any asset can be traded anywhere at any hour, something crypto investors already take for granted. But the large institutions that supply most of the trading volume intend to stay away at first. That could leave the overnight session thinly traded, with wider gaps between buying and selling prices and sharper swings.",
+       "Interest is expected to be strongest among overseas investors, particularly in Asia and Australia, who can now deal during their own working day. The early test will be how the overnight market copes with surprise news, and this week's Fed decision and inflation figures come soon after launch."
+      ],
+      "takeaways": [
+       "Nasdaq and NYSE Arca now trade 23 hours a day, five days a week.",
+       "There is a one-hour break at 8 p.m.",
+       "Big institutions are sitting out the initial rollout.",
+       "Thin volumes could mean wider spreads and bigger price swings.",
+       "Asian and Australian investors are expected to use it most."
+      ],
+      "why": "Longer hours mean operating-model work: staffing, risk limits, settlement, and when listed companies publish price-sensitive news.",
+      "sources": "WSJ · NYT",
+      "quote": [
+       "traders aren’t racing to stay up to play the new overnight market",
+       "WSJ"
+      ],
+      "url": "https://www.wsj.com/finance/stocks/stock-exchanges-will-be-open-all-night-traders-plan-to-wait-until-morning-7e2268d7",
+      "pills": []
+     },
+     {
+      "k": "mlb-pe",
+      "h": "Baseball's lockout is also a private-equity story",
+      "s": "Owners want a salary cap that could lift team values, but their interests pull apart.",
+      "facts": "MLB owners locked out players on Wednesday over a salary cap. Private-equity investors, mostly in big-market clubs, stand to gain from more predictable costs.",
+      "story": [
+       "Major League Baseball's owners locked out their players last Wednesday, demanding a salary cap. DealBook's Peter Coy argues the dispute is as much about finance as sport. Private-equity firms have been buying into teams: KKR-owned Arctos has stakes in clubs including the Dodgers, Cubs and Red Sox, and the Yankees announced a $2.6 billion deal with Apollo in August. A cap would make costs more predictable and could lift valuations towards those of American football and basketball.",
+       "The owners' package is a chain of trade-offs. Rich clubs get the cap but must share local TV income. Smaller clubs get that money but must accept a minimum payroll. The Dodgers would save about $176 million and the Mets about $108 million.",
+       "The players' union is working on the weak joint. It has offered equal sharing of local media revenue with no cap, which could tempt smaller clubs. A deal needs 23 of 30 votes, so eight clubs can block one. Experts disagree on whether the 2027 season is at risk."
+      ],
+      "takeaways": [
+       "Owners want a payroll cap and floor, plus pooled local TV money.",
+       "The Dodgers would save about $176 million under the cap and the Mets $108 million.",
+       "Private equity is invested mainly in the big-market clubs.",
+       "The union is trying to split small clubs from large ones.",
+       "Eight of the 30 clubs could block any agreement."
+      ],
+      "why": "A neat negotiation case: the hardest deal is often inside your own coalition, and the other side knows it.",
+      "sources": "NYT DealBook",
+      "quote": [
+       "It’s going to be a question of who caves first.",
+       "NYT"
+      ],
+      "pills": [
+       "Update"
+      ]
+     }
+    ],
+    "quick": "McKinsey: banks made a record $1.3 trillion profit in 2025, and AI gains will go to those that move fast and precisely · McKinsey: founders should turn strategic instinct into processes others can use · McKinsey's State of Fashion sees a low-growth 2027 with pockets of demand · Skydance has named cost-cutter Ynon Kreiz co-CEO · Chinese oil majors PetroChina and Sinopec are riding high after a volatile year (The Economist)."
+   },
+   {
+    "id": "law",
+    "name": "Law",
+    "minutes": 3,
+    "items": [
+     {
+      "k": "man-city",
+      "h": "Manchester City: the full judgment is finally out",
+      "s": "The Lawyer reports publication in the Premier League's case, and profiles the tribunal.",
+      "facts": "The full judgment in the Premier League's case against Manchester City has been published, The Lawyer reports. The tribunal comprises a KC, a former Freshfields partner and a chartered accountant.",
+      "story": [
+       "The full judgment in the Premier League's case against Manchester City was published on Sunday, according to a breaking-news alert from The Lawyer. A second alert that evening profiled the three people on the tribunal: a King's Counsel, a former Freshfields partner and a chartered accountant.",
+       "Neither alert says what was decided, and no other newsletter read today covers it. This brief therefore does not report findings or sanctions; check the published judgment or a news site for those.",
+       "The make-up of the panel is telling in itself. Pairing two lawyers with an accountant suggests how much of the case depends on reading financial records as well as rules."
+      ],
+      "takeaways": [
+       "The full judgment was published on 6 December.",
+       "The panel: a KC, a former Freshfields partner and a chartered accountant.",
+       "The alerts do not give the outcome or any sanction."
+      ],
+      "why": "Worth reading for how a private tribunal handles complex financial evidence: relevant to regulatory and forensic work well beyond sport.",
+      "sources": "The Lawyer",
+      "quote": [
+       "A KC, a former Freshfields partner, and a chartered accountant",
+       "The Lawyer"
+      ],
+      "pills": [
+       "Low source depth"
+      ]
+     },
+     {
+      "k": "australia-ban",
+      "h": "A year into Australia's under-16 social media ban, Meta counts 1.5 million accounts",
+      "s": "Yet the regulator found most teenagers were still using social media.",
+      "facts": "Meta says the Australian ban has affected 1.5 million teen accounts in its first year. The internet regulator found most teens were still on social media.",
+      "story": [
+       "Australia's ban on social media for under-16s, the first of its kind, has affected 1.5 million teenage accounts at Meta in its first year, the company says. The law took effect in December 2025.",
+       "The number sounds decisive, but enforcement is disputed. Australia's internet regulator found that most teenagers were still using social media, and the government has criticised big technology companies for doing too little to comply.",
+       "That gap between accounts removed and behaviour changed is the key lesson for other governments considering similar rules. Account totals measure what platforms did; they do not show whether young people left, opened new accounts or moved elsewhere. Expect both sides to use the anniversary: companies to show effort, and regulators to argue for tougher age checks."
+      ],
+      "takeaways": [
+       "Meta puts the first-year impact at 1.5 million teen accounts.",
+       "The regulator found most teens still using social media.",
+       "The government says platforms are not doing enough to comply.",
+       "Account removals are a weak measure of whether the ban works."
+      ],
+      "why": "A clean example of output versus outcome metrics, and a preview of compliance demands if other countries follow.",
+      "sources": "Reuters",
+      "quote": [
+       "not doing enough to comply with the rule",
+       "Reuters"
+      ],
+      "url": "https://www.reuters.com/legal/litigation/meta-says-australia-social-media-ban-hit-15-million-teen-accounts-first-year-2026-12-06/",
+      "pills": []
+     },
+     {
+      "k": "mangione-sentence",
+      "h": "Mangione asks for a 25-year sentence and rejects the hero label",
+      "s": "His lawyers cite chronic pain and struggles with the US health system.",
+      "facts": "Luigi Mangione's lawyers have asked for a 25-year sentence for the killing of a UnitedHealthcare chief executive.",
+      "story": [
+       "Luigi Mangione has asked to be sentenced to 25 years for killing a UnitedHealthcare chief executive, and says he is not a hero, the New York Times reports. The request comes in a filing made ahead of his sentencing.",
+       "His lawyers say he was driven to the killing by crippling pain and by his difficulties in getting through the American health care system. Disowning the hero label matters because the case drew a public following among people angry at health insurers.",
+       "The newsletter does not give a sentencing date or say what prosecutors are seeking."
+      ],
+      "takeaways": [
+       "The defence is asking for a 25-year sentence.",
+       "Lawyers point to severe pain and frustration with the health system.",
+       "Mangione rejects the idea that he is a hero.",
+       "No sentencing date is given in the newsletter."
+      ],
+      "why": "The case changed how large companies think about executive security, and kept insurers' claims practices under scrutiny.",
+      "sources": "NYT",
+      "quote": [
+       "driven to kill a UnitedHealthcare chief executive after crippling pain",
+       "NYT"
+      ],
+      "pills": []
+     }
+    ],
+    "quick": "The WSJ profiles Joon Kim, the lawyer investigating what happened at Nvidia · A casino executive and an arms seller are among Trump's recent pardons · A Washington golf-course lawsuit has filled the judge's inbox with abuse."
+   },
+   {
+    "id": "climate",
+    "name": "Climate & energy",
+    "minutes": 2,
+    "items": [
+     {
+      "k": "texas-waiver",
+      "h": "A Texas plant exempted from pollution rules is emitting carcinogens",
+      "s": "Data show waves of cancer-causing emissions reaching a nearby neighbourhood.",
+      "facts": "A Texas chemical plant that Trump exempted from air-pollution rules is sending cancer-causing emissions into a nearby neighbourhood, the NYT reports.",
+      "story": [
+       "A chemical plant in Texas that President Trump exempted from air-pollution rules is releasing waves of cancer-causing emissions into a nearby neighbourhood, according to data reported by the New York Times. It gives a concrete local cost to a policy usually argued about in the abstract.",
+       "The politics around it are shifting. Democrats, about to take control of Congress and several statehouses, are taking a quieter approach to climate policy, the paper says. Green groups are also rethinking their methods after a stinging defeat, in the same week that Congress passed the sweeping law to speed up pipelines, power lines and mines.",
+       "Put together, formal climate ambition in Washington is low-key on both sides. Local pollution evidence of this kind may prove a more effective route to pressure than emissions targets, because the harm is immediate and the people affected are easy to identify."
+      ],
+      "takeaways": [
+       "An exempted Texas plant is emitting carcinogens near homes, data show.",
+       "Democrats are pursuing climate policy more quietly.",
+       "Green groups are rethinking tactics after a major defeat.",
+       "Local health evidence could become the main pressure point."
+      ],
+      "why": "A federal waiver does not remove community, litigation or reputational risk. Operators should monitor as if the rule still applied.",
+      "sources": "NYT",
+      "quote": [
+       "sending waves of cancer-causing emissions",
+       "NYT"
+      ],
+      "pills": [
+       "Weekly"
+      ]
+     },
+     {
+      "k": "elnino-sink",
+      "h": "El Niño is weakening the planet's ability to soak up carbon",
+      "s": "The weather pattern adds heat and also blunts a natural brake on warming.",
+      "facts": "The NYT reports that El Niño is making it harder for the Earth to absorb carbon dioxide from burning fossil fuels.",
+      "story": [
+       "El Niño is doing more than raising temperatures. The New York Times reports that it is also making it harder for the Earth to absorb the carbon dioxide released by burning fossil fuels, weakening one of the main natural defences against warming.",
+       "That matters because the natural world does part of the work of limiting climate change. When it absorbs less, more of each tonne emitted stays in the air, so the same human emissions lead to more warming.",
+       "It is a new angle on a story already running hot. Global temperatures recently spent 13 days in a row more than 2°C above pre-industrial levels, and the World Meteorological Organization sees a near-certainty that the strongest El Niño since 1950 lasts through March 2027. The newsletter does not put a figure on the lost absorption."
+      ],
+      "takeaways": [
+       "El Niño is reducing how much carbon dioxide the Earth absorbs.",
+       "More of each year's emissions therefore stays in the atmosphere.",
+       "It comes on top of 13 straight days above 2°C of warming.",
+       "The El Niño is expected to last through March 2027."
+      ],
+      "why": "Plans that rely on forests and other natural offsets carry more physical risk in years like this one.",
+      "sources": "NYT",
+      "quote": [
+       "El Niño Is Weakening a Key Natural Defense Against Warming",
+       "NYT"
+      ],
+      "pills": [
+       "Update",
+       "Weekly"
+      ]
+     }
+    ],
+    "quick": "New Mexico ordered an urgent nuclear clean-up at Los Alamos."
+   }
+  ],
+  "save": {
+   "title": "The unexpected afterlife of EV batteries (WSJ, Christopher Mims)",
+   "url": "https://www.wsj.com/business/autos/electric-vehicle-battery-reuse-recycle-72d50801",
+   "why": "How used car batteries are finding second lives in factories and data centres: a practical angle on energy storage."
+  },
+  "held": "McKinsey on critical-infrastructure threats and six areas to strengthen · McKinsey on using AI to capture executives' judgement.",
+  "feeds": "Read: NYT (Today's Headlines, The Morning, DealBook, Climate Forward) · WSJ (What's News, 10-Point, Technology) · Reuters (Technology Roundup) · Economist Today · The Lawyer (2 alerts) · McKinsey. Also used two 5 December issues: DealBook and McKinsey Monthly Highlights. Not received since Sunday's edition: Reuters Daily Briefing, BCG, Bain. Skipped: an Economist promotion and a DealBook puzzle re-send."
+ },
+ {
   "id": "2026-12-06",
   "date": "2026-12-06",
   "kind": "sunday",
@@ -1006,291 +1586,5 @@
   },
   "held": "Warren Buffett's death: Berkshire braces for activists (WSJ, DealBook) · Tesla–SpaceX merger talks; no deal yet, says Tesla's chair · Databricks in talks at a $232 billion valuation · Hershey buys Built for $2.8 billion · UniCredit forces a Commerzbank vote on Feb 4 · EU public banks plan €500 million in defence-infrastructure funds · Saudi Arabia expects its economy to shrink 2.1% this year.",
   "feeds": "Read: Reuters (Daily Briefing, Technology, Global Investor, Daily & Afternoon Docket, Sustainable Switch, Power Up, One Essential Read) · NYT (Today's Headlines, The Morning, DealBook, On Tech, The Docket, Climate Forward) · WSJ (What's News, 10-Point, CEO Brief, Markets A.M., Climate & Energy) · Economist (Today, This Week) · The Lawyer · McKinsey · BCG · Bain. No expected daily missing. Skipped promos from WSJ and The Economist. Four Dec 2 evening issues (Reuters AI, Reuters Sustainable Finance, a DealBook alert, a WSJ email) and older backlog were filed unread."
- },
- {
-  "id": "sample-10-nov",
-  "date": "2026-11-10",
-  "kind": "sample",
-  "minutes": 9,
-  "inbox": 1,
-  "note": "Sample edition (10 November, built from web search) to test the layout. Live editions start Sunday 29 November.",
-  "glance": [
-   [
-    "Bank of England",
-    "raises rates to 4%, its first hike since 2023, and sees inflation near 5% by mid-2027.",
-    "boe"
-   ],
-   [
-    "US midterms:",
-    "Democrats take both chambers; AI data centres became a ballot-box issue.",
-    "midterms"
-   ],
-   [
-    "Anthropic's IPO filing",
-    "shows $17bn of quarterly revenue, but a swing to an operating loss.",
-    "anthropic"
-   ],
-   [
-    "Moorhouse",
-    "goes independent again via a private-equity-backed buyout.",
-    "moorhouse"
-   ],
-   [
-    "AI training opt-out:",
-    "Google and Microsoft back one shared robots.txt signal.",
-    "robots"
-   ]
-  ],
-  "sections": [
-   {
-    "id": "world",
-    "name": "World & geopolitics",
-    "minutes": 3,
-    "items": [
-     {
-      "k": "boe",
-      "h": "Bank of England raises Bank Rate to 4%",
-      "s": "First hike since 2023 as energy prices push inflation towards 5%.",
-      "facts": "The Monetary Policy Committee voted 8–1 for a quarter-point rise; the dissenter wanted 0.5 points. The Bank blames energy prices kept high by the Middle East conflict, expects inflation near 5% by mid-2027 and no return to 2% until 2028.",
-      "why": "Dearer borrowing weighs on client capital spending and deal activity, especially in energy-intensive sectors.",
-      "angles": [
-       [
-        "Bank of England",
-        "the aim is to stop energy costs spreading into other prices."
-       ],
-       [
-        "CNBC",
-        "Bailey ties the outlook to progress on settling the conflict."
-       ],
-       [
-        "CPA",
-        "construction PMI fell to 43.6 and sterling weakened despite the hike."
-       ]
-      ],
-      "quote": [
-       "increase Bank Rate by 0.25 percentage points, to 4%",
-       "Bank of England"
-      ],
-      "sources": "Bank of England · CNBC · CPA",
-      "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
-      "pills": [],
-      "more": "It is the Bank's first rise since August 2023 and reverses the cutting cycle of the past two years. Policymakers stressed there is no preset path, but markets now expect another rise in February. Mortgage approvals were already falling before the decision, so housing and construction are the sectors to watch.",
-      "takeaways": [
-       "Bank Rate rises 0.25 points to 4%, the first increase since August 2023.",
-       "The vote was 8–1; one member wanted a bigger 0.5-point rise.",
-       "Energy prices linked to the Middle East conflict are the main driver.",
-       "Inflation is forecast near 5% by mid-2027, with 2% not reached until 2028.",
-       "Expect dearer borrowing for clients and a weaker housing and construction market."
-      ]
-     },
-     {
-      "k": "midterms",
-      "h": "Democrats win both chambers in US midterms",
-      "s": "Two years of divided government; investigations into the administration expected.",
-      "facts": "Democrats took the House and Senate, with a few races still being counted. The incoming House leadership is preparing investigations, and Republicans are questioning Trump's grip on the party.",
-      "why": "Divided government makes US policy harder to push through and adds policy risk for clients.",
-      "angles": [],
-      "sources": "Headline aggregators",
-      "url": "https://minitruearchivereal.substack.com/p/daily-headlines-november-8-2026",
-      "pills": [
-       "Low source depth"
-      ],
-      "takeaways": [
-       "Democrats have won control of both the House and the Senate.",
-       "A few races were still being counted when this was reported.",
-       "Investigations into the administration are being prepared.",
-       "Divided government makes big US policy changes harder for two years."
-      ]
-     },
-     {
-      "k": "israel",
-      "h": "Herzog asks Eisenkot to form Israel's government",
-      "s": "A setback for Netanyahu, but a coalition looks hard to build.",
-      "facts": "President Herzog gave Gadi Eisenkot, a former army chief and Netanyahu rival, the first chance to build a coalition. His path to a majority looks difficult.",
-      "why": "A change of government could shift Israel's approach to the Iran conflict driving energy prices.",
-      "angles": [],
-      "sources": "Euronews · Newsylist",
-      "url": "https://www.yahoo.com/news/world/articles/latest-news-bulletin-november-8th-110015540.html",
-      "pills": [],
-      "takeaways": [
-       "President Herzog has asked Gadi Eisenkot to try to form a government.",
-       "It is a setback for Benjamin Netanyahu.",
-       "Building a majority coalition looks difficult.",
-       "A new government could change Israel's approach to the Iran conflict."
-      ]
-     }
-    ]
-   },
-   {
-    "id": "ai",
-    "name": "AI & tech",
-    "minutes": 3,
-    "items": [
-     {
-      "k": "anthropic",
-      "h": "Anthropic opens its books ahead of a Nasdaq listing",
-      "s": "$17bn quarterly revenue, slowing growth and a swing to an operating loss.",
-      "facts": "An amended prospectus shows $17bn of revenue for the quarter to 30 September, up from $11.6bn, with growth slowing to about 47% and a swing to a $567m operating loss. A listing is likely around mid-November.",
-      "why": "The first listing of a company that does only AI will set the market's price for the sector.",
-      "angles": [
-       [
-        "Weekly AI Brief",
-        "the story is the cost of serving AI at scale."
-       ],
-       [
-        "CNBC",
-        "the story is timing, as voters sour on data centres."
-       ]
-      ],
-      "quote": [
-       "the first pure-play AI company to hit the public market",
-       "CNBC"
-      ],
-      "sources": "CNBC · Weekly AI Brief",
-      "url": "https://cnbc.com/2026/11/07/anthropic-ipo-ai-data-center-backlash.html",
-      "pills": [],
-      "more": "The filing also shows very large long-term commitments, mostly for computing power, and says short-term compute costs far more than capacity bought under multi-year deals. Price cuts during the quarter reduced revenue by several hundred million dollars. The listing is expected on Nasdaq and will be the first test of how public markets value a company that only sells AI.",
-      "takeaways": [
-       "Quarterly revenue reached $17bn, up from $11.6bn the quarter before.",
-       "Growth slowed to about 47% and the company swung to a $567m operating loss.",
-       "Compute commitments, mostly long-term, are very large.",
-       "A Nasdaq listing is expected around mid-November.",
-       "It will be the first big test of how public markets value an AI-only company."
-      ]
-     },
-     {
-      "k": "datacentres",
-      "h": "Data centres hit a political wall, and Google builds anyway",
-      "s": "Voters backed opponents of data centres; Google pledged $17bn in Wyoming.",
-      "facts": "Voters backed candidates who oppose data centres and AI data-centre stocks fell. In the same week Google took over an unfinished Wyoming project and pledged $17bn for it.",
-      "why": "Power, planning and local consent are becoming the main limits on AI growth.",
-      "angles": [],
-      "sources": "CampusX weekly · Malpass",
-      "url": "https://malpass.co/top-ai-stories-2026-11-08/",
-      "pills": [],
-      "takeaways": [
-       "Voters backed candidates opposed to new data centres.",
-       "AI data-centre stocks fell after the results.",
-       "Google still pledged $17bn for a Wyoming data centre bought from Crusoe.",
-       "Power, planning and local consent are becoming the main limits on AI growth."
-      ]
-     },
-     {
-      "k": "metr",
-      "h": "Independent check: AI is speeding up AI research",
-      "s": "METR finds AI roughly doubled the pace of Anthropic's research.",
-      "facts": "METR spent 11 weeks inside Anthropic and found AI has roughly doubled the pace of its research, while warning that much key evidence was redacted.",
-      "why": "AI that speeds up its own development is the central question in AI regulation.",
-      "angles": [],
-      "sources": "The Neuron · CampusX weekly",
-      "url": "https://campusxblogs.substack.com/p/top-ai-news-of-the-week-36-november",
-      "pills": [
-       "Weekly"
-      ],
-      "takeaways": [
-       "An independent evaluator spent 11 weeks inside Anthropic.",
-       "It found AI has roughly doubled the speed of Anthropic's research.",
-       "Much of the key evidence was redacted, limiting outside checks.",
-       "Self-accelerating AI is now the central question for regulators."
-      ]
-     }
-    ]
-   },
-   {
-    "id": "consulting",
-    "name": "Consulting",
-    "minutes": 2,
-    "items": [
-     {
-      "k": "moorhouse",
-      "h": "Moorhouse buys itself back from Expleo with LDC backing",
-      "s": "PE-backed management buyout of a 220-person transformation firm.",
-      "facts": "The transformation consultancy completed a management buyout backed by LDC, Lloyds Banking Group's private-equity arm, and plans to grow its IP and make acquisitions.",
-      "why": "Private equity keeps buying into mid-sized transformation consultancies, BIP's peer group.",
-      "angles": [],
-      "quote": [
-       "a management buyout of the business",
-       "Consultancy.uk"
-      ],
-      "sources": "Consultancy.uk",
-      "url": "https://www.consultancy.uk/news/46147/moorhouse-secures-investment-from-ldc-to-accelerate-growth",
-      "pills": [],
-      "more": "Moorhouse had been part of SQS, later folded into Expleo, since 2018. Existing partners stay in charge and the plan is to grow its own products and buy smaller firms. It is another sign that private equity sees mid-sized transformation consultancies as attractive platforms.",
-      "takeaways": [
-       "Moorhouse has bought itself back from Expleo in a management buyout.",
-       "The deal is backed by LDC, Lloyds Banking Group's private-equity arm.",
-       "The 220-person firm plans to grow its own products and buy smaller firms.",
-       "Private equity continues to target mid-sized transformation consultancies."
-      ]
-     },
-     {
-      "k": "oliverwight",
-      "h": "Idea of the day: AI doesn't replace honest planning",
-      "s": "Tools add value only when tied to real needs and human judgement.",
-      "facts": "At Oliver Wight's first conference, the argument was that AI tools only add value when tied to a real business need and built on candid planning.",
-      "why": "A useful frame for AI transformation work: process and behaviours first, then the tool.",
-      "angles": [],
-      "sources": "Consultancy.uk",
-      "url": "https://www.consultancy.uk/news/46135/oliver-wight-conference-2026-insists-that-human-skills-remain-at-the-heart-of-value-driven-enterprises",
-      "pills": [
-       "Insight"
-      ],
-      "takeaways": [
-       "AI tools only add value when tied to a real business need.",
-       "Honest planning and human judgement matter more than the tool itself.",
-       "A useful frame for client AI work: process and behaviours first."
-      ]
-     }
-    ],
-    "quick": "Deloitte names James Brass senior partner for the South East · The MCA opens entries for its 30th awards."
-   },
-   {
-    "id": "law",
-    "name": "Law & regulation",
-    "minutes": 1,
-    "items": [
-     {
-      "k": "robots",
-      "h": "Big AI firms agree one “don't train on my site” signal",
-      "s": "First industry-wide standard for consent over AI training data.",
-      "facts": "Google and Microsoft joined OpenAI and Anthropic in backing a single robots.txt setting that lets websites opt out of AI training; start dates vary into 2027.",
-      "why": "Relevant to IP and AI governance advice.",
-      "angles": [],
-      "sources": "Mezha",
-      "url": "https://mezha.net/eng/news/mezha-e70ac171dc1a4e4ac7cd5351_google_and_microsoft/",
-      "pills": [],
-      "takeaways": [
-       "Google and Microsoft now back a single robots.txt signal to opt out of AI training.",
-       "Anthropic already honours it; Microsoft starts in February 2027 and Google aims for 2027.",
-       "It is the first industry-wide standard for consent over training data."
-      ]
-     },
-     {
-      "k": "era",
-      "h": "Employment Rights Act: more provisions now in force",
-      "s": "Employers playing catch-up on new workplace rules.",
-      "facts": "Key parts of the 2025 Act came into force at the end of October, and research suggests many employers need to catch up to avoid breaches.",
-      "why": "HR and workforce programmes will need to change, a likely source of client work.",
-      "angles": [],
-      "sources": "Consultancy.uk",
-      "url": "https://www.consultancy.uk/news/country/united-kingdom",
-      "pills": [],
-      "takeaways": [
-       "More of the 2025 Employment Rights Act came into force at the end of October.",
-       "Many employers still need to update policies to avoid breaches.",
-       "HR and workforce changes are a likely source of client work."
-      ]
-     }
-    ]
-   }
-  ],
-  "save": {
-   "title": "Bank of England November minutes",
-   "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
-   "why": "How the Middle East conflict feeds into UK prices. About 15 minutes."
-  },
-  "held": "New Zealand election result (final count pending).",
-  "feeds": "Sample: built from web search, not newsletters.",
-  "updated": "06:52"
  }
 ]
