@@ -1,5 +1,640 @@
 [
  {
+  "id": "2026-12-09",
+  "date": "2026-12-09",
+  "kind": "daily",
+  "minutes": 25,
+  "note": "Built from Tuesday's afternoon and evening newsletters; Wednesday's morning issues had not arrived by 06:50.",
+  "inbox": 0,
+  "updated": "06:56",
+  "glance": [
+   [
+    "Shutdown:",
+    "a draft Pentagon memo would halt Ukraine aid and pull troops from Europe if funding lapses this week.",
+    "shutdown-memo"
+   ],
+   [
+    "Nvidia:",
+    "its top lawyer contradicts Jensen Huang, and prosecutors charge a Chinese executive over chip diversion.",
+    "nvidia-teter"
+   ],
+   [
+    "Iran:",
+    "US officials say the blockade will soon stop all Iranian oil sales.",
+    "iran-oil-blockade"
+   ],
+   [
+    "Germany:",
+    "the AfD takes power in Saxony-Anhalt, the first far-right state government since the war.",
+    "afd-saxony-anhalt"
+   ],
+   [
+    "Fed:",
+    "a quarter-point rise is expected today; gold has lost a third since January.",
+    "fed-gold"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "world",
+    "name": "World & geopolitics",
+    "minutes": 6,
+    "items": [
+     {
+      "k": "shutdown-memo",
+      "h": "Pentagon drafts plan to cut off Ukraine and pull troops from Europe if the government shuts down",
+      "s": "A draft Hegseth memo turns Trump's shutdown threat into an operational plan days before funding runs out.",
+      "facts": "Defense Secretary Pete Hegseth has prepared an unsigned draft memo that would stop all US support to Ukraine and withdraw thousands of troops from Europe if Congress fails to agree a spending deal. The House and Senate are split between a bare-bones stopgap and a sweeping 'mega bill', with funding due to lapse at the end of this week.",
+      "story": [
+       "President Trump's warning that a shutdown would mean pulling US forces back from abroad now has paperwork behind it. Reuters and the Wall Street Journal both obtained a draft memo prepared by Defense Secretary Pete Hegseth that would end all American support for Ukraine and bring thousands of troops home from Europe if federal funding lapses. Reuters says the unsigned document was handed to it by a Pentagon official.",
+       "The deadline is the end of this week, and Congress is not close. Republicans in the House are preparing a minimal stopgap, while the Senate, led by John Thune, is trying to assemble a far larger package that would also carry military funding, farm legislation and other priorities. The Journal reports that disputes over money for the Iran war and over food stamps are holding up the Senate effort, which could leave lawmakers falling back on a narrower bill. DealBook adds that Democrats want guarantees that new money will not fund offensive operations against Iran.",
+       "The memo matters because it ties US domestic budget politics directly to European security. Ukraine's new army chief said this week he sees no point in talks with Russia, and Washington's allies have little notice to plan for a sudden gap in intelligence, weapons and logistics. The Journal is already asking readers whether Ukraine support should be bound up with budget talks at all.",
+       "What happens next turns on the Senate's ability to pass something by Friday. If it cannot, the Pentagon document gives the White House a ready-made option, and European capitals will be watching whether it is signed."
+      ],
+      "takeaways": [
+       "A draft Pentagon memo would halt all US support to Ukraine if the government shuts down.",
+       "It would also withdraw thousands of US troops from Europe.",
+       "The House favours a bare-bones stopgap; the Senate is chasing a sweeping mega bill.",
+       "Iran war funding and food stamps are the main sticking points.",
+       "Funding runs out at the end of this week."
+      ],
+      "quote": [
+       "halt all support to Ukraine and withdraw US troops from Europe",
+       "Reuters"
+      ],
+      "why": "Clients with European defence, logistics or Ukraine exposure should have a shutdown scenario ready this week, not next.",
+      "angles": [
+       [
+        "Reuters",
+        "Leads on the memo itself, supplied by a Pentagon official."
+       ],
+       [
+        "WSJ",
+        "Focuses on the Senate's struggle and the Iran and food-stamp disputes."
+       ],
+       [
+        "NYT",
+        "Frames it as Trump using service cuts as leverage, with Thune adding farm and military bills."
+       ]
+      ],
+      "sources": "Reuters · WSJ · NYT",
+      "url": "https://www.reuters.com/world/europe/pentagon-readies-ukraine-aid-halt-european-troop-drawdown-if-no-budget-deal-2026-12-08/",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "afd-saxony-anhalt",
+      "h": "Germany gets its first far-right state government since the war",
+      "s": "The AfD won the vote for premier in Saxony-Anhalt, breaking the mainstream parties' firewall at state level.",
+      "facts": "Lawmakers in Saxony-Anhalt elected an Alternative for Germany candidate as state premier on Tuesday. It is the first time the far right has led a German state government since the Second World War.",
+      "story": [
+       "The Alternative for Germany party has taken control of a German state for the first time. Lawmakers in Saxony-Anhalt, in the east of the country, voted on Tuesday to make an AfD politician premier, letting the party form a state government. Reuters and the New York Times both describe it as the first far-right state government in Germany since the Second World War.",
+       "Until the vote, the open question was whether the mainstream parties could band together to block the AfD candidate in the state parliament. The Times had flagged on Tuesday morning that the result depended on that kind of last-minute manoeuvre. In the end it did not happen.",
+       "The result matters well beyond one state. German politics has been built on a 'firewall' that keeps the far right out of government at every level, and Saxony-Anhalt is the first place it has clearly failed. It also lands in a busy week for Europe's populist right: Spain's Vox is on course for national government after a swing to the right, and Marine Le Pen has been courting Italy's Giorgia Meloni.",
+       "The next questions are practical. A state government controls policing, schools and the administration of federal and EU money, so watch how Berlin and Brussels handle funding and cooperation, and how the national parties respond."
+      ],
+      "takeaways": [
+       "An AfD politician is now premier of Saxony-Anhalt.",
+       "It is Germany's first far-right state government since the Second World War.",
+       "Mainstream parties did not manage to block the vote.",
+       "It adds to a broader rise of Europe's populist right, including Vox in Spain.",
+       "State control gives the AfD power over policing, schools and how public money is spent."
+      ],
+      "quote": [
+       "Germany's first far-right state government since World War Two",
+       "Reuters"
+      ],
+      "why": "Companies with plants in eastern Germany, including chip and battery investments, now face a far-right state administration: review permits and subsidies.",
+      "sources": "Reuters · NYT",
+      "url": "https://www.reuters.com/world/germanys-far-right-afd-party-bids-win-power-saxony-anhalt-2026-12-08/",
+      "pills": []
+     },
+     {
+      "k": "iran-oil-blockade",
+      "h": "US says its blockade will soon stop Iran selling any oil",
+      "s": "Washington wants to force Tehran to talks on its nuclear programme, but fears it will try to fight its way out.",
+      "facts": "Senior US officials say the naval blockade launched in August will soon cut off Iran's oil sales altogether. The pressure has already raised inflation, drained energy reserves and cut wages in Iran, while some sanctioned 'shadow fleet' tankers are switching to legitimate trade to profit from high Hormuz freight rates.",
+      "story": [
+       "The US is tightening the screw on Iran. Senior administration officials told the Wall Street Journal that the naval blockade begun in August will shortly leave Tehran unable to sell any oil at all. The aim is to force the regime to choose between negotiating an end to its nuclear programme and risking economic collapse.",
+       "The campaign is already biting: the Journal says it has pushed up inflation, run down energy reserves and cut pay inside Iran. But the regime has not given ground, and officials worry it will try to break the blockade by force. That fits the pattern of recent days, with Iranian attacks on tankers and a US F-16 lost near the Strait of Hormuz to friendly fire.",
+       "The war is reshaping shipping. The Journal reports that 41 'shadow fleet' tankers which used to move sanctioned crude for Iran, Russia and Venezuela have moved into mainstream trade since March, drawn by the premiums shippers now pay to cross Hormuz. Others are profiting too: the Economist notes that Sinopec's profits were 25% higher in the six months to September than a year earlier as Chinese oil firms cash in on the Gulf crisis. Separately, Reuters reports that Chinese engineers helped install equipment at an Iranian factory run by a US-sanctioned aerospace firm linked to the armed forces.",
+       "Watch for Iran's response at sea, for oil prices (crude was around $82 on Tuesday) and for whether China's support for Iran becomes a new point of friction with Washington."
+      ],
+      "takeaways": [
+       "US officials say the blockade will soon stop all Iranian oil sales.",
+       "The goal is to force talks on Iran's nuclear programme.",
+       "Iran faces higher inflation, depleted energy reserves and pay cuts.",
+       "41 former shadow-fleet tankers have moved into legitimate trade since March.",
+       "Reuters reports Chinese engineers helped equip a sanctioned Iranian military-linked factory."
+      ],
+      "quote": [
+       "potentially forcing Tehran to negotiate an end to its nuclear program",
+       "WSJ"
+      ],
+      "why": "Energy, shipping and insurance clients should plan for an escalation phase in the Gulf rather than a de-escalation.",
+      "angles": [
+       [
+        "WSJ",
+        "Frames the blockade as nearing its end-game, and tracks the shadow fleet going legit."
+       ],
+       [
+        "Reuters",
+        "Focuses on Chinese technical help for Iran's military-linked industry."
+       ],
+       [
+        "The Economist",
+        "Points to Chinese oil majors as winners from the crisis."
+       ]
+      ],
+      "sources": "WSJ · Reuters · Economist",
+      "url": "https://www.wsj.com/world/middle-east/iran-will-soon-be-unable-to-sell-any-oil-because-of-blockade-u-s-officials-say-068b6884",
+      "pills": []
+     },
+     {
+      "k": "canada-exercises",
+      "h": "The Pentagon plans to push Canada out of key US-led military exercises",
+      "s": "Internal messages seen by the New York Times show a widening rift between two long-standing allies.",
+      "facts": "The Defense Department plans to remove Canada's military from some US-led exercises and war games, according to internal communications reviewed by the New York Times. The move signals a deepening breach between the two neighbours' armed forces.",
+      "story": [
+       "One of the closest military partnerships in the world is fraying. The New York Times reports, based on internal communications, that the US Defense Department plans to exclude Canada's armed forces from some American-led exercises and war games.",
+       "The two countries have trained and fought together for decades, and share continental air defence through NORAD. Being dropped from joint exercises would cut Canada out of the planning and practice that make that cooperation work, and would be a sharp signal from Washington at a time when the US is already pressing allies on defence spending and threatening to pull forces back from Europe if the government shuts down.",
+       "The Times describes the step as evidence of a deepening rift rather than a one-off. It sits alongside other strains in the relationship over trade and security, and comes as the Pentagon is reshaping its posture around the war with Iran.",
+       "What to watch: whether the exclusions are confirmed and which exercises they cover, how Ottawa responds, and whether other allies see this as a sign that access to US training and intelligence is becoming conditional on politics."
+      ],
+      "takeaways": [
+       "The Pentagon plans to remove Canada from some US-led exercises and war games.",
+       "The plan comes from internal communications reviewed by the New York Times.",
+       "It points to a deepening rift between two long-time military partners.",
+       "It adds to US pressure on allies, including the threatened troop pullback from Europe."
+      ],
+      "quote": [
+       "a deepening rift between two militaries that have spent decades working in solidarity",
+       "NYT"
+      ],
+      "why": "Defence suppliers working across the US–Canada border should check how exposed their programmes are to a cooling military relationship.",
+      "sources": "NYT",
+      "url": "https://www.nytimes.com/",
+      "pills": []
+     }
+    ],
+    "quick": "Israel: Gadi Eisenkot's bid to replace Netanyahu could hinge on military conscription for religious students (NYT) · Trump heads to Florida on Saturday for a record 23-day stay, hosting a two-day G-20 summit near Miami (WSJ) · White House communications director Steven Cheung will leave in the new year (WSJ) · Torrential rain damaged more than 100,000 tents in Gaza (Reuters) · An attack on the Reko Diq copper and gold project tests Pakistan's pitch to foreign investors (NYT) · Russia is preparing for central bank governor Elvira Nabiullina to stay for a fourth term (Reuters)."
+   },
+   {
+    "id": "ai",
+    "name": "AI & tech",
+    "minutes": 6,
+    "items": [
+     {
+      "k": "nvidia-teter",
+      "h": "Nvidia's top lawyer contradicts Jensen Huang, as prosecutors bring new chip-smuggling charges",
+      "s": "Transcripts show the general counsel telling Congress a different story from his CEO, and the DOJ widens the Megaspeed case.",
+      "facts": "Released transcripts show Nvidia general counsel Tim Teter telling House lawmakers he informed Jensen Huang 'right away' when sales to Megaspeed were blocked in October 2025; Huang told senators he learned much later. US prosecutors have also charged Chinese executive Shuwei 'Sam' Shao with helping divert Nvidia servers to China.",
+      "story": [
+       "Nvidia's crisis took another turn on Tuesday. Transcripts of closed-door House testimony given last week by Tim Teter, the company's general counsel, show him contradicting his chief executive on several points, according to the New York Times and the Wall Street Journal. Huang told senators he did not know about Nvidia's October 2025 block on sales to Megaspeed, the data-centre firm that employed Alice Huang, until much later. Teter says he told him immediately, and that Huang did not resist.",
+       "Teter also described Huang as Nvidia's ultimate policymaker, questioned whether the company could really track where its chips ended up, and said he now wonders whether Huang's affair coloured some decisions, including taking personal devices to China. He also told lawmakers that Nvidia promised China in 2020 not to move Mellanox resources to the US to win approval for the $7 billion deal.",
+       "Late on Tuesday, federal prosecutors charged Shuwei 'Sam' Shao, a Chinese executive, with helping Megaspeed keep ordering Nvidia servers after the 2025 block. The Journal says it is the first chip-diversion prosecution linked to Nvidia since the affair became public.",
+       "The administration is still standing by Huang: Vice President JD Vance said he is not under investigation. But House Republicans say Teter left them with more questions, an investor has sued the board for rehiring Huang, and Nvidia is still waiting to file delayed quarterly results. Huang returns to Capitol Hill on Thursday."
+      ],
+      "takeaways": [
+       "Teter says he told Huang about the Megaspeed block straight away; Huang says he learned later.",
+       "Teter told lawmakers he is no longer sure of Huang's motivations.",
+       "Prosecutors charged Shuwei 'Sam' Shao over diverting Nvidia servers to China.",
+       "Vance says Huang is not under investigation; House Republicans want more answers.",
+       "Huang faces another closed-door hearing on Thursday."
+      ],
+      "quote": [
+       "I don’t know what Jensen was thinking",
+       "NYT"
+      ],
+      "why": "Governance risk at the world's key AI supplier is now a live input into any client's AI infrastructure and export-control planning.",
+      "angles": [
+       [
+        "NYT",
+        "Asks whether more insiders will speak out and whether Huang is a national-security asset or risk."
+       ],
+       [
+        "WSJ",
+        "Sets out the two testimonies side by side and leads on the new criminal charges."
+       ],
+       [
+        "Reuters",
+        "Highlights the shareholder suit over Huang's reinstatement."
+       ]
+      ],
+      "sources": "NYT · WSJ · Reuters",
+      "url": "https://www.wsj.com/politics/policy/how-jensen-huang-and-his-top-lawyer-differed-in-their-testimony-1bf584b8",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "openai-stumbling",
+      "h": "OpenAI is losing ground just as money for AI gets harder to raise",
+      "s": "Flat revenue, a disappointing model and a half-filled funding round leave its IPO plans exposed.",
+      "facts": "OpenAI had more than $100 billion of cash at the end of the third quarter but is expected to burn about $45 billion this year against some $750 billion of commitments through 2030. Its revenue run rate was about $50 billion at the end of November, roughly flat on two months earlier.",
+      "story": [
+       "The Wall Street Journal's weekly AI newsletter argues that OpenAI has slipped from leader to also-ran at the worst possible moment. Venture investors are writing smaller cheques, the AI trade is wobbling, and Nvidia, which promised to invest up to $100 billion and helped secure a big Ohio data-centre lease, is fighting its own political and shareholder battles.",
+       "The numbers are stark. OpenAI held more than $100 billion of cash at the end of September, mostly from a huge round in March, but is reportedly on course to burn about $45 billion this year, with roughly $750 billion of commitments through 2030. Its October round raised less than half of the $30 billion it wanted, at a valuation below the $1.4 trillion it hoped for. GPT-6.2 got a lukewarm reception, and its annual revenue run rate of about $50 billion has barely moved in two months.",
+       "Anthropic, by contrast, earns more and loses less by focusing on business customers and coding; it listed last month and its shares trade about 37% above the offer price. OpenAI's push into advertising is growing, but the latest $3 billion figure was extrapolated from Cyber Monday.",
+       "There is reputational pressure too. A Journal investigation found OpenAI staff flagged a user's violent conversations months before the Tumbler Ridge school shooting in Canada and urged a police referral; the company banned the account instead. Victims have filed more than 30 lawsuits."
+      ],
+      "takeaways": [
+       "OpenAI's revenue run rate was about $50 billion at end-November, roughly flat in two months.",
+       "It is expected to burn about $45 billion this year.",
+       "Its October round raised less than half of its $30 billion goal.",
+       "Anthropic's shares trade about 37% above their IPO price.",
+       "More than 30 lawsuits accuse OpenAI of failing to warn police before a mass shooting."
+      ],
+      "quote": [
+       "it’s quickly running out of both",
+       "WSJ"
+      ],
+      "why": "Enterprise buyers locked into one model provider should keep a second supplier warm: vendor finances are now a real risk factor.",
+      "sources": "WSJ",
+      "url": "https://www.wsj.com/tech/ai/openai-is-stumbling-at-exactly-the-wrong-time-4bce1c8c",
+      "pills": [
+       "Weekly"
+      ]
+     },
+     {
+      "k": "uk-ai-chatbots",
+      "h": "Britain moves to bring AI chatbots under its online safety law",
+      "s": "Ministers want to close a gap that leaves standalone chatbots outside rules on illegal content.",
+      "facts": "The UK government has proposed extending the Online Safety Act to standalone AI chatbots. Separately, up to 200 platforms face Britain's under-16 social media ban, due to begin in May 2027, unless they remove addictive features.",
+      "story": [
+       "Britain is widening its online safety regime to cover AI. Reuters reports that the government has proposed bringing standalone chatbots under the Online Safety Act, after ministers concluded that some services sit outside the rules designed to tackle illegal content. Chatbots built into existing platforms are already partly covered; the change would catch services whose main product is the AI itself.",
+       "It comes alongside a tougher stance on children's use of social media. Reuters says up to 200 platforms will fall under the UK's ban on under-16s, which is due to start in May 2027, unless they strip out addictive features. Australia's equivalent ban has been running for a year, with Meta saying it has removed about 1.5 million accounts.",
+       "The political backdrop is a government keen to be seen shaping AI safety rather than just hosting AI investment. Prime Minister Andy Burnham met OpenAI's Sam Altman on Tuesday to discuss international safeguards, according to Reuters. In the US, Microsoft's president is calling for mandatory safety testing of advanced models, and a new California bill would put state-appointed auditors inside large AI labs.",
+       "The detail of the UK proposal, including how Ofcom would enforce it and what duties chatbot makers would carry, is the next thing to watch. The direction of travel is clear: AI products are being folded into existing content-safety law rather than waiting for a separate AI act."
+      ],
+      "takeaways": [
+       "The UK wants standalone AI chatbots covered by the Online Safety Act.",
+       "Ministers say some AI services currently escape illegal-content rules.",
+       "Up to 200 platforms face the under-16 social media ban from May 2027 unless they drop addictive features.",
+       "Andy Burnham met Sam Altman to discuss international AI safeguards."
+      ],
+      "quote": [
+       "close a regulatory gap that ministers say has left some services beyond the reach",
+       "Reuters"
+      ],
+      "why": "Any client deploying a customer-facing chatbot in the UK should map it against Online Safety Act duties now.",
+      "sources": "Reuters",
+      "url": "https://www.reuters.com/legal/litigation/uk-plans-extend-online-safety-law-standalone-ai-chatbots-2026-12-08/",
+      "pills": []
+     },
+     {
+      "k": "datacentre-scrutiny",
+      "h": "Data centres head for the political spotlight as Big Tech drops secrecy deals",
+      "s": "Democrats open inquiries into Musk's AI empire while Meta, Amazon and Microsoft abandon local NDAs.",
+      "facts": "Rep. Jamie Raskin has written to Elon Musk and data-centre company QTS about their projects and their agreements with local governments. Meta has joined Amazon and Microsoft in ending confidentiality agreements for data-centre projects amid a local backlash.",
+      "story": [
+       "With Democrats set to control Congress next year, scrutiny of the AI building boom is starting early. The Wall Street Journal reports that Representative Jamie Raskin of Maryland has written to Elon Musk and to executives at data-centre developer QTS, asking about their projects and the agreements they struck with local governments. The paper expects investigations into data centres' effect on communities and the environment, and into Musk's AI-driven businesses, to step up next year.",
+       "The companies are already adjusting. The New York Times reports that Meta will stop requiring local officials to sign non-disclosure agreements to work on data-centre projects, following Amazon and Microsoft. Such agreements have been a flashpoint in towns that learned late what was being built and how much power and water it would use.",
+       "The pressure is not only political. The Journal says carmakers are bracing for another chip shortage as data centres absorb supply, and SpaceX is forecast to spend more than $300 billion on AI next year, more than triple this year. The new US permitting law also makes data centres pay more for grid connections.",
+       "Not everywhere is hostile: the Journal notes that Latin America has largely welcomed data-centre investment for the jobs it brings. But in the US the era of quiet deals with county boards is ending, and developers should expect hearings, disclosure demands and tougher local negotiations."
+      ],
+      "takeaways": [
+       "Jamie Raskin has written to Elon Musk and QTS about data-centre deals with local governments.",
+       "Meta, Amazon and Microsoft have dropped data-centre NDAs with officials.",
+       "Carmakers fear a new chip shortage as data centres soak up supply.",
+       "SpaceX's AI spending is forecast to top $300 billion next year.",
+       "Latin America is mostly welcoming the build-out."
+      ],
+      "quote": [
+       "as the companies face a backlash over the A.I. computing sites",
+       "NYT"
+      ],
+      "why": "Site-selection and infrastructure clients should budget for disclosure and community engagement as standard, not optional.",
+      "sources": "WSJ · NYT",
+      "url": "https://www.wsj.com/politics/policy/congressional-democrats-ramp-up-scrutiny-of-elon-musk-and-data-centers-528b4110",
+      "pills": []
+     }
+    ],
+    "quick": "The NSA says it is working with AI companies to protect them from foreign spies targeting their technology and staff (Reuters) · The EU ordered Amazon and Microsoft to comply with its Big Tech gatekeeper rules (Reuters) · The New York Times sued SpaceX's AI unit for copyright infringement over AI training (Reuters) · Five US state leaders want to delay Anthropic's entry into a stock index, citing SpaceX volatility (Reuters) · Australia Post says a hack exposed data on 5 million customers (Reuters) · Volkswagen's board is split over using Chinese software in Europe (Reuters)."
+   },
+   {
+    "id": "consulting",
+    "name": "Consulting",
+    "minutes": 2,
+    "items": [
+     {
+      "k": "mck-europe-industrials",
+      "h": "McKinsey: nearly half of Europe's industrial companies are under financial strain",
+      "s": "The firm's Industrials Practice sets out six turnaround approaches for a 'European way' back to competitiveness.",
+      "facts": "McKinsey research finds 45 percent of European industrial companies show heightened financial stress or outright distress. Its Industrials Practice leaders, Dorothee Herring and Steffen Fuchs, point to six proven turnaround approaches.",
+      "story": [
+       "McKinsey's Industrials Practice has put a number on the pressure facing European manufacturers. Its research finds that 45 percent of the continent's industrial companies show heightened financial stress, and some are in distress. The note is introduced by Dorothee Herring and Steffen Fuchs, who lead the practice globally.",
+       "The firm's argument is that Europe needs its own route back to competitiveness rather than copying American or Chinese models. It offers six turnaround fundamentals that it says have worked for companies in this position; the email does not list them, so the full article is needed for the detail.",
+       "The context is grim for the sector. China now makes nearly a third of the world's manufactured goods and its exports jumped more than 30% in November, Europe's energy costs remain high with the Gulf war disrupting supply, and Thyssenkrupp swung to a net loss for its 2026 financial year on Tuesday. McKinsey links the piece to its wider work on lifting Europe's growth and productivity.",
+       "For consultants, the takeaway is that restructuring and performance work in European industry is likely to keep growing. The interesting question is whether 'the European way' means protecting jobs and supply chains while cutting costs, and how that squares with the EU's own debate about loosening competition rules to build bigger champions."
+      ],
+      "takeaways": [
+       "45 percent of European industrial companies show heightened financial stress or distress.",
+       "McKinsey proposes six proven turnaround approaches.",
+       "The piece argues for a distinctly European path to competitiveness.",
+       "It ties into McKinsey's broader work on European growth and productivity."
+      ],
+      "quote": [
+       "45 percent of European industrial companies exhibit heightened levels of financial stress",
+       "McKinsey"
+      ],
+      "why": "Expect a steady pipeline of turnaround, cost and portfolio work across European industrials in 2027.",
+      "sources": "McKinsey",
+      "url": "https://www.mckinsey.com/industries/industrials/our-insights/regaining-the-competitiveness-of-europes-industrials-the-european-way",
+      "pills": [
+       "Insight"
+      ]
+     }
+    ],
+    "quick": "Also from McKinsey: 'Transforming Europe: bold moves to lift a continent' and 'Productivity reimagined'."
+   },
+   {
+    "id": "business",
+    "name": "Business debrief",
+    "minutes": 6,
+    "items": [
+     {
+      "k": "tesla-spacex-after",
+      "h": "After the Tesla–SpaceX collapse: valuation sank the deal, and SpaceX must fund AI alone",
+      "s": "Directors could not agree how to value Tesla against SpaceX; now SpaceX faces a $300 billion AI bill on its own.",
+      "facts": "The merger talks failed mainly over the relative value of Tesla and SpaceX in an all-stock deal, with Musk recused. Tesla lost about as much market value on Monday as three and a half Fords, and SpaceX is forecast to spend more than $300 billion on AI next year.",
+      "story": [
+       "More detail has emerged on why the largest merger ever attempted fell apart on Monday. Elon Musk stepped back from the talks because he controls SpaceX and holds roughly 20 percent of Tesla's votes, so directors of each company negotiated. According to DealBook and the Wall Street Journal, they could not agree how to value Tesla relative to SpaceX in an all-stock deal, with Tesla shareholders demanding a large premium even as some admitted the shares were already inflated by merger hopes.",
+       "The market verdict was harsh. Tesla was the second-worst performer in the S&P 500 on Monday, losing as much market value as three and a half Fords, according to the Journal's Spencer Jakab. SpaceX shares rose early on Tuesday.",
+       "The bigger issue is money. The Journal says analysts expect SpaceX to spend more than $300 billion on AI next year, more than triple this year and on a par with Amazon. Tesla's roughly $45 billion of cash and its share price would have made that easier to finance; alone, SpaceX has fewer and probably dearer options. The two already share costs on Terafab, a giant chip plant.",
+       "Could it come back? Wall Street thinks so and Musk clearly prefers one company. But a revived deal would face a Democratic Congress, questions about a US government contractor owning Tesla's Chinese factories, and possibly a Democratic White House after 2028. Meanwhile, the New York Times has sued SpaceX's AI unit over training on its articles."
+      ],
+      "takeaways": [
+       "Directors failed to agree Tesla's value relative to SpaceX in an all-stock deal.",
+       "Musk recused himself because of his control of SpaceX and about 20% of Tesla's votes.",
+       "Tesla lost as much market value as three and a half Fords on Monday.",
+       "SpaceX's AI spending is forecast to exceed $300 billion next year.",
+       "Antitrust, China and politics would complicate any revival."
+      ],
+      "quote": [
+       "fell apart in large part over how to value Tesla relative to SpaceX",
+       "NYT"
+      ],
+      "why": "A reminder that in mega-deals between related companies, relative valuation and governance, not strategy, decide the outcome.",
+      "angles": [
+       [
+        "NYT",
+        "Weighs the strategic case and the antitrust and China hurdles to a revival."
+       ],
+       [
+        "WSJ",
+        "Focuses on SpaceX's financing gap and why Wall Street still expects a deal."
+       ],
+       [
+        "Reuters",
+        "Calls it a valuation deadlock."
+       ]
+      ],
+      "sources": "NYT · WSJ · Reuters",
+      "url": "https://www.wsj.com/business/deals/a-valuation-hurdle-torpedoed-the-tesla-spacex-merger-at-the-11th-hour-9f34f42c",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "fed-gold",
+      "h": "The Fed is expected to raise rates today, and gold's slump shows what tightening does",
+      "s": "Gold has lost a third of its value since January as US rates and the dollar climb.",
+      "facts": "The Federal Reserve ends its two-day meeting today and is widely expected to raise rates by another quarter point. Gold, which hit records in late January, had lost a third of its value by late November; silver lost two-thirds.",
+      "story": [
+       "The Federal Reserve announces its decision today, and markets expect another quarter-point rise, with the real debate being how many more follow. The Journal's Spencer Jakab says hikes next year could pause only if the recent AI sell-off turns into a full bear market or a jobs slowdown proves more than a blip. The US 10-year Treasury yield was about 5.02% on Tuesday and the dollar index hit its highest level in more than a year and a half on Friday.",
+       "Gold shows the cost of that backdrop. Silver rose 136% in 2025 and gold had its best year since the 1970s, drawing in retail buyers. Both peaked in late January 2026; by late November gold had lost a third of its value and silver two-thirds, despite a Middle East war and fiscal worries that would normally support them. Chris Watling of Longview Economics calls it a classic bubble that has not yet hit capitulation, and finds no link between central bank buying and the price.",
+       "That buying continues regardless: Reuters reports the People's Bank of China extended its purchases in November, probably overtaking France and Italy to hold the world's third-largest official reserves behind the US and Germany, excluding the IMF. UBS still sees gold at $5,000 an ounce by the end of 2027, against about $3,800 on Monday.",
+       "Jakab's warning is that a strong rebound in gold next year would probably mean trouble for the economy and for stocks."
+      ],
+      "takeaways": [
+       "The Fed is expected to raise rates by a quarter point today.",
+       "Gold has lost a third of its value from January's peak; silver two-thirds.",
+       "The US 10-year yield is around 5% and the dollar is at a 19-month high.",
+       "China's central bank kept buying gold in November.",
+       "UBS still forecasts $5,000 gold by end-2027."
+      ],
+      "quote": [
+       "the precious metals were in a classic bubble",
+       "WSJ"
+      ],
+      "why": "With US rates heading higher still, refresh hurdle rates and refinancing assumptions in any 2027 plan.",
+      "sources": "WSJ · Reuters",
+      "url": "https://www.wsj.com/finance/stocks/gold-can-glitter-again-but-be-careful-what-you-wish-for-ff01a45b",
+      "pills": []
+     },
+     {
+      "k": "china-exports-nov",
+      "h": "China's exports jump more than 30% in November",
+      "s": "The surge puts China on course to beat last year's record $1.19 trillion trade surplus.",
+      "facts": "Chinese exports rose more than 30% year on year in November, according to the Wall Street Journal. That puts the country on track to exceed its $1.19 trillion trade surplus of last year.",
+      "story": [
+       "China's export machine is still accelerating. The Wall Street Journal reports that exports in November were more than 30% higher than a year earlier, putting the country on course to surpass last year's trade surplus of $1.19 trillion, itself a record.",
+       "The figure lands a day after reporting that China now produces close to a third of the world's manufactured goods, up from about 5% in 2000, and as the Economist argues the country is defying economic logic by manufacturing ever more. Cheap Chinese goods are spreading across markets that the US has closed off with tariffs, and Vietnam's announcement of an 86-story Trump Tower in Hanoi is, according to the New York Times, partly an effort to fend off steep American tariffs of its own.",
+       "For Europe, the numbers add to the strain on manufacturers already squeezed by energy costs: McKinsey says 45 percent of European industrials are under financial stress. Expect louder calls in Brussels for trade defences, and the EU is already considering an overhaul of antitrust policy to help its companies compete.",
+       "Next to watch are China's own November inflation and credit figures, the response of trading partners, and whether Chinese goods blocked by US tariffs keep rerouting through third countries."
+      ],
+      "takeaways": [
+       "Chinese exports rose more than 30% year on year in November.",
+       "China is on track to beat last year's $1.19 trillion trade surplus.",
+       "China already makes close to a third of the world's manufactured goods.",
+       "Trade partners, including the EU, face growing pressure to respond."
+      ],
+      "quote": [
+       "putting the country on track to surpass its $1.19 trillion trade surplus last year",
+       "WSJ"
+      ],
+      "why": "European manufacturing clients should stress-test 2027 plans for both Chinese price pressure and possible EU trade defences.",
+      "sources": "WSJ",
+      "url": "https://www.wsj.com/economy/trade/chinas-export-machine-roared-on-in-november-8671a9b0",
+      "pills": []
+     },
+     {
+      "k": "rice-geopolitical-risk",
+      "h": "Condoleezza Rice tells CEOs geopolitical risk is now a boardroom job",
+      "s": "China is a technological, economic and military peer, she says, and AI brings a 'frontier technology shock'.",
+      "facts": "Speaking at the WSJ CEO Council Summit, the former secretary of state said China is the first adversary to match the US technologically, economically and militarily. She urged boards to bring in people who understand both technology and geopolitics.",
+      "story": [
+       "Condoleezza Rice used the Wall Street Journal's CEO Council Summit on Monday to tell business leaders that geopolitics can no longer be delegated. China, she said, is the first US adversary that is a peer in technology, economics and military power, and under Xi Jinping it aims to replace the US as the dominant power. The hard task is untangling a world economy with China at its centre.",
+       "Her practical point was about accountability: when something goes wrong, it will be the chief executive, not the risk officer, called before Congress. Boards and C-suites need people who understand both the technical and the geopolitical sides of a problem, and who watch it constantly.",
+       "She flagged two specific threats. Executives tell her China's open AI models are good and cheap, but she worries about what a Chinese model could introduce into systems that touch US infrastructure such as the power grid. And cyberattacks that look criminal may be probes by state actors, so companies should be on heightened alert and share best practice. She praised Jamie Dimon's Alliance for Critical Infrastructure as an important step.",
+       "On AI and jobs, Rice warned of a coming frontier technology shock and urged CEOs to retrain staff rather than simply cut them, noting that most of the government's 37 retraining programmes do not work. In the same programme, Jim Collins argued that companies fail far more often from overreach than from complacency."
+      ],
+      "takeaways": [
+       "Rice calls China a peer adversary in technology, economics and military power.",
+       "She says CEOs, not risk officers, will answer to Congress when things go wrong.",
+       "She warns about Chinese open AI models in systems linked to US infrastructure.",
+       "She urges reskilling rather than pure headcount cuts as AI spreads."
+      ],
+      "quote": [
+       "There’s now going to be a frontier technology shock",
+       "WSJ"
+      ],
+      "why": "A useful framing for board-level geopolitical and AI-supplier risk reviews: who owns it, and who would testify.",
+      "sources": "WSJ",
+      "url": "https://www.wsj.com/articles/how-ceos-should-define-geopolitical-risk-now-5730c611",
+      "pills": []
+     }
+    ],
+    "quick": "US 23-hour trading's first full days drew $9.4 billion of overnight volume, about double the prior average, Goldman says (NYT) · The New York Times is buying Letterboxd for $330 million (NYT) · A Jeff Bezos-backed group won approval to buy about 38% of Liverpool FC at a valuation of up to £6 billion (NYT) · A24 raised $400 million at about a $5 billion valuation (NYT) · New York's governor and mayor are pushing higher taxes on large companies and the wealthy (NYT, WSJ) · Thyssenkrupp swung to a net loss for fiscal 2026 and Toll Brothers' profit fell sharply on higher borrowing costs (WSJ)."
+   },
+   {
+    "id": "law",
+    "name": "Law & legal industry",
+    "minutes": 3,
+    "items": [
+     {
+      "k": "cravath-la",
+      "h": "Even Cravath is looking to expand, with a possible Los Angeles office",
+      "s": "The famously New York-centric firm has scouted space in Century City, Reuters reports.",
+      "facts": "Cravath, which rarely hires laterals and keeps most of its 500 lawyers in New York, has explored opening a Los Angeles office, including looking at space in Century City, according to four people familiar with the matter.",
+      "story": [
+       "Cravath, Swaine & Moore has built its reputation on doing things differently: a lockstep culture, very few lateral hires and most of its roughly 500 lawyers in one New York office. Now, according to a Reuters column by Sara Randazzo, even Cravath is thinking about growth. Four people familiar with the plans say the firm has explored opening in Los Angeles and has scouted office space in Century City.",
+       "The column frames it as a sign of a grow-or-die market. The largest firms have been expanding offices, practices and headcount to keep up with clients and with rivals that have used private-equity-style economics and big lateral packages to scale. Big Law's structure is also being shaken up from outside: Weil Gotshal & Manges is dissolving, private equity is circling law firms, and AI is pushing firms such as Linklaters towards fixed fees.",
+       "For Cravath, Los Angeles would bring it closer to West Coast technology, media and private capital clients, where rivals have built big presences. It would also test whether its culture travels, since an office on the other coast would almost certainly need lateral partners.",
+       "Nothing has been announced, so the next signals are a lease, a named partner hire or recruitment of associates in California. If Cravath does move, it will be read across the market as confirmation that standing still is no longer an option even for the most elite firms."
+      ],
+      "takeaways": [
+       "Cravath has explored opening a Los Angeles office, according to four people.",
+       "It has looked at space in Century City.",
+       "Most of its roughly 500 lawyers are in New York and it rarely hires laterals.",
+       "The move would reflect a grow-or-die climate in Big Law."
+      ],
+      "quote": [
+       "Cravath has long been the firm that does things its own way",
+       "Reuters"
+      ],
+      "why": "Law-firm strategy is converging on scale; expect more geographic expansion and lateral hiring across the top tier.",
+      "sources": "Reuters",
+      "url": "https://www.reuters.com/legal/legalindustry/grow-or-die-legal-climate-even-cravath-has-eyes-expansion-2026-12-08/",
+      "pills": []
+     },
+     {
+      "k": "pershing-legora",
+      "h": "Pershing Square drops Harvey for Legora",
+      "s": "Bill Ackman's hedge fund switches legal AI platforms, calling its new choice a 'superior product'.",
+      "facts": "In-house lawyers at Pershing Square have moved from legal AI platform Harvey to its rival Legora, The Lawyer reports. Chief executive Bill Ackman says Legora is the better product with a more sustainable model.",
+      "story": [
+       "The race between legal AI platforms has a high-profile switcher. The Lawyer reports that the in-house legal team at Pershing Square, the hedge fund run by Bill Ackman, has stopped using Harvey and moved to Legora. Ackman says Legora is a superior product with a more sustainable model.",
+       "Harvey and Legora are two of the most prominent AI tools aimed at lawyers, competing for both law firms and corporate legal departments. A public endorsement from a prominent client matters in a market where buyers are still working out which platforms deliver, and where vendors are spending heavily to win share. Ackman's reference to a sustainable model suggests pricing and economics, not just features, were part of the decision.",
+       "It fits a wider theme in recent weeks. A survey by legal consultancy Harbor found that while firms are using AI, few corporate clients are seeing lower bills. Linklaters has said it will move about half its work to fixed fees as AI spreads. In-house teams are increasingly buying their own tools, which puts pressure on the hours they send to outside counsel.",
+       "Watch whether other in-house departments follow and whether Harvey responds on price. For law firms, the bigger point is that clients are now comparing AI vendors themselves, and will expect their advisers to show what the tools are saving."
+      ],
+      "takeaways": [
+       "Pershing Square's in-house lawyers have switched from Harvey to Legora.",
+       "Bill Ackman calls Legora a superior product with a more sustainable model.",
+       "In-house teams are increasingly choosing their own legal AI tools.",
+       "Clients still report few savings from law firms' AI use."
+      ],
+      "quote": [
+       "switched from using Harvey to rival legal AI platform Legora",
+       "The Lawyer"
+      ],
+      "why": "Legal AI is becoming a client-side purchase; firms need a clear story on how their own tools cut costs.",
+      "sources": "The Lawyer",
+      "url": "https://www.thelawyer.com/",
+      "pills": []
+     },
+     {
+      "k": "london-law-moves",
+      "h": "HSF Kramer keeps the UK litigation crown as Weil's London team scatters",
+      "s": "The Lawyer's rankings, Debevoise's latest Weil hire and Macfarlanes' bigger HQ point to a busy London market.",
+      "facts": "HSF Kramer is the UK's largest disputes firm by revenue for the third year running, according to The Lawyer's UK Litigation 50, with Linklaters climbing the table. Debevoise & Plimpton has hired a partner and counsel from the dissolving Weil Gotshal & Manges, its second Weil hire this week.",
+      "story": [
+       "Three items from The Lawyer show how London's legal market is moving. First, its annual UK Litigation 50 report ranks HSF Kramer as the country's biggest disputes practice by revenue for the third consecutive year, while Linklaters has moved up the table. The email does not give the revenue figures, so the full report is worth a look for the detail.",
+       "Second, the break-up of Weil Gotshal & Manges keeps feeding rivals. Debevoise & Plimpton is taking a partner and a counsel from Weil in London, its second hire from the firm in a week. Since Weil's dissolution was announced, its European teams have been picked off one by one, reshaping who is strong in restructuring and private equity work in the City.",
+       "Third, Macfarlanes is betting on growth with a new City headquarters from 2031 that adds about 100,000 square feet of space. That is a vote of confidence at a time when many firms have shrunk their footprints after the pandemic.",
+       "Taken together, the picture is of a London market where scale is rewarded, disputes revenue is a growing prize, and the collapse of a major US firm is a hiring opportunity for everyone else."
+      ],
+      "takeaways": [
+       "HSF Kramer is the UK's largest disputes firm by revenue for the third year in a row.",
+       "Linklaters has climbed The Lawyer's litigation rankings.",
+       "Debevoise has made its second Weil hire in London this week.",
+       "Macfarlanes will move to a bigger City HQ in 2031, adding about 100,000 sq ft."
+      ],
+      "quote": [
+       "the UK's largest disputes firm by revenue for the third year in a row",
+       "The Lawyer"
+      ],
+      "why": "Disputes is where London firms are growing fastest; watch for more lateral moves as Weil's teams find new homes.",
+      "sources": "The Lawyer",
+      "url": "https://www.thelawyer.com/",
+      "pills": []
+     }
+    ],
+    "quick": "Arkansas's Supreme Court will suspend dozens of lawyers whose failing bar exam scores were allegedly changed to passes (Reuters) · A judge awarded plaintiffs' lawyers $39.9 million in fees on the $210 million FIS settlement, below the $45.7 million requested (Reuters) · Nearly all lawyers in the DOJ antitrust division have reportedly been moved to immigration cases, raising questions about merger enforcement (NYT, citing CBS)."
+   },
+   {
+    "id": "climate",
+    "name": "Climate & energy",
+    "minutes": 2,
+    "items": [
+     {
+      "k": "powell-jobs-climate",
+      "h": "Laurene Powell Jobs pledges $3.4 billion for climate and hires Lisa Jackson",
+      "s": "The former EPA chief will run Waverley Street Foundation from April.",
+      "facts": "Laurene Powell Jobs plans to spend more than $3.4 billion on climate action over the next decade. Lisa P. Jackson, who led the Environmental Protection Agency under Barack Obama, will become chief executive of her Waverley Street Foundation in April.",
+      "story": [
+       "One of the world's richest women is doubling down on climate. The New York Times reports that Laurene Powell Jobs intends to spend more than $3.4 billion fighting climate change over the next ten years, and has appointed Lisa P. Jackson to lead the work.",
+       "Jackson ran the Environmental Protection Agency under President Barack Obama. She will take over in April as chief executive of the Waverley Street Foundation, the nonprofit Powell Jobs set up with $3.5 billion in 2021. It focuses on widening access to clean energy and promoting sustainable farming, and gave away $282 million in 2024, the latest year with public tax filings, making it one of the biggest players in climate philanthropy.",
+       "The timing matters. Federal climate policy has gone into reverse: the Times reports the administration has exempted polluters from rules, with a waived Texas plant now emitting carcinogens, while a new permitting law has passed over the objections of big environmental groups. UN climate talks in Turkey recently collapsed without a deal. Private money is becoming more important as public support falls away.",
+       "What to watch is how Jackson deploys the money: whether Waverley Street funds projects directly, backs advocacy and litigation, or works with states, and how it handles a political climate that is hostile to its goals in Washington."
+      ],
+      "takeaways": [
+       "Powell Jobs plans to spend more than $3.4 billion on climate over the next decade.",
+       "Former EPA head Lisa P. Jackson becomes Waverley Street's CEO in April.",
+       "The foundation started with $3.5 billion in 2021 and gave $282 million in 2024.",
+       "Private philanthropy is growing in importance as federal climate policy retreats."
+      ],
+      "quote": [
+       "a major force in climate philanthropy",
+       "NYT"
+      ],
+      "why": "Clean-energy and sustainable-agriculture ventures have a large new funder with a well-connected leader.",
+      "sources": "NYT",
+      "url": "https://www.nytimes.com/section/climate",
+      "pills": []
+     },
+     {
+      "k": "norway-arctic",
+      "h": "Norway narrows Arctic oil exploration to save its government",
+      "s": "A budget deal moves the ice-edge line south, putting more waters off-limits to drilling.",
+      "facts": "Norway's minority Labour government agreed a budget with its partners that further restricts where oil companies can explore in the Arctic. In return for accepting cuts to diesel taxes, the Greens won a southward shift in the ice-edge line that bars exploration.",
+      "story": [
+       "Norway's government has avoided collapse by giving ground on Arctic oil. Reuters reports that the minority Labour government reached a last-minute budget deal with its partners that will further restrict where companies can look for oil and gas in the far north.",
+       "The key concession went to the Greens. In exchange for accepting a cut in diesel taxes, they secured a move southwards of the ice-edge line, the boundary beyond which exploration is banned in Norway's northernmost waters. Those waters are rich in fish, seabirds, seals and polar bears, which is why the line has been at the centre of the debate over Arctic drilling.",
+       "The decision matters for European energy security. Norway is Western Europe's biggest oil producer and the largest supplier of gas to the EU and Britain, and Reuters notes its output is set to fall sharply after 2030 unless companies make significant new discoveries. Closing off frontier acreage makes that decline harder to offset, just as the EU considers relying more on LNG and the Gulf war disrupts supply.",
+       "Watch how oil companies operating in the Barents Sea react, whether licensing rounds are redrawn, and whether the deal holds the coalition together through 2027."
+      ],
+      "takeaways": [
+       "Norway's budget deal further limits Arctic oil and gas exploration.",
+       "The Greens won a southward move of the ice-edge line in return for diesel tax cuts.",
+       "Norway is Western Europe's biggest oil producer and the EU's top gas supplier.",
+       "Output is expected to fall sharply after 2030 without big discoveries."
+      ],
+      "quote": [
+       "a southward adjustment to the polar region's ice edge line",
+       "Reuters"
+      ],
+      "why": "European gas buyers should factor slower Norwegian upstream growth into long-term supply planning.",
+      "sources": "Reuters",
+      "url": "https://www.reuters.com/world/europe/norway-government-last-minute-budget-talks-avert-collapse-2026-12-07/",
+      "pills": []
+     }
+    ],
+    "quick": "The UN Water Conference runs in Abu Dhabi until 10 December, only the third such summit in nearly 50 years (Reuters) · First Quantum is preparing to reopen its Panama copper mine (Reuters) · California's rooftop solar industry is alarmed by the loss of a key property tax exemption (NYT) · New Mexico ordered urgent nuclear waste cleanup at Los Alamos (NYT)."
+   }
+  ],
+  "save": {
+   "title": "The red flags OpenAI ignored before a mass school shooting (WSJ)",
+   "url": "https://www.wsj.com/tech/ai/openai-mass-school-shooting-tumbler-ridge-chatgpt-1410b91f",
+   "why": "An analysis of more than 28,000 messages showing what OpenAI's own investigators saw, and what the company chose to do: a hard case study in AI safety governance."
+  },
+  "held": "Japan and South Korea's new warmth (Economist) · Is AI to blame for the graduate recession? (Economist) · Poverty, not TikTok, drives Senegalese migration (Reuters) · Why trading strategies are amplifying market swings (WSJ).",
+  "feeds": "Read: NYT (Today's Headlines, The Morning, DealBook, Climate Forward) · WSJ (What's News, 10-Point, CEO Brief, Markets A.M., AI & Business weekly) · Reuters (Daily Briefing, Technology Roundup, Global Investor, Daily Docket, Sustainable Switch) · Economist Today · The Lawyer (daily and 1 alert) · McKinsey (1). No Reuters Power Up or One Essential Read; nothing new from BCG or Bain. Skipped 1 Economist promotional email. No new newsletter senders found in the inbox."
+ },
+ {
   "id": "2026-12-08",
   "date": "2026-12-08",
   "kind": "daily",
