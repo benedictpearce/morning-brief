@@ -1,5 +1,635 @@
 [
  {
+  "id": "2026-12-10",
+  "date": "2026-12-10",
+  "kind": "daily",
+  "minutes": 25,
+  "note": "Built from Wednesday's newsletters, including the evening Fed coverage; Thursday's morning issues had not arrived by the time of this run.",
+  "inbox": 0,
+  "updated": "06:53",
+  "glance": [
+   [
+    "Fed:",
+    "a unanimous quarter-point rise to 4%–4.25%, with two or three more hikes pencilled in for 2027.",
+    "fed-hike-dec"
+   ],
+   [
+    "Riyadh:",
+    "a Houthi strike damaged the Kingdom Tower and injured 13.",
+    "kingdom-tower"
+   ],
+   [
+    "Nvidia:",
+    "the delayed 10-Q is filed, Huang's pay is cut to $1, and Megaspeed's links to Chinese intelligence deepen.",
+    "nvidia-10q"
+   ],
+   [
+    "AI security:",
+    "Anthropic bans customers from AI code-breaking work as the NSA weighs 1990s-style controls.",
+    "ai-crypto-security"
+   ],
+   [
+    "Israel:",
+    "Eisenkot has an ultra-Orthodox coalition partner, and a vote to replace Netanyahu could come today.",
+    "eisenkot-deal"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "world",
+    "name": "World & geopolitics",
+    "minutes": 7,
+    "items": [
+     {
+      "k": "kingdom-tower",
+      "h": "Houthis hit Riyadh's Kingdom Tower as Gulf anger at Washington grows",
+      "s": "A strike on Saudi Arabia's best-known skyscraper injured 13, the latest in a run of Houthi attacks on Riyadh.",
+      "facts": "Yemen's Houthis struck the Kingdom Tower in central Riyadh, injuring 13 people according to officials and causing major damage. The group calls its strikes on the Saudi capital retaliation for Saudi attacks in Yemen.",
+      "story": [
+       "The Iran-aligned Houthi movement has hit the Kingdom Tower, the Riyadh skyscraper known for the inverted arch at its top. Saudi officials said 13 people were hurt, and the Wall Street Journal reports major damage to the building. Reuters witnesses saw the missile strike central Riyadh after the Houthis had publicly threatened the tower.",
+       "It is not a one-off. The attack is the latest in a series of Houthi strikes on the Saudi capital, which the group presents as payback for Saudi military action in Yemen. It lands while the wider Gulf war between the US and Iran is still running: the New York Times notes that Iran unexpectedly declared a national holiday, officially to fight flu and save energy, which it reads as a sign that the US naval blockade is biting.",
+       "The Economist adds the political backdrop. Gulf governments are angry with both Donald Trump and the Democrats, and it argues the old regional order is breaking up faster under this administration with nothing yet ready to replace it. It describes the frustration of Arab officials as startling but rational.",
+       "What to watch: whether Saudi Arabia responds militarily in Yemen, whether Riyadh's air defences are strengthened with US help, and whether insurers and companies with staff in the Saudi capital reassess risk. An attack on a landmark in the financial heart of Riyadh is a direct challenge to the kingdom's pitch as a safe regional business hub."
+      ],
+      "takeaways": [
+       "The Houthis struck Riyadh's Kingdom Tower, injuring 13 people.",
+       "It is the latest in a string of Houthi attacks on the Saudi capital.",
+       "The group says the strikes retaliate for Saudi attacks in Yemen.",
+       "Iran declared a surprise national holiday, a sign the US blockade is hurting.",
+       "The Economist says Gulf allies are furious with both Trump and the Democrats."
+      ],
+      "quote": [
+       "a skyscraper famous for its bottle-opener-shaped inverted arch",
+       "Reuters"
+      ],
+      "why": "Attacks on Riyadh's commercial core raise the risk premium on Saudi projects and on clients with Gulf exposure.",
+      "angles": [
+       [
+        "NYT",
+        "Frames it alongside signs that the US blockade is squeezing Iran."
+       ],
+       [
+        "Economist",
+        "Sees a breakdown of the Gulf's old order, with allies angry at both US parties."
+       ]
+      ],
+      "sources": "Reuters · WSJ · NYT · Economist",
+      "url": "https://www.reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/",
+      "pills": []
+     },
+     {
+      "k": "shutdown-stopgap",
+      "h": "House passes a stopgap to March as Senate Democrats balk and Ukraine waits",
+      "s": "Congress has competing plans and days left to avoid a shutdown that Trump says would cut Ukraine aid.",
+      "facts": "The House passed a narrower bill to fund the government through March, while Senate Democrats refused to advance a sweeping package whose text was not finished. Trump has said a shutdown would mean cutting aid to Ukraine and military commitments in Europe.",
+      "story": [
+       "Congress is now racing two different plans to keep the US government open. Republicans in the House and Senate each released stopgap bills to fund the government through March 19, and the House passed its narrower version on Wednesday. In the Senate, Democrats refused to move forward on a much larger spending package because its final contents had not been settled.",
+       "The incoming Democratic whip, Brian Schatz, said Democrats still expect to avoid a shutdown but will not vote for a bill they have not read. Several sticking points remain, according to the New York Times, including Democratic demands to end funding for offensive operations in the war with Iran; Senate Democrats say they are close to a deal with the White House on that.",
+       "The stakes run well beyond Washington. Trump has said a shutdown would mean halting aid to Ukraine and cutting US military commitments to Europe, following Tuesday's report of a draft Pentagon plan to do exactly that. Volodymyr Zelenskiy responded that keeping US troops in Europe is vital to deterring Russia, as Russia stepped up strikes on Ukraine's energy grid and two Ukrainian cities lost power.",
+       "Next: whether the Senate takes up the House bill or finishes its own package in the next few days. A lapse would test whether the White House really pulls back from Europe, which European governments and defence suppliers are now planning for."
+      ],
+      "takeaways": [
+       "The House passed a stopgap funding the government through March.",
+       "Senate Democrats balked at a bigger package whose text was unfinished.",
+       "Funding for offensive operations in the Iran war is a key sticking point.",
+       "Trump says a shutdown would cut Ukraine aid and US commitments to Europe.",
+       "Two Ukrainian cities are in blackout as Russia steps up energy strikes."
+      ],
+      "quote": [
+       "competing strategies and just days to avert a shutdown",
+       "WSJ"
+      ],
+      "why": "A shutdown now carries geopolitical as well as fiscal risk; European clients should plan for a sudden gap in US support.",
+      "sources": "WSJ · NYT · Reuters",
+      "url": "https://www.wsj.com/politics/policy/house-moves-to-prevent-shutdown-as-senate-struggles-with-megabill-a8f63455",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "eisenkot-deal",
+      "h": "Eisenkot strikes a deal with an ultra-Orthodox party; a vote could come today",
+      "s": "Israel's would-be prime minister is said to have the partner he needs to replace Netanyahu.",
+      "facts": "Gadi Eisenkot is said to have reached a coalition deal with a key ultra-Orthodox party. A vote to form a new government could come on Thursday.",
+      "story": [
+       "Gadi Eisenkot has reportedly secured a coalition agreement with a key ultra-Orthodox party, the New York Times says, a step that could let him replace Benjamin Netanyahu as Israel's prime minister. A parliamentary vote to form the new government could come as soon as Thursday.",
+       "The price of the deal is conscription. Eisenkot, a former army chief, has made removing Netanyahu his priority over forcing ultra-Orthodox men into military service, the issue that has split Israeli politics throughout the war years. Earlier this week he said he had the numbers to form a government; this agreement is what turns that claim into a working majority.",
+       "It is a notable trade-off for a former general, given how central the draft for religious students has been to Israeli politics. Bret Stephens, writing in the Times, argues that Israel's next leader needs to rebuild a sense of shared national purpose, which is harder if the coalition is built on keeping that exemption.",
+       "What to watch today: whether the vote is scheduled and passes, how Netanyahu's allies respond, and what the new government says about the war with Iran, Gaza and relations with Washington."
+      ],
+      "takeaways": [
+       "Eisenkot is said to have a coalition deal with a key ultra-Orthodox party.",
+       "A vote to form a new government could come on Thursday.",
+       "He has put replacing Netanyahu ahead of drafting ultra-Orthodox men.",
+       "The draft exemption remains a fault line in Israeli politics."
+      ],
+      "quote": [
+       "A vote to form a new government could come Thursday.",
+       "NYT"
+      ],
+      "why": "A change of government in Israel would reset regional risk assumptions in the middle of the Gulf war.",
+      "sources": "NYT",
+      "url": "https://www.nytimes.com/section/world/middleeast",
+      "pills": [
+       "Update",
+       "Low source depth"
+      ]
+     },
+     {
+      "k": "aoc-senate",
+      "h": "Ocasio-Cortez runs for the Senate, not the White House, leaving the left without a 2028 candidate",
+      "s": "She will seek Chuck Schumer's seat, and progressives are scrambling for a presidential contender.",
+      "facts": "Alexandria Ocasio-Cortez announced she will run in 2028 for the Senate seat Chuck Schumer is giving up, rather than for president. Progressives now lack an obvious 2028 presidential candidate.",
+      "story": [
+       "Alexandria Ocasio-Cortez has decided to run for the US Senate in 2028, for the New York seat Chuck Schumer is leaving, rather than for the presidency. She announced it less than two days after Schumer said he would retire, and potential rivals quickly stepped aside. If she wins she would be, at 39, the second-youngest woman to serve in the chamber.",
+       "The New York Times describes how she has changed since arriving in the House in 2018 as an outsider, learning that real change would mean staying in Congress and working its committees. Hakeem Jeffries, the incoming House speaker, called her a generational talent.",
+       "Her choice leaves progressives without an obvious presidential contender. Reuters reports many on the left saw her as their best hope for 2028. Bernie Sanders, 85, and Elizabeth Warren, 77, have both said they will not run; New York mayor Zohran Mamdani is ineligible; Ro Khanna is seen by some as too close to the tech industry; and Senator-elect Abdul El-Sayed says he is not running. The likeliest route for the left may be pressing established Democrats to adopt its priorities.",
+       "Why it matters beyond politics: Democrats take control of Congress next month, and the balance between the party's progressive and business-friendly wings will shape its agenda on tax, AI and Wall Street. The WSJ reports Wall Street is already looking for new allies as Schumer retires."
+      ],
+      "takeaways": [
+       "Ocasio-Cortez will run for Schumer's Senate seat in 2028, not for president.",
+       "She announced less than two days after Schumer's retirement news.",
+       "Sanders and Warren say they won't run; Mamdani is ineligible.",
+       "Progressives may focus on pushing mainstream Democrats leftward.",
+       "Wall Street is seeking new allies as the Democratic mix shifts."
+      ],
+      "quote": [
+       "like watching a time-lapse video of a legislator being formed",
+       "NYT"
+      ],
+      "why": "The shape of the Democratic Party matters for policy risk on tax, tech and finance from 2027.",
+      "sources": "NYT · Reuters · WSJ",
+      "url": "https://www.reuters.com/world/us/without-ocasio-cortez-us-progressives-scramble-find-2028-presidential-candidate-2026-12-08/",
+      "pills": []
+     },
+     {
+      "k": "south-sudan-famine",
+      "h": "South Sudan edges towards famine, and politics may block the response",
+      "s": "A UN-backed report due today expects catastrophic hunger to rise by half; the government could stall a famine declaration.",
+      "facts": "The IPC is due to report that the number of South Sudanese facing catastrophic hunger will rise by half to 110,000 by April. Experts will then decide within two weeks whether to declare famine, which the government could try to block.",
+      "story": [
+       "Reuters reports from Jonglei State, where families in areas once held by the opposition are surviving on water lily roots a year after army air strikes destroyed their villages. The UN-backed Integrated Food Security Phase Classification, the main global system for grading hunger crises, is due to report on Thursday.",
+       "It is expected to say that the number of South Sudanese facing catastrophic hunger will rise by half, to 110,000, by next April. A panel of experts will then have two weeks to decide whether to formally declare a famine. Only six famines have been declared since the IPC system began, including two in South Sudan and recent ones in Sudan and Gaza.",
+       "The Reuters exclusive centres on a political problem: a famine declaration can unlock large-scale aid, but if the South Sudanese government refuses to accept it, it could also block the help that would follow. The government's role in the conflict that caused the hunger makes that more likely.",
+       "What happens next: the IPC figures today, the expert panel's decision within a fortnight, and whether donors who are already stretched by crises in Sudan and Gaza can find money if a famine is declared."
+      ],
+      "takeaways": [
+       "The IPC reports today on hunger in South Sudan.",
+       "Catastrophic hunger is expected to rise by half to 110,000 people by April.",
+       "Experts will decide within two weeks whether to declare famine.",
+       "Only six famines have been declared since the IPC began.",
+       "The government could block a declaration, and with it the aid."
+      ],
+      "quote": [
+       "how politics can stand between a hunger emergency and the response to it",
+       "Reuters"
+      ],
+      "why": "Aid funding is already stretched; humanitarian and development clients face hard prioritisation calls.",
+      "sources": "Reuters",
+      "url": "https://www.reuters.com/world/africa/inside-hunger-zone-south-sudan-famine-looms-2026-12-09/",
+      "pills": []
+     }
+    ],
+    "quick": "US Supreme Court: justices across the spectrum voiced misgivings about deporting migrants to third countries where they have no ties, though several conservatives questioned whether courts can intervene; a ruling is due by late June (WSJ, Reuters) · Germany: the AfD formally took power in Saxony-Anhalt, the first far-right state government since 1945 (NYT, Economist) · China showed off swarming strike drones built for mass production at its air show (Reuters) · Switzerland will join a UK-led task force on corrupt money and stolen assets from next year (Reuters) · FBI Director Patel made an unannounced trip to Russia (WSJ) · Britain awarded the George Cross to a 7-year-old girl who protected two children in a knife attack (NYT)."
+   },
+   {
+    "id": "ai",
+    "name": "AI & tech",
+    "minutes": 6,
+    "items": [
+     {
+      "k": "nvidia-10q",
+      "h": "Nvidia cuts Huang's pay to $1 and files its delayed report as Megaspeed's spy links deepen",
+      "s": "The 10-Q is in, with $65 billion-plus of profit, but auditors, prosecutors and voters are still circling.",
+      "facts": "Nvidia cut Jensen Huang's annual pay to $1, with Huang forfeiting $189 million of unvested awards, while two other executives get $15 million retention bonuses. It filed its delayed quarterly report showing more than $65 billion of net income on $115.8 billion of revenue.",
+      "story": [
+       "Nvidia beat its second filing deadline. The chip maker published its delayed quarterly report on Wednesday, showing more than $65 billion of net income on $115.8 billion of revenue and setting out details of the investigations it faces. At the same time it cut Jensen Huang's annual pay to $1; he gives up $189 million of unvested equity awards. Finance chief Colette Kress and top lawyer Tim Teter will each receive $15 million retention bonuses.",
+       "The scandal around Megaspeed, the data centre operator at its centre, keeps widening. Federal prosecutors in New York charged a Chinese executive, Shuwei Shao, with working with Megaspeed to divert Nvidia technology to China, the first time US authorities have named the company in such a scheme. The New York Times reports US intelligence shows several Megaspeed executives, not only Alice Huang, were in contact with China's Ministry of State Security. Megaspeed denies employing or authorising the charged executive, and the attorney-general, Todd Blanche, still insists Huang and Nvidia are not under investigation.",
+       "The WSJ's Jonathan Weil argues the real power now sits with PwC, Nvidia's auditor. Last week's late-filing notice admitted serious failures in financial-reporting processes; PwC has given no sign of quitting, but Huang's return complicates its judgement. Public opinion is turning too: a Reuters/Ipsos poll finds Americans take a dim view of Huang and are sceptical of AI, in contrast to Trump's praise.",
+       "Next: market reaction to the filing, any change in PwC's position, and Democratic investigations once the new Congress sits in January."
+      ],
+      "takeaways": [
+       "Nvidia filed its delayed 10-Q: over $65 billion net income on $115.8 billion revenue.",
+       "Huang's pay is cut to $1 and he forfeits $189 million of unvested awards.",
+       "Kress and Teter each get $15 million retention bonuses.",
+       "A Chinese executive was charged with helping Megaspeed divert Nvidia technology to China.",
+       "US intelligence says several Megaspeed executives were in contact with China's spy agency."
+      ],
+      "quote": [
+       "forfeited $189 million in unvested equity awards",
+       "WSJ"
+      ],
+      "why": "A live case study in governance, audit risk and national-security exposure for any client in the AI supply chain.",
+      "angles": [
+       [
+        "WSJ",
+        "Focuses on pay, the filing and the auditor's leverage over Huang."
+       ],
+       [
+        "NYT",
+        "Focuses on Megaspeed's links to Chinese intelligence."
+       ]
+      ],
+      "sources": "WSJ · NYT · Reuters",
+      "url": "https://www.wsj.com/tech/nvidia-files-its-delayed-quarterly-financial-report-865ca899",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "ai-crypto-security",
+      "h": "Anthropic bans AI code-breaking work as Washington pulls AI labs into national security",
+      "s": "The NSA weighs 1990s-style crypto controls, the CIA reportedly briefs AI firms, and bitcoin feels the heat.",
+      "facts": "Anthropic says it will bar customers, including vetted security professionals, from using its models to develop new code-breaking techniques. The NSA is weighing security clearances for cryptography researchers and a first look at AI-backed code-breaking findings.",
+      "story": [
+       "The fallout from AI's progress on the maths behind encryption keeps spreading. Anthropic said this week it will ban customers from using its models to develop new or improved code-breaking techniques, including vetted security professionals in its own cyber verification programme. That goes further than Saturday's joint statement with OpenAI restricting customers from probing widely used cryptography for weaknesses.",
+       "Reuters reports the NSA is considering security clearances for people doing sensitive cryptography work, limits on commercial AI users testing algorithms, and a first look at significant findings, which would be the toughest controls since the 1990s. Google paused its AI cryptography research in November and Anthropic has been on hold since October; one person said the pause has already cost Anthropic nearly two months. Critics argue foreign labs will simply do the work instead, and clearance rules would shut out foreign-born staff.",
+       "The security state is moving closer to the labs in other ways. The Washington Post, cited by DealBook, reports the CIA is sharing top-secret intelligence on Chinese AI with leading model companies, despite long-standing policy against industrial espionage. The NSA says foreign actors are actively targeting frontier labs, and Microsoft's Brad Smith wants legal limits on the most dangerous capabilities.",
+       "Markets are pricing the risk. The Economist argues a cryptography breakthrough could finish off bitcoin after a sharp slump. Watch for a formal NSA rule and how banks and payment firms speed up their move to post-quantum encryption."
+      ],
+      "takeaways": [
+       "Anthropic will ban customers from developing new code-breaking techniques.",
+       "The NSA is weighing clearances and a first look at AI code-breaking research.",
+       "Google and Anthropic have paused AI cryptography work at the NSA's request.",
+       "The CIA is reportedly sharing intelligence on Chinese AI with US labs.",
+       "The Economist says a crypto breakthrough could be fatal for bitcoin."
+      ],
+      "quote": [
+       "the most stringent US restriction on cryptographic technology since the 1990s",
+       "Reuters"
+      ],
+      "why": "Every client relying on today's encryption needs a post-quantum and AI-era migration plan; regulators will ask.",
+      "angles": [
+       [
+        "Reuters",
+        "Sees controls as likely to fail because maths crosses borders."
+       ],
+       [
+        "Economist",
+        "Frames the threat through markets, starting with bitcoin."
+       ]
+      ],
+      "sources": "Reuters · NYT · Economist",
+      "url": "https://www.reuters.com/technology/openai-anthropic-speed-up-efforts-prevent-cryptography-attacks-2026-12-05/",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "ai-trade-china-models",
+      "h": "Cheap Chinese models eat into OpenAI and Anthropic as the AI trade keeps unwinding",
+      "s": "The S&P 500 looks calm, but money is fleeing AI's former stars and equal-weighting is winning.",
+      "facts": "The WSJ says the S&P 500's resilience hides a deepening selloff in the AI trade's hottest names. OpenAI and Anthropic are losing market share to US tech giants and to cheap Chinese open-weight models.",
+      "story": [
+       "The headline index is hiding the damage. The Wall Street Journal says the S&P 500 has held up because investors have rotated into almost anything other than the AI winners of earlier this year, while those names keep falling. Higher interest rates, doubts that the multitrillion-dollar AI investment wave will pay off, and the Nvidia drama have all hurt sentiment. Nasdaq 100 futures were down nearly 0.9% before the Fed decision.",
+       "Competition is the newer worry. WSJ columnist Christopher Mims writes that OpenAI and Anthropic are still growing but losing share, both to established US tech giants and to cheaper open-weight models from China that companies and developers are switching to. That squeezes pricing power just as the labs need revenue to fund their computing bills, and as officials from five US states and New York City ask index providers to slow Anthropic's fast-track entry into stock indexes after its record IPO.",
+       "There are knock-on effects. Oracle, which has borrowed heavily to become an AI cloud provider, has lost half its value this year. Apollo's CEO warned of risks to the AI ecosystem if a dominant player pulls back. Spencer Jakab notes the S&P 500 Equal Weight Index is having its best year since the financial crisis, a pattern that has historically followed periods of extreme concentration.",
+       "Watch Broadcom and Adobe's results and whether the Fed's signal of more hikes in 2027 deepens the rotation."
+      ],
+      "takeaways": [
+       "The AI trade's leaders are still selling off while the wider S&P 500 holds up.",
+       "OpenAI and Anthropic are losing share to big US tech firms and cheap Chinese models.",
+       "Oracle has lost half its value this year after heavy AI borrowing.",
+       "The equal-weight S&P 500 is having its best year since the financial crisis.",
+       "State officials want index providers to slow Anthropic's index entry."
+      ],
+      "quote": [
+       "The market is masking its AI pain.",
+       "WSJ"
+      ],
+      "why": "Model prices are falling fast; clients should build AI business cases on cheaper, interchangeable models, not one vendor.",
+      "sources": "WSJ · Reuters",
+      "url": "https://www.wsj.com/tech/ai/openai-anthropic-china-ai-model-competition-7ae7665b",
+      "pills": []
+     },
+     {
+      "k": "ai-backlash",
+      "h": "Voters sour on AI as Democrats, Microsoft and banks call for tougher rules",
+      "s": "A Reuters/Ipsos poll, a Warren speech and Brad Smith's warning point to a regulatory turn in 2027.",
+      "facts": "A Reuters/Ipsos poll finds Americans take a dim view of Jensen Huang and are sceptical of AI. Elizabeth Warren is arguing that the Huang saga shows the danger of letting tech companies regulate themselves.",
+      "story": [
+       "Public and political patience with the AI industry is thinning. A new Reuters/Ipsos poll finds Americans take a dim view of Nvidia's Jensen Huang and are sceptical of the technology itself, sharply at odds with President Trump's praise of the embattled executive.",
+       "Democrats are lining up to act on that mood when they take control of Congress next month. Senator Elizabeth Warren is set to argue in a speech that the Huang affair shows the danger of letting tech companies police themselves, the WSJ reports, previewing a push for tougher AI rules. Microsoft's president, Brad Smith, went further than most industry voices in a blog post, warning that AI is advancing faster than society's ability to keep people safe and backing legal limits on developing and using the most dangerous capabilities.",
+       "Pressure is also coming from business. The banking industry renewed calls for stricter rules on AI agents before letting them on to banking platforms, according to Semafor. In Britain, regulators opened a probe into whether Meta is unfairly restricting rival AI assistants on WhatsApp, a sign competition law will be used to keep AI distribution open.",
+       "What to watch: Democratic committee agendas in January, whether any Republicans back limits after the Nvidia scandal, and how the UK case develops. For companies, the direction is towards more disclosure, testing and liability for AI systems, not less."
+      ],
+      "takeaways": [
+       "A Reuters/Ipsos poll shows Americans are sceptical of AI and of Huang.",
+       "Warren will argue that tech self-regulation has failed.",
+       "Microsoft's Brad Smith backs legal limits on the most dangerous AI capabilities.",
+       "Banks want tougher rules before AI agents can use their platforms.",
+       "The UK is probing Meta over rival AI assistants' access to WhatsApp."
+      ],
+      "quote": [
+       "moving faster than our collective ability to keep the public safe",
+       "NYT"
+      ],
+      "why": "Plan for an AI rulebook in 2027: governance, audit trails and agent controls will become client requirements.",
+      "sources": "Reuters · WSJ · NYT",
+      "url": "https://www.reuters.com/world/americans-sour-nvidia-ceo-huang-skeptical-ai-reutersipsos-poll-finds-2026-12-09/",
+      "pills": []
+     }
+    ],
+    "quick": "Who owns an AI discovery? Amazon and Lila Sciences, partners in a $100 million materials deal, each say they own the results (Reuters) · Google will install a quantum computer at MIT, its first on-premises deployment (Reuters) · The New York Times is suing SpaceX's AI unit for copyright infringement (NYT) · Spotify is cutting 5% of jobs as it reshapes for AI (Reuters) · Australia fined TikTok, the first penalty under its under-16 social media ban (Reuters)."
+   },
+   {
+    "id": "consulting",
+    "name": "Consulting",
+    "minutes": 1,
+    "items": [
+     {
+      "k": "mck-state-of-fashion",
+      "h": "McKinsey: fashion has cut its way back to profit, but efficiency won't drive the next phase",
+      "s": "The State of Fashion 2027 expects low single-digit growth and rising pressure from AI start-ups and Chinese challengers.",
+      "facts": "McKinsey says fashion returned economic profit to growth in 2025 by cutting costs, discounting less and carrying leaner stock. It expects growth in 2027 to stay in the low single digits.",
+      "story": [
+       "McKinsey's annual State of Fashion report, produced with The Business of Fashion, says the industry has adapted well to a tough market. By cutting costs, discounting less and running leaner inventories, fashion companies returned the sector's economic profit to growth in 2025.",
+       "The warning is that this playbook is close to exhausted. McKinsey expects growth in 2027 to remain in the low single digits, and investors now want to know where the next phase of growth will come from. Brands also face rising competition from AI-enabled start-ups and from Chinese challenger brands, which echoes the speed with which Chinese manufacturers have taken share in other consumer markets, such as electric cars in Europe.",
+       "The firms pulling ahead, the report says, share two traits: a clearly defined target customer and a distinctive brand and product proposition. Those companies are building momentum even when the overall market is flat. McKinsey and The Business of Fashion will discuss the findings in a live session on December 14.",
+       "For advisers, the shift is from cost programmes to growth strategy: customer segmentation, brand positioning, product and the use of AI in design, marketing and supply chains."
+      ],
+      "takeaways": [
+       "Fashion returned economic profit to growth in 2025 through cost cuts, less discounting and leaner stock.",
+       "Growth in 2027 is expected to stay in the low single digits.",
+       "AI-enabled start-ups and Chinese challenger brands are raising competition.",
+       "Winners have a clear target customer and a distinctive brand and product.",
+       "A live discussion of the report is set for December 14."
+      ],
+      "quote": [
+       "efficiency alone will no longer be enough to drive value creation",
+       "McKinsey"
+      ],
+      "why": "Retail and consumer work is shifting from cost-out to growth and brand strategy; expect demand for growth diagnostics.",
+      "sources": "McKinsey",
+      "url": "https://www.mckinsey.com/industries/retail/our-insights/state-of-fashion",
+      "pills": [
+       "Insight"
+      ]
+     }
+    ],
+    "quick": "Accenture: the Americas CEO it fired over a relationship with an employee forfeits nearly $14 million, the WSJ reports (follow-up to Tuesday) · McKinsey also re-sent its piece on getting more value from existing AI compute (covered 4 December)."
+   },
+   {
+    "id": "business",
+    "name": "Business debrief",
+    "minutes": 6,
+    "items": [
+     {
+      "k": "fed-hike-dec",
+      "h": "The Fed raises rates to 4%–4.25% and signals more to come in 2027",
+      "s": "A unanimous quarter-point rise, days after Trump privately pressed governors to cut, with housing already at a 16-year low.",
+      "facts": "The Fed's 12-member committee unanimously raised its benchmark rate by a quarter point to 4%–4.25%. Most officials expect two or three more increases next year.",
+      "story": [
+       "The Federal Reserve raised interest rates by a quarter of a percentage point on Wednesday, taking its benchmark rate to 4%–4.25%. The decision was unanimous, and most officials projected two or three more increases in 2027 because inflation is proving stubborn. Stocks swung sharply: the major indexes fell on the hawkish message before recovering their losses.",
+       "The move came days after President Trump, through his aide Natalie Harp, emailed Fed governors on Saturday urging them to cut rates to the lowest in the world, the New York Times reported. Trump has insisted publicly that there is no inflation. The White House has also scheduled an in-person hearing next week in its case against Fed governor Lisa Cook. The chairman, Kevin Warsh, usually avoids forward guidance, so the dot plot carried more weight than usual.",
+       "The economy is already feeling higher borrowing costs. Existing-home sales fell 6.2% in November to an annual rate of 3.49 million, the lowest since 2010, with mortgage rates above 7%; 2026 sales look set to fall below four million for the first time since 1995. Separately, the US trade deficit rose 15% to $120.3 billion in October as AI companies imported chips.",
+       "Next: how markets price the 2027 path, whether Trump escalates against the Fed, and the effect on debt-funded AI building and on crypto, which has already fallen sharply."
+      ],
+      "takeaways": [
+       "The Fed raised rates a quarter point to 4%–4.25%, unanimously.",
+       "Most officials see two or three more rises in 2027.",
+       "Trump had privately emailed governors urging a big cut.",
+       "Existing-home sales fell to their lowest level since 2010.",
+       "The US trade deficit jumped 15% in October on AI chip imports."
+      ],
+      "quote": [
+       "most officials projecting two or three more increases next year",
+       "WSJ"
+      ],
+      "why": "Higher-for-longer US rates hit valuations, deal financing and capital-heavy AI and property plans; stress-test client cases.",
+      "angles": [
+       [
+        "NYT",
+        "Emphasises the clash with Trump over Fed independence."
+       ],
+       [
+        "WSJ",
+        "Emphasises the hawkish outlook and the housing slump."
+       ]
+      ],
+      "sources": "WSJ · NYT · Reuters",
+      "url": "https://www.wsj.com/politics/policy/fed-signals-a-longer-inflation-fight-with-another-rate-hike-cfb29070",
+      "pills": []
+     },
+     {
+      "k": "ceo-succession",
+      "h": "Buffett, Huang, Levi's and Oracle: why CEO succession is back on board agendas",
+      "s": "Berkshire planned for a sudden handover and Nvidia didn't; other companies are experimenting with new models.",
+      "facts": "A Reuters column contrasts Berkshire Hathaway's prepared succession with Nvidia's turmoil over Jensen Huang. At a WSJ CEO summit, Levi's and Oracle bosses described unusual approaches to leadership transitions and shared power.",
+      "story": [
+       "Two of the biggest companies in the S&P 500 have just shown boards the value of planning ahead. Reuters columnist Ross Kerber contrasts Berkshire Hathaway, which had prepared for a sudden change of CEO before Warren Buffett died at 96, with Nvidia, where Jensen Huang resigned and then returned before investigations had finished, inviting hard questions at his Senate hearing on December 3. Board experts told Kerber Berkshire's shareholders were better off for the preparation.",
+       "At the WSJ CEO Council Summit, Levi Strauss's Michelle Gass explained why she left the CEO job at Kohl's in 2023 to become Levi's president for a year as a CEO-in-training, with no guarantee of the top job. She called it a chance to learn the brand and set up the whole team for success.",
+       "Oracle offered another model. Chief executive Mike Sicilia shares the role with Clay Magouyrk, while founder Larry Ellison remains chief technology officer and executive chairman. Sicilia said tough calls are settled by an equally weighted vote among the three. That structure is being tested as Oracle's heavy AI infrastructure spending has halved its share price this year.",
+       "Separately, one adviser is proposing a chief national security officer for companies in sensitive industries, after Nvidia created a chief compliance officer role. Expect investors to press boards on emergency succession plans in 2027 proxy season."
+      ],
+      "takeaways": [
+       "Berkshire planned for a sudden CEO change; Nvidia did not.",
+       "Levi's used a year-long CEO apprenticeship for Michelle Gass.",
+       "Oracle runs on two co-CEOs plus Larry Ellison, deciding by vote.",
+       "Oracle has lost half its value this year amid heavy AI spending.",
+       "An adviser suggests a chief national security officer for sensitive sectors."
+      ],
+      "quote": [
+       "only Berkshire prepared for a sudden CEO transition",
+       "Reuters"
+      ],
+      "why": "Succession and leadership-model reviews are a natural board advisory conversation this proxy season.",
+      "sources": "Reuters · WSJ",
+      "url": "https://www.reuters.com/sustainability/sustainable-finance-reporting/ukulele-strummer-or-leather-bro-every-ceo-needs-successor-2026-12-09/",
+      "pills": []
+     },
+     {
+      "k": "amca-defence-tech",
+      "h": "Defence-tech start-up Amca raises $960 million to buy factories and fix supply bottlenecks",
+      "s": "Valued at $3.65 billion, it has bought nine US parts makers; defence VC has already beaten last year's total.",
+      "facts": "Amca raised $960 million, including $660 million of equity led by Andreessen Horowitz and $300 million of debt, at a $3.65 billion valuation. Venture spending on defence tech reached $67.4 billion by the end of September.",
+      "story": [
+       "Amca, a start-up trying to clear bottlenecks in the aerospace and defence supply chain, has raised $960 million at a valuation of $3.65 billion, DealBook reports. The round combines $660 million of equity led by Andreessen Horowitz, with Lightspeed Venture Partners and Caffeinated Capital among others, and $300 million of debt arranged by JPMorgan Chase and Erebor Bank.",
+       "Its model is to buy rather than build. Amca has acquired nine US factories that design and supply components to major military and aerospace contractors, which gives it skilled technicians and the certifications needed to make parts. One example is a plant in upstate New York making ball bearings for motion-control systems in aircraft such as the F-35, where founder Jai Malik wants to cut lead times from over a year to a few weeks. It works with the Army's Tobyhanna depot, has more than 60 projects and about 15 customers, and expects annualised revenue of $100 million or more by year-end.",
+       "It is part of a broader boom. According to PitchBook, venture spending on defence tech has grown 230% since 2020 and reached $67.4 billion by the end of September, already above last year's $56.6 billion. Drone maker AeroVironment's shares jumped on strong results this week.",
+       "The challenge is the customer: the military buys slowly, and changing a supply chain built on long-qualified suppliers is hard. Watch whether Amca's roll-up model is copied across other industrial niches."
+      ],
+      "takeaways": [
+       "Amca raised $960 million at a $3.65 billion valuation.",
+       "Andreessen Horowitz led $660 million of equity, plus $300 million of debt.",
+       "It has bought nine US factories making defence and aerospace parts.",
+       "Defence-tech VC reached $67.4 billion by September, above all of last year.",
+       "It expects $100 million or more of annualised revenue by year-end."
+      ],
+      "quote": [
+       "The lead time for new ball bearings is often 60 weeks-plus",
+       "NYT"
+      ],
+      "why": "Defence supply-chain roll-ups are a growing deal theme for PE, operations and industrial-strategy work.",
+      "sources": "NYT",
+      "url": "https://www.nytimes.com/section/business/dealbook",
+      "pills": []
+     },
+     {
+      "k": "restructuring-cuts",
+      "h": "Spotify, Volkswagen and Boeing cut jobs as restructuring spreads",
+      "s": "Spotify trims 5% for the AI era, VW books $3.8 billion of job-cut costs, and Boeing prepares layoff notices.",
+      "facts": "Spotify is cutting about 400 jobs, or 5% of staff. Volkswagen will book $3.8 billion of job-cut costs in 2026 and Boeing plans to issue layoff notices.",
+      "story": [
+       "A cluster of big companies announced cuts on Wednesday. Spotify said it will trim 5% of its workforce, around 400 people, as it reshapes its operations for the AI era and as generative AI raises new piracy concerns for the music industry.",
+       "Volkswagen said it will book $3.8 billion of costs related to job cuts in 2026 and lowered its sales forecast slightly as Europe's biggest carmaker speeds up a broad restructuring under competitive pressure. That pressure is visible in Italy, where the New York Times reports a tiny Leapmotor model from China became the best-selling electric car just over two years after arriving.",
+       "Boeing plans to send layoff notices, which analysts worry could undermine its top priority of raising 737 production. The company says the cuts will not affect 737 MAX output, but the WSJ reports that building wings fast enough is already the main brake on the ramp-up. Lululemon cut its outlook after a weak start to the holiday season, and its shares fell more than 8% before the open.",
+       "Together these point to companies cutting fixed costs as rates rise and growth slows, while trying to protect investment in AI and key products. Watch for further European auto and industrial restructuring in early 2027."
+      ],
+      "takeaways": [
+       "Spotify is cutting 5% of staff, about 400 jobs.",
+       "VW will book $3.8 billion of job-cut costs and trimmed its sales forecast.",
+       "Boeing will issue layoff notices but says 737 MAX output is protected.",
+       "Wing production is slowing Boeing's 737 ramp-up.",
+       "Lululemon cut its outlook after a weak holiday start."
+      ],
+      "quote": [
+       "trimming 5% of its workforce",
+       "Reuters"
+      ],
+      "why": "Cost-restructuring demand is rising in autos, aerospace and media; pair cuts with productivity and AI redesign.",
+      "sources": "Reuters · WSJ · NYT",
+      "url": "https://www.reuters.com/business/world-at-work/spotify-cuts-5-its-jobs-2026-12-09/",
+      "pills": []
+     }
+    ],
+    "quick": "Samsung agreed to buy cooling-systems maker Modexus Solutions for $14.5 billion; its shares jumped 23% premarket (WSJ) · Saudi Arabia's PIF is reportedly near a deal to combine Savvy Games with Electronic Arts stakes (FT via NYT) · Manchester United shares rose on a report Saudi investors are in talks to buy the club at up to £7.7 billion (NYT) · Trafigura will pay a record $8 billion to its traders (FT via NYT) · Polymarket's $1 billion raise is on hold (FT via NYT) · The US Labor Department finalised a rule allowing private credit and crypto in 401(k) plans (NYT)."
+   },
+   {
+    "id": "law",
+    "name": "Law & legal industry",
+    "minutes": 3,
+    "items": [
+     {
+      "k": "weil-pilon",
+      "h": "Weil reverses its redundancy pay promise to London staff as rivals pick off partners",
+      "s": "It drops a promised 13 weeks' notice pay while Paul Hastings poaches a PE partner.",
+      "facts": "Weil Gotshal & Manges will no longer pay City employees the 13 weeks of payment in lieu of notice it had promised. Paul Hastings is set to hire a Weil private equity partner in London, two weeks after his move to Sidley Austin was announced.",
+      "story": [
+       "The wind-down of Weil Gotshal & Manges's London office is getting harder for the people left behind. The Lawyer reports the firm no longer plans to pay City employees the 13 weeks of payment in lieu of notice it had previously promised, a reversal that will hit staff who were counting on that money as the firm dissolves.",
+       "Partners, meanwhile, are in demand. Paul Hastings is set to hire a private equity partner from Weil in London, two weeks after that partner's move to Sidley Austin had been announced, cutting into Sidley's hiring spree from the firm. The private equity rainmaker who stepped away from her incoming executive partner role before Weil's collapse has also spoken publicly for the first time, describing her heartbreak at the firm's complicated end.",
+       "The pattern is familiar from earlier law firm failures: rivals compete hard for rainmakers and their teams, while support staff and junior lawyers bear more of the cost. Weil's break-up has already reshaped the London private equity market, one of its strongest practices.",
+       "What to watch: whether staff challenge the change in notice pay, how many more partners and teams land at US rivals, and whether clients follow them."
+      ],
+      "takeaways": [
+       "Weil will no longer pay London staff the 13 weeks' notice pay it promised.",
+       "Paul Hastings is hiring a Weil PE partner who had been announced for Sidley.",
+       "Weil's would-be leader spoke publicly about the firm's demise.",
+       "Rivals are competing for Weil's private equity rainmakers."
+      ],
+      "quote": [
+       "13 weeks of payment in lieu of notice it had previously promised",
+       "The Lawyer"
+      ],
+      "why": "A reminder that a firm's collapse falls hardest on staff; clients should check team continuity on live PE matters.",
+      "sources": "The Lawyer",
+      "url": "https://www.thelawyer.com/",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "aba-accreditation",
+      "h": "The US strips the American Bar Association of its power to accredit law schools",
+      "s": "Nearly 200 law schools have 18 months to find a new accreditor after the Education Department acted.",
+      "facts": "The Education Department revoked the ABA's authority to accredit law schools, saying it pushed a progressive agenda and put diversity, equity and inclusion ahead of quality. Nearly 200 schools have 18 months to find a new accreditor.",
+      "story": [
+       "The US Education Department has revoked the American Bar Association's authority to accredit law schools, the Wall Street Journal reports. The department said the association had improperly pushed a progressive political agenda and put diversity, equity and inclusion ahead of quality assurance.",
+       "The decision escalates the Trump administration's long-running fight with the country's leading legal organisation. Nearly 200 ABA-accredited law schools now have 18 months to find another accreditor.",
+       "It matters for the profession because accreditation sits at the start of the pipeline into practice: many states tie eligibility for the bar exam to graduating from an ABA-accredited school. Unless states change their rules or a new accreditor emerges quickly, schools, students and state bars face uncertainty. It also fits a wider pattern of federal pressure on the legal sector, including a government subpoena to a nonprofit that places students in law firm fellowships, which has hired a Quinn Emanuel partner to fight it.",
+       "Next: a likely legal challenge from the ABA, the response from state supreme courts that regulate bar admission, and which bodies apply to become accreditors."
+      ],
+      "takeaways": [
+       "The Education Department revoked the ABA's power to accredit law schools.",
+       "It accused the ABA of a progressive agenda and of prioritising DEI.",
+       "Nearly 200 law schools have 18 months to find a new accreditor.",
+       "Many states tie bar eligibility to ABA accreditation.",
+       "A law firm fellowship nonprofit is fighting a federal subpoena."
+      ],
+      "quote": [
+       "18 months to find a new accreditor",
+       "WSJ"
+      ],
+      "why": "Regulation of the profession is becoming political; firms' graduate pipelines and DEI programmes face more scrutiny.",
+      "sources": "WSJ · Reuters",
+      "url": "https://www.wsj.com/us-news/education/american-bar-association-stripped-of-ability-to-accredit-law-schools-7b13da4f",
+      "pills": []
+     },
+     {
+      "k": "mishcon-us",
+      "h": "Mishcon de Reya plans a US return six years after leaving New York",
+      "s": "The London firm is preparing a comeback across the Atlantic, The Lawyer reveals.",
+      "facts": "Mishcon de Reya is planning to return to the US six years after it closed its New York office, according to The Lawyer.",
+      "story": [
+       "Mishcon de Reya is planning to re-enter the US market, six years after it shut its New York office, The Lawyer reports as an exclusive. Details of timing, location and practice focus have not yet been made public.",
+       "The move fits a broader push for scale across the legal market. Earlier this week Cravath was reported to be exploring a Los Angeles office, and US firms continue to grow in London by hiring teams from Weil's break-up. A US presence would let a London firm follow its clients and cross-border disputes into the world's largest legal market.",
+       "Its previous New York office closed in 2020, so the firm will want to show this attempt is better planned and properly resourced.",
+       "What to watch: whether Mishcon opens through lateral hires or a combination, which cities it picks, and whether other UK independents follow as the US remains the largest legal market in the world."
+      ],
+      "takeaways": [
+       "Mishcon de Reya plans to return to the US.",
+       "It closed its New York office six years ago.",
+       "Details of timing and practices have not been disclosed.",
+       "The move fits a wider push for scale by law firms."
+      ],
+      "quote": [
+       "six years after it closed its office in New York",
+       "The Lawyer"
+      ],
+      "why": "Cross-border expansion by mid-sized UK firms creates strategy, market-entry and lateral-hiring advisory work.",
+      "sources": "The Lawyer",
+      "url": "https://www.thelawyer.com/",
+      "pills": [
+       "Low source depth"
+      ]
+     }
+    ],
+    "quick": "Legora is preparing for a possible IPO and hunting for a corporate lawyer who has taken a company public (The Lawyer) · A judge gave preliminary approval to Fenwick's $54 million settlement with FTX customers (Reuters) · Quinn Emanuel is suing to recover a stolen $17 million tax refund cheque (Reuters) · A Texas judge refused to let Sectra use AI tools to review Cisco and Fortinet source code in a patent case (Reuters)."
+   },
+   {
+    "id": "climate",
+    "name": "Climate & energy",
+    "minutes": 2,
+    "items": [
+     {
+      "k": "colossus-turbines",
+      "h": "Musk's Colossus 2 data centre, powered by gas turbines, left a plume visible from space",
+      "s": "SpaceXSI skipped the grid queue with portable turbines, and researchers tracked the pollution by satellite.",
+      "facts": "Rather than wait for a grid connection, SpaceXSI powered its Colossus 2 AI data centre in Memphis with a fleet of portable natural gas turbines in northern Mississippi. A study shows their pollution plume can be detected from space.",
+      "story": [
+       "Elon Musk's AI business did not want to wait for a grid connection for Colossus 2, its huge new data centre in Memphis. Instead, the New York Times reports, SpaceXSI powered it with a fleet of portable natural gas turbines just across the state line in northern Mississippi.",
+       "A study in the Proceedings of the National Academy of Sciences, using satellite data, shows those turbines produced a pollution plume large enough to be seen from space. The site may be the largest data centre in the US by power capacity. The Times reports on the effect on nearby communities.",
+       "The case shows the trade-off at the heart of the AI build-out. Grid connections can take years, so developers are turning to on-site gas generation to get computing capacity running quickly, which raises emissions and local air pollution. It comes as data centres move into the political spotlight, Democrats prepare to take over Congress, and Oracle's chief executive says communities should not have to pay the costs of generating power for AI.",
+       "Watch for regulatory responses in Tennessee and Mississippi, scrutiny of temporary generation permits, and whether hyperscalers commit to cleaner on-site power. In Europe, EU governments again failed to agree car CO2 targets, a sign climate rules are bending under economic pressure."
+      ],
+      "takeaways": [
+       "SpaceXSI powered Colossus 2 with portable gas turbines instead of waiting for the grid.",
+       "A PNAS study found the plume can be detected from space.",
+       "The site may be the largest US data centre by power capacity.",
+       "On-site gas is becoming a shortcut for AI developers, with local costs."
+      ],
+      "quote": [
+       "a plume of pollution so large it can be detected from space",
+       "NYT"
+      ],
+      "why": "Power strategy is now the critical path for AI projects; permitting and emissions risk must be in every data-centre plan.",
+      "sources": "NYT",
+      "url": "https://www.nytimes.com/section/climate",
+      "pills": []
+     }
+    ],
+    "quick": "EU members failed to agree on car CO2 targets and Made in Europe rules (Reuters) · Green groups are moving to take Equinor to court in Norway over climate impact (Reuters) · Tanker owners are steering windfall profits into fossil-fuel ships rather than green vessels, one executive says (Reuters) · Companies are testing ways to charge electric vehicles while they drive (Economist)."
+   }
+  ],
+  "save": {
+   "title": "Iran's sanctions-busting oil trader is off death row and back in business in London (Reuters)",
+   "url": "https://www.reuters.com/investigations/irans-sanctions-busting-oil-trader-is-off-death-row-back-business-london-2026-12-09/",
+   "why": "A Reuters special report on how a once-condemned embezzler now trades fuel that keeps Iran's military running from a London base: a sharp case study in sanctions enforcement and compliance gaps."
+  },
+  "held": "Westminster is falling down, and MPs can't agree how to fix it (Economist) · The first private-sector space station is due to go into orbit (Economist) · AI is helping reform China's courts (Economist) · Why Boeing can't make wings fast enough (WSJ) · Lobbyists' secret weapon: Susie Wiles's daughters (WSJ) · Russia's war reaches the Arctic archipelago of Svalbard (WSJ video).",
+  "feeds": "Read: NYT (Today's Headlines, The Morning, DealBook) · WSJ (What's News, 10-Point, CEO Brief, Markets A.M.) · Reuters (Daily Briefing, Technology Roundup, Global Investor, Daily Docket, Artificial Intelligencer, Sustainable Finance, One Essential Read) · Economist Today · The Lawyer (daily and 2 alerts) · McKinsey (2, one a repeat). No NYT Climate Forward or Reuters Power Up; nothing new from BCG or Bain. No Thursday-morning issues yet. No new newsletter senders found in the inbox."
+ },
+ {
   "id": "2026-12-09",
   "date": "2026-12-09",
   "kind": "daily",
