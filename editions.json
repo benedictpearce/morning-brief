@@ -1,5 +1,586 @@
 [
  {
+  "id": "2026-12-11",
+  "date": "2026-12-11",
+  "kind": "daily",
+  "minutes": 25,
+  "note": "Built from Thursday's newsletters through Friday morning, including the evening coverage of Netanyahu's ouster.",
+  "inbox": 0,
+  "updated": "06:55",
+  "glance": [
+   [
+    "Israel:",
+    "Gadi Eisenkot unseats Netanyahu and takes office with a broad but fragile coalition.",
+    "eisenkot-ousts"
+   ],
+   [
+    "Markets:",
+    "inflation data and a hawkish Fed sent all 11 S&P 500 sectors lower.",
+    "fed-inflation-selloff"
+   ],
+   [
+    "Nvidia:",
+    "Huang tells House intelligence it will keep ownership of chips and require end users to be named.",
+    "nvidia-house-intel"
+   ],
+   [
+    "Big Law:",
+    "Hogan Lovells Cadwalader and Cahill agree a merger to form a top-five firm.",
+    "hlc-cahill"
+   ],
+   [
+    "Iran war:",
+    "Centcom's chief warned 13 days before the war that post-strike planning was thin.",
+    "iran-war-planning"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "world",
+    "name": "World & geopolitics",
+    "minutes": 6,
+    "items": [
+     {
+      "k": "eisenkot-ousts",
+      "h": "Eisenkot unseats Netanyahu and becomes Israel's prime minister",
+      "s": "A Knesset majority backed the former general's coalition, ending the country's longest-serving premiership.",
+      "facts": "Gadi Eisenkot won the support of enough Israeli lawmakers on Thursday to remove Benjamin Netanyahu. His coalition is broad but fragile and relies partly on ultra-Orthodox members won over with large concessions.",
+      "story": [
+       "Israel has a new prime minister. Gadi Eisenkot, a former army chief who leads the centrist opposition, secured enough votes in the Knesset to replace Benjamin Netanyahu, the country's longest-serving leader. The Wall Street Journal reports that the coalition behind him spans very different parties, and that he peeled ultra-Orthodox lawmakers away from Netanyahu by offering them far-reaching concessions.",
+       "Eisenkot has signalled a more moderate course than his predecessor. The Economist says his tone is different and lists a crowded in-tray and Reuters published a rundown of the challenges awaiting him before the vote.",
+       "Netanyahu is not going quietly. He has promised to fight on, and analysts quoted by the Journal expect him to use his new position as leader of the opposition to try to pull Eisenkot's coalition apart. A government that depends on concessions to religious parties is exposed if those deals become unpopular with secular voters.",
+       "For markets the change matters mainly through the Gulf. Reuters' energy columnist argues that political setbacks for both Netanyahu and Donald Trump may lower the immediate risk of a wider clash with Iran, even if the war's longer-term path is unchanged. Oil has settled at around $90 a barrel. Watch the new cabinet's first decisions on Iran and whether any coalition partner wobbles in the first weeks."
+      ],
+      "takeaways": [
+       "Gadi Eisenkot has replaced Benjamin Netanyahu as Israel's prime minister after winning a Knesset vote.",
+       "His coalition is diverse and fragile, held together partly by concessions to ultra-Orthodox lawmakers.",
+       "He has signalled more moderate policies than Netanyahu.",
+       "Netanyahu, now opposition leader, is expected to try to break the coalition apart.",
+       "Reuters' columnist sees a slightly lower near-term risk of wider escalation with Iran; oil is near $90."
+      ],
+      "quote": [
+       "cobbled together a diverse but fragile coalition",
+       "WSJ"
+      ],
+      "why": "A less hawkish Israeli government could shift Gulf risk premiums, defence budgets and regional deal pipelines.",
+      "angles": [
+       [
+        "WSJ",
+        "A fragile coalition that Netanyahu will try to unpick from opposition."
+       ],
+       [
+        "Reuters",
+        "Leadership change may temper the Iran war but not alter its course."
+       ]
+      ],
+      "sources": "WSJ · Reuters · Economist",
+      "url": "https://www.wsj.com/world/middle-east/israeli-lawmakers-vote-to-oust-netanyahu-from-power-aead8732",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "iran-war-planning",
+      "h": "Top US commander warned of thin planning before the Iran war, as Riyadh's leader stays out of sight",
+      "s": "A leaked email shows Centcom's chief urged more post-strike planning 13 days before the war began.",
+      "facts": "The New York Times reports that Adm. Brad Cooper, head of Central Command, told senior Trump aides that more rigorous planning was needed for what came after strikes on Iran. The Journal reports that Saudi Arabia's de facto ruler is keeping a low profile as Houthi attacks escalate.",
+      "story": [
+       "The New York Times has obtained a message from Adm. Brad Cooper, the commander of US forces in the Middle East, sent 13 days before the US went to war with Iran. He warned the president's senior advisers that the plans lacked clear goals for the aftermath of military strikes and that, without more rigorous planning, the conflict could leave a more radical regime or a failed state. The email was forwarded to Trump's top aides; it is unclear whether the president saw it.",
+       "The war is now in its tenth month. The Times also reports that Iran's medical system, once among the best in the region, is reeling from the combined effect of war, sanctions and blockade. DealBook suggests the anti-war wing in Congress may seize on the Cooper story.",
+       "In the Gulf, the Wall Street Journal says Saudi Arabia faces its greatest military challenge in decades, after a series of Houthi strikes on Riyadh, yet the kingdom's de facto ruler is keeping a low profile. Reuters adds that Russia, which is widely believed to have helped Iran and the Houthis, is now on the opposite side of the conflict from its main oil partner.",
+       "What to watch: congressional hearings on the war's planning, any Saudi military response in Yemen, and whether the new Israeli government changes the tempo of operations."
+      ],
+      "takeaways": [
+       "Centcom's commander warned 13 days before the war that post-strike planning was inadequate.",
+       "He feared the conflict could produce a more radical regime or a failed state in Iran.",
+       "Iran's health system is collapsing under war, sanctions and blockade, the NYT reports.",
+       "Saudi Arabia faces its biggest military test in decades while its de facto ruler keeps out of view.",
+       "Congress may use the email to challenge the administration's war aims."
+      ],
+      "quote": [
+       "we risk being left in a position that could be ugly",
+       "NYT"
+      ],
+      "why": "Questions over war aims raise the odds of a long conflict, which keeps energy, shipping and insurance costs elevated.",
+      "sources": "NYT · WSJ · Reuters",
+      "url": "https://www.wsj.com/world/middle-east/saudi-arabias-powerful-prince-stays-in-shadows-as-houthi-attacks-escalate-6b5c98c7",
+      "pills": []
+     },
+     {
+      "k": "russia-war-toll",
+      "h": "Putin's war is hollowing out Russia, and a blast at a weapons lab killed six",
+      "s": "The Economist's cover argues the war is wrecking Russia's economy, as Reuters details a deadly explosion at a nuclear-weapons centre.",
+      "facts": "Reuters reports that six people, including two explosives specialists, died in last week's blast at a Russian nuclear-weapons research centre. The Economist says military industries are booming while civilian ones falter and repression is rising.",
+      "story": [
+       "This week's Economist cover makes the case that Vladimir Putin, in trying to crush Ukraine, has badly damaged his own country. Its reporting finds the overall economy has held up better than expected under sanctions, but the war has distorted everything: factories making weapons are thriving while those making consumer goods struggle, and the state pours money into missiles and payments to soldiers' families while cutting health, education and infrastructure.",
+       "Ukrainian drone strikes on refineries mean the army takes fuel first and drivers queue for what is left. As discontent grows, the magazine says, the Kremlin is tightening repression, and it concludes the war cannot continue indefinitely at this pace.",
+       "Separately, Reuters reports that last week's explosion at a Russian nuclear-weapons research centre killed six people, including two scientists experienced in pyrotechnics and explosives. Putin spent Thursday taking questions on live television.",
+       "On the diplomatic front, US Secretary of State Marco Rubio criticised Volodymyr Zelenskiy as ungrateful after the Ukrainian leader said Donald Trump did not want Ukraine to win. The friction comes as a US shutdown threatens to delay aid. What to watch: Russian fuel prices, further strikes on refineries and whether Washington's funding bill keeps support for Kyiv flowing."
+      ],
+      "takeaways": [
+       "The Economist argues the war is wrecking Russia's civilian economy even as defence output booms.",
+       "Spending is shifting from health, education and infrastructure to weapons and payments to soldiers' families.",
+       "Fuel shortages after drone strikes and rising repression are feeding discontent.",
+       "Six people, including two explosives specialists, died in a blast at a Russian nuclear-weapons research centre.",
+       "Rubio called Zelenskiy ungrateful, a sign of strain in US–Ukraine ties."
+      ],
+      "quote": [
+       "In trying to destroy Ukraine, Russia’s despot has gravely wounded his own country",
+       "Economist"
+      ],
+      "why": "A weakening Russian economy changes the outlook for sanctions, commodity flows and the eventual terms of any ceasefire.",
+      "sources": "Economist · Reuters",
+      "url": "https://www.reuters.com/business/aerospace-defense/russian-nuclear-plant-blast-killed-scientists-behind-experimental-military-2026-12-10/",
+      "pills": []
+     },
+     {
+      "k": "shutdown-thune",
+      "h": "Thune drops his megabill, clearing the way for a stopgap vote before tonight's shutdown deadline",
+      "s": "The Senate is due to vote today on a narrow bill funding the government through March.",
+      "facts": "Senate Majority Leader John Thune abandoned the year-end package he hoped to pass before Republicans lose control of Congress. The House has already passed a stopgap to March; the Senate must act by Friday night.",
+      "story": [
+       "The path to avoiding a US government shutdown has eased. The Wall Street Journal reports that John Thune, the Senate majority leader, gave up on a large legislative package he had wanted to pass in the last days of Republican control. Instead the Senate is expected to vote today on a narrow measure that keeps the government funded until March.",
+       "The House has already approved its stopgap, which Reuters notes also boosts funding for court security and public defenders. The New York Times describes a chaotic stretch on Capitol Hill, with the deadline falling tonight. Earlier this week the Pentagon had drafted plans to cut off Ukraine and pull troops from Europe if funding lapsed, which raised the stakes.",
+       "Congress also moved on other fronts. The House passed a bill limiting stock trading by members of Congress, the president and Supreme Court justices, and voted to ban sales of Chinese cars in the US, a move critics say could hurt American carmakers' competitiveness. Nancy Pelosi gave her farewell speech, and a long-shot impeachment vote exposed splits among Democrats.",
+       "What to watch: whether the Senate vote passes cleanly today, and how much of Thune's abandoned agenda returns once Democrats take control of the chamber in January."
+      ],
+      "takeaways": [
+       "Thune dropped his year-end megabill, easing the way to a narrow stopgap.",
+       "The Senate is expected to vote today on funding the government through March.",
+       "The House version adds money for court security and public defenders.",
+       "The House also passed a stock-trading ban for officials and a ban on Chinese car sales.",
+       "Nancy Pelosi gave her farewell speech in the House."
+      ],
+      "quote": [
+       "It promises to be a chaotic stretch on Capitol Hill.",
+       "NYT"
+      ],
+      "why": "A last-minute deal limits disruption to federal contracts, data releases and Ukraine support heading into the new year.",
+      "sources": "WSJ · NYT · Reuters",
+      "url": "https://www.wsj.com/politics/policy/deflated-thune-drops-megabill-plan-easing-path-to-avoiding-shutdown-d3da7377",
+      "pills": [
+       "Update"
+      ]
+     }
+    ],
+    "quick": "US Supreme Court: the 1988 video privacy law covers free streaming viewers, a unanimous ruling that revives a suit against Paramount (Reuters) · War in space: The Economist's cover leader argues the laws of war must apply in orbit · NYC: Mayor Mamdani and the council agreed a bill set to upend Amazon's delivery business (WSJ) · China's Norinco showed an armoured humanoid robot soldier, still years from deployment (Reuters)"
+   },
+   {
+    "id": "ai",
+    "name": "AI & tech",
+    "minutes": 5,
+    "items": [
+     {
+      "k": "nvidia-house-intel",
+      "h": "Huang tells House intelligence panel Nvidia will keep ownership of its chips to stop smuggling",
+      "s": "Nvidia will require cloud partners to name end users, as its 10-Q lists a widening set of probes.",
+      "facts": "Jensen Huang briefed the House Intelligence Committee behind closed doors on Thursday. According to remarks seen by the WSJ, Nvidia will keep ownership of processors and make cloud partners disclose who uses them.",
+      "story": [
+       "Jensen Huang was back on Capitol Hill on Thursday, his third grilling in two weeks according to the New York Times. In a closed-door session with the House Intelligence Committee, he set out how Nvidia will change the way it supplies large customers overseas. The Wall Street Journal saw a copy of his remarks: the company will retain ownership of its processors and require cloud partners to disclose the identities of end users, a direct response to concerns that its AI chips are being smuggled into China.",
+       "The pledge follows Nvidia's delayed quarterly filing, lodged hours before regulators would have treated it as late. DealBook counts nearly 7,000 words on risks. Nvidia is reviewing certain Taiwan deliveries to one customer, disclosed a December 2025 grand-jury subpoena about Megaspeed, the Singapore data-centre company under investigation, and said the SEC, the Justice Department, the Commerce Department and several states are examining Megaspeed and Huang's conduct. It cannot estimate possible fines, which it warns could be material.",
+       "The core business still looks strong: more than $65 billion of net income on revenue of $115.8 billion. The Journal also reports Chinese tech groups trying to reach Nvidia chips inside the US to get around export controls, which is the gap the new ownership model aims to close.",
+       "Competition is sharpening too. Broadcom forecast better-than-expected sales on AI demand and is working with OpenAI on alternatives to Nvidia. Watch for lawmakers' readouts from the briefing and any Commerce Department response."
+      ],
+      "takeaways": [
+       "Nvidia will keep ownership of its processors and require cloud partners to identify end users.",
+       "Huang briefed the House Intelligence Committee behind closed doors, his third appearance in two weeks.",
+       "The 10-Q discloses a grand-jury subpoena and SEC, DOJ, Commerce and state probes linked to Megaspeed.",
+       "Nvidia earned more than $65 billion on $115.8 billion of revenue, so demand looks intact.",
+       "Possible export-control penalties could be material, the company warns."
+      ],
+      "quote": [
+       "additional matters may come to light",
+       "NYT"
+      ],
+      "why": "Retaining chip ownership turns Nvidia into a quasi-lessor and adds a compliance layer every cloud customer will have to absorb.",
+      "sources": "WSJ · NYT · Reuters",
+      "url": "https://www.wsj.com/tech/nvidia-overhauls-overseas-business-in-response-to-alice-huang-scandal-304ac679",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "deepseek-ipo",
+      "h": "DeepSeek weighs a $250 billion valuation for a Shanghai listing",
+      "s": "The Chinese AI lab aims to file IPO documents by early February, Reuters reports.",
+      "facts": "DeepSeek is seeking a valuation of around $250 billion in its initial public offering and plans to file for a Shanghai listing by early February, two people told Reuters. The move comes as cheaper Chinese models win share from US labs.",
+      "story": [
+       "DeepSeek, the Chinese start-up whose low-cost models jolted the AI industry, is preparing to go public. Two people with knowledge of the matter told Reuters it is aiming for a valuation of about $250 billion and wants to file listing documents in Shanghai by early February.",
+       "The timing is notable. Investors in the US have been losing patience with the AI trade, OpenAI missed its own revenue target earlier this month, and AI-linked stocks have slid. Reuters' Daily Briefing put it simply: the AI sell-off does not seem to worry DeepSeek. A Shanghai listing would also give Chinese investors a direct stake in a homegrown AI champion.",
+       "Earlier this week we reported that cheaper Chinese models are eating into the market share of OpenAI and Anthropic. A listing at this price would put DeepSeek among the most valuable AI companies outside the US and test how domestic investors value open-weight models that compete mainly on cost.",
+       "What to watch: the prospectus, which should show how DeepSeek makes money and what compute it relies on, and whether Beijing fast-tracks the listing as part of its push for technological self-reliance."
+      ],
+      "takeaways": [
+       "DeepSeek is targeting a valuation of about $250 billion in an IPO.",
+       "It plans to file for a Shanghai listing by early February, sources told Reuters.",
+       "The move comes amid a sell-off in US AI stocks.",
+       "A listing would test how investors value cheap, open Chinese models."
+      ],
+      "quote": [
+       "Who’s afraid of the AI trade? Not DeepSeek.",
+       "Reuters"
+      ],
+      "why": "A richly valued Chinese AI listing would sharpen the price competition clients face when choosing model providers.",
+      "sources": "Reuters",
+      "url": "https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/",
+      "pills": []
+     },
+     {
+      "k": "ai-financing-squeeze",
+      "h": "Nscale halts an Anthropic data centre as rising rates squeeze AI's borrowers",
+      "s": "Funding strains hit neoclouds while politicians line up against an AI bailout.",
+      "facts": "Nvidia-backed Nscale paused work on a West Virginia campus meant to supply Anthropic and dropped a $1.65 billion deal for Anyscale. Fed chair Kevin Warsh said financial conditions have tightened for some companies.",
+      "story": [
+       "The cost of money is starting to bite in AI infrastructure. Nscale, a British data-centre operator backed by Nvidia, said it would pause work on a West Virginia campus that was to provide computing power to Anthropic while it secures financing. DealBook adds that it has also dropped a planned $1.65 billion purchase of the software start-up Anyscale. The news weighed on Sandisk, CoreWeave and Micron, the Journal's Markets A.M. noted.",
+       "Fed chair Kevin Warsh said on Wednesday that conditions had tightened for some companies since September's rate rise. He named none, but investors have been watching heavily indebted players such as CoreWeave and Nscale, whose borrowing costs have soared. With the Fed now pencilling in further increases, more could feel the squeeze.",
+       "Washington is not offering a safety net. Senator Josh Hawley has drafted a bill for a moratorium on data centres, Elizabeth Warren, who will chair the Senate Banking Committee next year, has promised close scrutiny of AI giants, and Alexandria Ocasio-Cortez and Adam Schiff plan a bill opposing any taxpayer-funded rescue of the AI ecosystem.",
+       "Meanwhile, OpenAI and Anthropic are each putting $100 million into a $240 million fund to unlock up to 2,500 stalled homes in San Francisco, where AI wealth has pushed up rents. And Time named Anthropic's Dario Amodei its Person of the Year."
+      ],
+      "takeaways": [
+       "Nscale paused an Anthropic data-centre project in West Virginia over financing delays.",
+       "It also abandoned a $1.65 billion deal for Anyscale.",
+       "Warsh said financial conditions have tightened for some companies since September.",
+       "Lawmakers in both parties are pushing data-centre limits and opposing any AI bailout.",
+       "OpenAI and Anthropic are each giving $100 million to a San Francisco housing fund."
+      ],
+      "quote": [
+       "whose borrowing costs have skyrocketed",
+       "NYT"
+      ],
+      "why": "Financing, not demand, is becoming the binding constraint on AI capacity, which favours cash-rich hyperscalers over leveraged neoclouds.",
+      "sources": "Reuters · NYT · WSJ",
+      "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
+      "pills": []
+     }
+    ],
+    "quick": "Britain published draft AI safety standards ahead of G20 talks (Reuters) · Only 1 in 10 large firms use frontier AI for cyber defence, a survey finds (Reuters) · Getty Images lost its UK appeal over Stability AI's image generator (Reuters) · The Economist argues British AI has benefited from being outside the EU, but needs more compute, capital and talent · A study finds American AI models could be turned against the US (NYT)"
+   },
+   {
+    "id": "consulting",
+    "name": "Consulting",
+    "minutes": 4,
+    "items": [
+     {
+      "k": "bcg-ai-26tn",
+      "h": "BCG: AI's build-out needs $2.6 trillion a year by 2030, and companies will foot most of the bill",
+      "s": "BCG's model puts $1.8 trillion of annual AI spending on enterprise customers and sees a $1 trillion capex gap.",
+      "facts": "BCG estimates sustaining AI infrastructure could take $2.6 trillion of annual spending by 2030, with enterprises carrying $1.8 trillion. It expects data-centre supply to fall more than 20 GW short of demand by 2031.",
+      "story": [
+       "BCG's December Tech + Us briefing argues the next phase of AI growth will be decided by capital, capacity and leadership rather than by model breakthroughs. Its cost model suggests that keeping the infrastructure build-out going could require $2.6 trillion of spending a year by 2030, and that enterprise customers will carry about $1.8 trillion of it, funded by new investment and by reallocating existing technology budgets.",
+       "On capacity, BCG expects about 180 GW of new data-centre supply worldwide by 2031, yet still more than 20 GW short of demand, a capex gap of roughly $1 trillion. Power, advanced chips and memory production are the limits. It offers nine indicators for judging the financial resilience of the AI ecosystem, excluding China.",
+       "The efficiency point matters for clients: BCG reckons around 70% or more of workloads do not need frontier models, so cheaper models and specialised hardware can carry much of the load. It also argues the CIO must become an orchestrator with stronger financial skills, with architecture constraints and immersive learning as 2027 priorities.",
+       "A companion piece on supply chains finds only about 7% of supply-chain leaders report meaningful value from generative or agentic AI, and recommends designing agents around specific decisions rather than processes."
+      ],
+      "takeaways": [
+       "BCG sees AI infrastructure needing $2.6 trillion of annual spending by 2030.",
+       "Enterprises would fund about $1.8 trillion of that.",
+       "Data-centre supply may fall more than 20 GW short by 2031, a roughly $1 trillion capex gap.",
+       "About 70% or more of workloads do not need frontier models.",
+       "Only about 7% of supply-chain leaders report meaningful value from gen or agentic AI."
+      ],
+      "quote": [
+       "AI demand is outpacing supply.",
+       "BCG"
+      ],
+      "why": "Gives a ready frame for AI budget conversations: most workloads can run on cheaper models, and the CFO, not the CIO, will decide the pace.",
+      "sources": "BCG",
+      "pills": [
+       "Insight"
+      ]
+     },
+     {
+      "k": "mck-ai-native",
+      "h": "McKinsey: AI-native companies run with fewer managers and more senior specialists",
+      "s": "The firm's study of AI-built organisations warns incumbents not to copy them wholesale.",
+      "facts": "McKinsey finds companies built around AI tend to have flatter structures with more experienced specialists. It argues established firms should borrow selectively and design ways of working suited to their own needs.",
+      "story": [
+       "McKinsey's Weekend Read leads on a new piece, 'Fit for the race: The anatomy of an AI-native organization', by Alexis Krivkovich, Brooke Weddle, Deepak Mahadevan, Tom Welchman and colleagues. Its headline finding is that companies built around AI tend to have fewer managers and a higher share of experienced specialists.",
+       "The authors caution that what works for AI natives may not suit everyone. Their advice to established businesses is to take specific lessons, such as how decisions and work are organised, while developing structures that fit their own operations and talent.",
+       "The same issue points to McKinsey's 2026 Year in Review, which pulls together the year's thinking on AI and shifts in the global economy and can be filtered by role or industry. A podcast with Julien Boudet and Kelsey Robinson argues that as shoppers ask AI for product recommendations, marketers must persuade machines as well as people, moving from campaigns to continuous, real-time personalisation.",
+       "Other items include granular growth pockets in a turbulent economy, remote advisory as a defence for retail banks against neobanks and AI agents, and an interview with Trimble CEO Rob Painter on AI in construction. Separately, McKinsey released a short video and a new book, 'Strategy and Value', on what sets exceptional strategists apart."
+      ],
+      "takeaways": [
+       "AI-native firms tend to have fewer managers and more experienced specialists.",
+       "McKinsey warns incumbents not to copy that model wholesale.",
+       "Marketers increasingly need to win over AI shopping assistants, not just people.",
+       "McKinsey's 2026 Year in Review collects the year's ideas for 2027 planning."
+      ],
+      "quote": [
+       "Companies built around AI tend to have fewer managers and more experienced specialists.",
+       "McKinsey"
+      ],
+      "why": "Directly relevant to operating-model work: expect clients to ask whether AI justifies delayering and how to do it safely.",
+      "sources": "McKinsey",
+      "url": "https://www.mckinsey.com/capabilities/people-and-organization/our-insights/fit-for-the-race-the-anatomy-of-an-ai-native-organization",
+      "pills": [
+       "Insight",
+       "Weekly"
+      ]
+     },
+     {
+      "k": "mck-insurance-claims",
+      "h": "McKinsey: AI could make fully automated insurance claims a reality",
+      "s": "The insurance practice calls end-to-end automated claims the industry's moonshot.",
+      "facts": "McKinsey's insurance leaders, Ari Libarikian and Jörg Mußhoff, published a piece with Assured CEO Justin Lewis-Weber on how AI could automate claims from start to finish, a goal long seen as impossible.",
+      "story": [
+       "McKinsey's insurance practice argues that end-to-end automated claims processing, long thought out of reach, is becoming achievable with AI. The article features Justin Lewis-Weber, CEO and co-founder of the claims-technology company Assured, and is framed around how AI could shift the efficient frontier in claims, improving both cost and customer experience at once rather than trading one against the other.",
+       "It arrives with two related interviews: Figen Ulgen of Daiichi Life Group on blending innovation with a traditional insurer, and the CEO of Waniwani on agentic AI in insurance distribution.",
+       "The timing is interesting. In DealBook, Apollo's chief executive Marc Rowan predicted that a wave of insurers could collapse as regulators scrutinise private-capital-backed life companies, some of which hold thin capital in offshore jurisdictions. Efficiency gains from claims automation would help insurers under pressure, but they will not offset balance-sheet risk.",
+       "For consultants, the practical question is sequencing: which claim types can be fully automated now, where human adjusters stay in the loop, and how to govern models that approve or deny payouts."
+      ],
+      "takeaways": [
+       "McKinsey says AI can make end-to-end automated claims processing achievable.",
+       "The piece features Assured CEO Justin Lewis-Weber.",
+       "AI could improve cost and service at the same time in claims.",
+       "Apollo's Marc Rowan separately warned a wave of insurers could fail under tougher scrutiny."
+      ],
+      "quote": [
+       "how AI could move the efficient frontier in claims",
+       "McKinsey"
+      ],
+      "why": "Claims is one of the largest cost pools in insurance, which makes it a likely AI transformation mandate in 2027.",
+      "sources": "McKinsey · NYT",
+      "url": "https://www.mckinsey.com/industries/financial-services/our-insights/insurances-moonshot-automated-end-to-end-claims-processing",
+      "pills": [
+       "Insight"
+      ]
+     }
+    ],
+    "quick": "McKinsey's Whitney Zimmerman, with Andy West and Tim Koller, has a new book, 'Strategy and Value', on the four foundations of long-term performance (McKinsey)"
+   },
+   {
+    "id": "business",
+    "name": "Business debrief",
+    "minutes": 4,
+    "items": [
+     {
+      "k": "fed-inflation-selloff",
+      "h": "Inflation data and a hawkish Fed rattle Wall Street",
+      "s": "All 11 S&P 500 sectors fell and the fear gauge jumped as investors priced more rate rises.",
+      "facts": "November's consumer-price data reinforced bets on a series of Fed rate increases. Every S&P 500 sector closed lower on Thursday and the VIX rose more than 20% in afternoon trading.",
+      "story": [
+       "A day after the Fed raised rates to 4%–4.25%, the November consumer-price report reinforced investors' fears that the central bank will keep tightening, and possibly overdo it. The Wall Street Journal reports that all 11 sectors of the S&P 500 ended lower and the market's fear gauge rose more than 20% in afternoon trading. The worry is that a sell-off feeds on itself and slows the economy more than the Fed intends.",
+       "The Fed's projections point to more pain. Officials expect inflation to stay above 2% until 2029, and the median forecast has the benchmark rate rising to about 4.6% by the end of next year. RBC economists argue that rate rises cannot fix the root causes, tariffs and Iran-war energy prices, but that the risk of inflation becoming entrenched argues for staying the course.",
+       "Kevin Warsh, Trump's pick to chair the Fed, said he was not focused on equity markets, and DealBook says any doubts about his independence should now be settled. Trump accused the Fed on social media of trying to kill the economy. Reuters calls the Fed perhaps the only part of Washington still largely outside his influence.",
+       "The effects are spreading: US home sales fell to their lowest since 2010, the 10-year Treasury yield sits near 4.94%, and Petco's 24% slump alongside Chewy's 28% jump suggests consumers are cutting discretionary spending. Major central banks keep raising rates too, though Reuters says some may cut next year."
+      ],
+      "takeaways": [
+       "All 11 S&P 500 sectors fell and the VIX jumped more than 20% after the CPI data.",
+       "The Fed expects inflation above 2% until 2029 and rates near 4.6% by end-2027.",
+       "Warsh shrugged off market falls; Trump attacked the Fed's decision.",
+       "US home sales hit their lowest level since 2010.",
+       "Consumers appear to be cutting back on non-essentials."
+      ],
+      "quote": [
+       "Bull markets don’t die of old age; they’re killed by the Fed.",
+       "WSJ"
+      ],
+      "why": "Higher-for-longer rates will tighten budgets for discretionary projects and push clients towards cost and cash programmes in 2027.",
+      "angles": [
+       [
+        "NYT DealBook",
+        "Warsh has proved his independence and bought room to ease later."
+       ],
+       [
+        "Reuters",
+        "The Fed is the last Washington institution Trump has not bent."
+       ]
+      ],
+      "sources": "WSJ · NYT · Reuters",
+      "url": "https://www.wsj.com/finance/stocks/wall-street-fears-markets-rally-will-be-collateral-damage-in-fed-inflation-fight-d75e5e31",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "jpm-pinto-pyramid",
+      "h": "JPMorgan's former No. 2 leaves with a $115 million bonus as the bank plans a pyramid in Canary Wharf",
+      "s": "Daniel Pinto exits after a rift with Jamie Dimon; JPMorgan eyes one of Europe's largest buildings.",
+      "facts": "Daniel Pinto will leave JPMorgan on Dec. 31 shortly after qualifying for a 2021 retention bonus now worth $115 million. Reuters saw pre-planning images of a glass pyramid tower for JPMorgan's UK headquarters.",
+      "story": [
+       "Daniel Pinto, long Jamie Dimon's second-in-command, is leaving JPMorgan Chase quietly but handsomely. The Wall Street Journal reports he stepped back from day-to-day management almost two years ago after disagreements with Dimon and stayed on as a client adviser. He plans to leave on Dec. 31, shortly after becoming eligible for a retention bonus granted in 2021 that is now worth $115 million. Dimon received a similar award that year, which vested in July and is worth around $245 million.",
+       "The bank is also thinking big in London. Reuters saw pre-planning images of a glass, pyramid-shaped tower in Canary Wharf for JPMorgan's UK headquarters, which would rank among Europe's largest buildings. It reinforces the bank's commitment to London as its main European hub.",
+       "Elsewhere in Europe, JPMorgan says its Chase digital bank in Germany has signed up 400,000 customers months after launch, according to Reuters.",
+       "Across Wall Street, Bank of America's chief executive expects fourth-quarter investment-banking fees to drop about 10%, and Goldman Sachs hit its green-finance target four years early. What to watch: succession at JPMorgan, where the size of retention awards keeps the spotlight on who follows Dimon."
+      ],
+      "takeaways": [
+       "Daniel Pinto leaves JPMorgan on Dec. 31 with a retention bonus worth $115 million.",
+       "Dimon's similar 2021 award is worth around $245 million.",
+       "JPMorgan is planning a glass pyramid tower in Canary Wharf for its UK HQ.",
+       "Chase has 400,000 customers in Germany months after launch.",
+       "Bank of America expects Q4 investment-banking fees to fall about 10%."
+      ],
+      "quote": [
+       "is leaving JPMorgan Chase without much fanfare",
+       "WSJ"
+      ],
+      "why": "A flagship London HQ is a vote of confidence in the UK as a financial centre at a time when banks are rethinking European footprints.",
+      "sources": "WSJ · Reuters",
+      "url": "https://www.wsj.com/finance/banking/a-jpmorgan-veteran-who-clashed-with-dimon-is-leaving-with-a-115-million-bonus-e535137a",
+      "pills": []
+     },
+     {
+      "k": "ceo-playbook",
+      "h": "Verizon, Corning and Booking bosses on taking risks in the AI era",
+      "s": "At a WSJ summit, three CEOs argued that caution is the bigger danger.",
+      "facts": "Verizon's Dan Schulman, Corning's Wendell Weeks and Booking's Glenn Fogel spoke at the WSJ's Executive Edge Summit in San Francisco. Each argued for bold bets over safe management.",
+      "story": [
+       "The Wall Street Journal's CEO Brief reports from the Leadership Institute's first Executive Edge Summit in San Francisco. Verizon's Dan Schulman, a four-time chief executive now remaking the telecoms group for the AI age, said 'playing to win' is a strategy rather than a slogan. His approach: define reality honestly, give people a hopeful goal to aim for, then lay out a path with milestones. He admitted the transformation has included layoffs and said people in big companies are often afraid to dream big.",
+       "Corning's Wendell Weeks described doing the opposite of business-school advice. When pandemic-era revenue collapsed, the textbook answer would have been to cut 4,000 to 5,000 jobs; Corning kept those people and now calls this its most exciting growth period. He also argued for holding on to steady businesses for their cash flow, because today's growth areas can shrink tomorrow.",
+       "Booking Holdings' Glenn Fogel said he recently apologised to 25,000 staff for serious mistakes, and cited Roger Federer's observation that he won nearly 80% of matches while winning only 54% of points: losing often is part of winning.",
+       "The common thread is a warning against defensive cost-cutting as the default response to AI disruption."
+      ],
+      "takeaways": [
+       "Schulman: define reality, inspire hope, then set milestones.",
+       "Corning kept 4,000–5,000 staff a textbook approach would have cut, and is now growing fast.",
+       "Weeks argues for keeping stable businesses for their cash flow.",
+       "Fogel apologised to 25,000 staff and cited Federer on accepting losses."
+      ],
+      "quote": [
+       "If all you do is try and do the safe thing, you’re going to die.",
+       "WSJ"
+      ],
+      "why": "Useful framing for transformation work: boards want ambition with milestones, not cuts alone.",
+      "sources": "WSJ",
+      "url": "https://www.wsj.com/business/why-dan-schulman-says-playing-to-win-is-more-than-a-slogan-16ef6333",
+      "pills": []
+     }
+    ],
+    "quick": "Apollo's Marc Rowan predicted a wave of insurer failures as regulators target thinly capitalised offshore set-ups; John Zito becomes CEO of Apollo Asset Management (NYT) · JetBlue is battling rumours over its finances and has weighed merger options (WSJ) · Broadcom's revenue almost doubled; Adobe's 2027 outlook disappointed; Birkenstock fell 20% premarket (WSJ) · Bill Gates's Cascade paid about $470 million for Kingdom Holding's Four Seasons stake (NYT) · The USDA is investigating meatpackers JBS and National Beef as beef prices soar (NYT) · Dangote plans a $68 billion African expansion by 2030 (Reuters)"
+   },
+   {
+    "id": "law",
+    "name": "Law & legal industry",
+    "minutes": 3,
+    "items": [
+     {
+      "k": "hlc-cahill",
+      "h": "Hogan Lovells Cadwalader agrees a shock merger with Cahill to build a top-five firm",
+      "s": "The combination would have more than 3,400 lawyers and about $4.5 billion of projected revenue.",
+      "facts": "Hogan Lovells Cadwalader will merge with Cahill Gordon & Reindel, the 107-year-old Wall Street firm that lost a string of partners this year. Reuters says the combined firm would rank among the top five globally.",
+      "story": [
+       "Hogan Lovells Cadwalader is merging with Cahill Gordon & Reindel, The Lawyer reported on Thursday, ending weeks of speculation about the New York firm's future. Cahill, a 107-year-old Wall Street firm, has suffered a series of partner departures this year.",
+       "Reuters puts the combined firm at more than 3,400 lawyers and about $4.5 billion of projected revenue, enough to place it among the five largest law firms in the world. It is the latest example of a big firm buying a smaller, established New York name to gain scale in finance.",
+       "In an interview with The Lawyer, chief executive Miguel Zaldivar described a highly competitive process and said the deal shows the firm can succeed. He framed it as a turnaround story: when he took the job, the firm was not winning, and now it is.",
+       "Other firms are expanding too. Reuters' Afternoon Docket notes Kirkland has launched a large public-interest fellowship modelled on Skadden's, and this week's column argued that even Cravath feels the grow-or-die pressure. What to watch: how many Cahill partners stay, how the firms' finance practices are combined, and whether rivals answer with deals of their own."
+      ],
+      "takeaways": [
+       "Hogan Lovells Cadwalader will merge with Cahill Gordon & Reindel.",
+       "The combined firm would have more than 3,400 lawyers and about $4.5 billion of projected revenue.",
+       "It would rank among the top five global law firms.",
+       "Cahill lost a string of partners this year before agreeing the deal.",
+       "CEO Miguel Zaldivar called it a highly competitive process."
+      ],
+      "quote": [
+       "ending weeks of speculation over the future of the latter New York firm",
+       "The Lawyer"
+      ],
+      "why": "Scale-driven consolidation in Big Law is accelerating, which reshapes panel reviews and adviser choices on big finance deals.",
+      "sources": "The Lawyer · Reuters",
+      "url": "https://www.reuters.com/world/new-york-law-firm-cahill-merge-with-hogan-lovells-cadwalader-2026-12-10/",
+      "pills": []
+     },
+     {
+      "k": "aoshearman-germany-pay",
+      "h": "A&O Shearman cuts associate pay in Germany, a first since the financial crisis",
+      "s": "The move marks a turn in Germany's legal market after years of salary inflation.",
+      "facts": "A&O Shearman is reducing salaries for its associates in Germany. The Lawyer says it is the first time a major firm in the country has cut lawyer pay since the financial crisis.",
+      "story": [
+       "A&O Shearman is lowering what it pays associates in Germany, The Lawyer reports, making it the first major firm in the country to cut lawyer pay since the financial crisis. The publication describes it as a turning point for the German market, where firms had been competing hard on junior salaries.",
+       "The cut lands in a tougher year for parts of the profession. This week Weil went back on a redundancy-pay promise to London staff, and in the UK mid-market Shoosmiths has paused recruitment for its 2029 trainee intake while it reviews its programmes for emerging talent. The Lawyer also reports that litigation firm PGMBM, formerly Pogust Goodhead, owed its funder Gramercy about $1.19 billion at the end of 2025, according to the hedge fund's accounts.",
+       "There are wider forces at work. Clients say they are not yet seeing lower bills from law firms' use of AI, but firms are rethinking how much junior work they need, and pay is one of the first levers.",
+       "What to watch: whether other international firms in Frankfurt, Munich and Düsseldorf follow, and whether pay cuts spread to London or are matched by smaller trainee intakes elsewhere."
+      ],
+      "takeaways": [
+       "A&O Shearman is cutting associate salaries in Germany.",
+       "It is the first major German firm to cut lawyer pay since the financial crisis.",
+       "Shoosmiths has paused its 2029 trainee recruitment while it reviews its talent programmes.",
+       "PGMBM owed Gramercy about $1.19 billion at the end of 2025."
+      ],
+      "quote": [
+       "the first time since the financial crisis",
+       "The Lawyer"
+      ],
+      "why": "Falling junior pay is an early sign that AI and weaker deal flow are changing law-firm leverage models.",
+      "sources": "The Lawyer",
+      "url": "https://www.thelawyer.com/german-market-turns-as-ao-shearman-becomes-first-firm-to-cut-associate-pay/",
+      "pills": []
+     }
+    ],
+    "quick": "Kirkland launched a large public-interest fellowship modelled on Skadden's (Reuters) · A law firm is challenging fees in the $1.5 billion Anthropic copyright settlement (Reuters) · Fegan Scott will lead the price-fixing suits against McDonald's over AI-assisted pricing (Reuters) · The ABA's accreditation arm says it will appeal losing federal recognition (NYT)"
+   },
+   {
+    "id": "climate",
+    "name": "Climate & energy",
+    "minutes": 3,
+    "items": [
+     {
+      "k": "europe-gas-winter",
+      "h": "Europe's gas stores are only 59% full as the Russian LNG ban nears",
+      "s": "A cold snap could push prices up just before the EU stops buying Russian LNG on Jan. 1.",
+      "facts": "EU gas storage is 59% full against a five-year average above 80% for the time of year, the WSJ reports. Only four countries met the EU's 90% filling target this year.",
+      "story": [
+       "Europe enters the coldest part of winter with thin gas reserves. Citing Gas Infrastructure Europe, the Wall Street Journal says EU storage is only 59% full, well below the five-year average of more than 80% for this point in the year, mainly because of the Iran war. Colder-than-expected weather is drawing stocks down faster, and Rystad Energy warns that a cold spell in Asia or a new bottleneck in the Strait of Hormuz would raise bills further.",
+       "From Jan. 1 Europe must stop importing Russian LNG, which had been spared earlier bans. One consultant estimates that about 85% of the output from Russia's Yamal LNG project went to Europe in the first nine months of 2026, and that Yamal's production could fall around 30% next year. Wood Mackenzie notes the EU has cut gas use by about a fifth over five years, but LNG now meets more than 35% of its demand, leaving it exposed to global shocks.",
+       "Since 2023 the EU has asked countries to fill storage to at least 90% before winter; this year only four did. Meanwhile, Reuters' energy columnist reports Europe's power-sector emissions are set to rise for the first time in three years, driven by record gas-fired generation in Germany.",
+       "What to watch: TTF prices through the holidays, emergency demand measures, and whether the Russian LNG deadline holds if storage falls further."
+      ],
+      "takeaways": [
+       "EU gas storage is 59% full versus a five-year average above 80%.",
+       "Only four countries hit the EU's 90% storage target this year.",
+       "The EU ban on Russian LNG takes effect on Jan. 1.",
+       "LNG now supplies more than 35% of EU gas demand.",
+       "Europe's power emissions are set to rise for the first time in three years."
+      ],
+      "quote": [
+       "This year, though, only four countries met that target.",
+       "WSJ"
+      ],
+      "why": "Energy-intensive clients in Europe face another winter of price risk, which affects margins, hedging and 2027 budgets.",
+      "sources": "WSJ · Reuters",
+      "url": "https://www.wsj.com/finance/commodities-futures/a-white-christmas-is-the-last-thing-europe-needs-29c2496d",
+      "pills": []
+     },
+     {
+      "k": "saudi-russia-oil-pact",
+      "h": "The Iran war strains the Saudi–Russian oil alliance",
+      "s": "OPEC+ is at its weakest in decades as Riyadh and Moscow end up on opposite sides of the conflict.",
+      "facts": "Reuters' Ron Bousso argues the decade-old Saudi–Russian partnership faces its biggest test. At its 2022 peak the wider grouping produced nearly 60% of the world's oil.",
+      "story": [
+       "Reuters' energy columnist Ron Bousso argues that the oil market's most important partnership is under severe strain. A decade ago Saudi Arabia and Russia turned their rivalry into the alliance at the heart of OPEC+, which at its peak in 2022 accounted for nearly 60% of global oil output.",
+       "The Iran war, launched by Israel and the US in February and widened when Iran and its allies began hitting neighbours including Saudi Arabia, has put Riyadh and Moscow on opposite sides. Iran and the Houthis are widely believed to have had Russian support, while Houthi missiles have struck the Saudi capital. Bousso says OPEC is at its weakest point in decades.",
+       "Prices have nonetheless steadied around $90 a barrel, as oil keeps flowing out of the Gulf despite near-daily Iranian attacks on ships near Hormuz. The Fed's rate rise and a stronger dollar may weigh on prices. China, which cut crude purchases sharply after the war began, is buying again: the WSJ reports November imports of about 12.3 million barrels a day, back to February levels.",
+       "Producers are banking the windfall. BP is on course to restart share buybacks next year after using war-boosted prices to cut debt, and Trafigura posted record profit. What to watch: the next OPEC+ meeting and any sign Riyadh is willing to pump more to punish Moscow."
+      ],
+      "takeaways": [
+       "The Saudi–Russian alliance behind OPEC+ faces its biggest challenge, Reuters argues.",
+       "The grouping produced nearly 60% of global oil at its 2022 peak.",
+       "Oil has steadied around $90 a barrel despite attacks near Hormuz.",
+       "China's crude imports rebounded to about 12.3 million barrels a day in November.",
+       "BP is on track to resume buybacks next year."
+      ],
+      "quote": [
+       "the oil market’s most critical alliance faces its biggest challenge yet",
+       "Reuters"
+      ],
+      "why": "A fracture in OPEC+ would add price volatility and change the planning assumptions for energy and industrial clients.",
+      "sources": "Reuters · WSJ",
+      "url": "https://www.reuters.com/commentary/reuters-open-interest/iran-war-risks-fracturing-saudi-russia-oil-pact-2026-12-10/",
+      "pills": []
+     }
+    ],
+    "quick": "November was the first month on record more than 2°C above the pre-industrial average for the time of year (NYT) · At the AGU meeting, scientists debated using cloud brightening to suppress El Niño (NYT) · Shadow-fleet tankers are going legitimate, lured by high Hormuz transit rates (WSJ) · Goldman Sachs hit its green-finance target four years early and eyes $1 trillion (Reuters)"
+   }
+  ],
+  "save": {
+   "title": "Fit for the race: The anatomy of an AI-native organization (McKinsey)",
+   "url": "https://www.mckinsey.com/capabilities/people-and-organization/our-insights/fit-for-the-race-the-anatomy-of-an-ai-native-organization",
+   "why": "A weekend read on how AI-built companies organise themselves, with fewer managers and more senior specialists, and which lessons incumbents should and should not copy."
+  },
+  "held": "How Putin's war is wrecking Russia (Economist cover package) · Is Bitcoin dead, for real this time? (Economist) · Gavin Newsom prepares his 2028 case (Economist) · JetBlue's financial turbulence (WSJ) · Who won Midlaw in 2026? (The Lawyer) · Farmers and AI (NYT On Tech).",
+  "feeds": "Read: NYT (Today's Headlines, The Morning, DealBook, The Docket, Climate Forward, On Tech) · WSJ (What's News, 10-Point, CEO Brief, Markets A.M., Climate & Energy) · Reuters (Daily Briefing, Technology Roundup, Global Investor, Daily Docket, Afternoon Docket, Power Up) · Economist (Today, This Week) · The Lawyer (Inside Midlaw, In-house Insider, 3 alerts) · McKinsey (Weekend Read, 2 alerts) · BCG (Tech + Us). Skipped one Economist promotional email. Nothing from Bain. No new newsletter senders found in the inbox."
+ },
+ {
   "id": "2026-12-10",
   "date": "2026-12-10",
   "kind": "daily",
