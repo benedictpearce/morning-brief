@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flat swipe</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#264E6B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Flats">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{
+  /* layout: one card at a time, bottom tab bar, bucket lists as rows */
+  --bg:#F2F4F3; --surface:#FFFFFF; --ink:#18211F; --muted:#5C6966; --line:#DCE2E0;
+  --accent:#264E6B; --accent-ink:#FFFFFF; --yes:#1F7A4D; --no:#B23A32; --warn:#9A6A00;
+  --chip:#E6ECEA; --shadow:0 6px 24px rgba(24,33,31,.10);
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Instrument Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101615; --surface:#19201F; --ink:#E9EFED; --muted:#9DAAA6; --line:#2B3533;
+  --accent:#7FB2D6; --accent-ink:#0E1A22; --yes:#55C28A; --no:#EE7A70; --warn:#E3B04B;
+  --chip:#232C2A; --shadow:0 6px 24px rgba(0,0,0,.4); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#101615; --surface:#19201F; --ink:#E9EFED; --muted:#9DAAA6; --line:#2B3533;
+  --accent:#7FB2D6; --accent-ink:#0E1A22; --yes:#55C28A; --no:#EE7A70; --warn:#E3B04B;
+  --chip:#232C2A; --shadow:0 6px 24px rgba(0,0,0,.4); color-scheme:dark;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.4;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);display:flex;flex-direction:column}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<style>
+header.top{padding:14px 16px 8px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+header.top h1{font-size:22px;font-weight:700}
+header.top .sub{color:var(--muted);font-size:13px}
+#main{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 16px;-webkit-overflow-scrolling:touch}
+#main>*{max-width:520px;margin-left:auto;margin-right:auto}
+header.top{max-width:552px;width:100%;margin:0 auto}
+nav.tabs{max-width:552px;width:100%;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+nav.tabs button{background:none;border:0;border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:12px;font-weight:600}
+nav.tabs button b{font-family:var(--display);font-size:18px;color:var(--ink)}
+nav.tabs button[aria-selected="true"]{background:var(--chip);color:var(--ink)}
+.empty{padding:40px 12px;text-align:center;color:var(--muted)}
+.empty h2{color:var(--ink);font-size:20px;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:30}
+</style>
+
+<header class="top">
+  <h1>Flat swipe</h1>
+  <div class="sub" id="seat"></div>
+</header>
+<main id="main" aria-live="polite"><div class="empty"><h2>Loading flats</h2><p>One moment.</p></div></main>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Buckets"></nav>
+
+<style>
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px;position:relative;touch-action:pan-y;user-select:none}
+.card.dragging{transition:none}
+.card:not(.dragging){transition:transform .18s ease}
+.stamp{position:absolute;top:14px;padding:4px 12px;border:3px solid;border-radius:10px;font-family:var(--display);font-weight:700;font-size:22px;opacity:0;pointer-events:none}
+.stamp.yes{right:14px;color:var(--yes);border-color:var(--yes);transform:rotate(8deg)}
+.stamp.no{left:14px;color:var(--no);border-color:var(--no);transform:rotate(-8deg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{background:var(--chip);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;color:var(--muted)}
+.chip.good{color:var(--yes)} .chip.bad{color:var(--no)} .chip.warn{color:var(--warn)}
+.card h2{font-size:22px;line-height:1.15;margin-bottom:10px}
+.rent{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:12px}
+.rent .big{font-family:var(--display);font-size:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.rent .half{font-size:16px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rent .half b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:0 0 12px}
+.facts div{min-width:0}
+.facts dt{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.facts dd{margin:0;font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.facts .wide{grid-column:1/-1}
+ul.feat{margin:0 0 12px;padding-left:18px;color:var(--ink);font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.votes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.vbtn{border-radius:16px;border:2px solid;padding:16px;font-family:var(--display);font-weight:700;font-size:20px;background:var(--surface)}
+.vbtn.no{color:var(--no);border-color:var(--no)} .vbtn.yes{color:var(--yes);border-color:var(--yes)}
+.vbtn:active{transform:scale(.98)}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin:6px 2px 10px}
+.link-btn{background:none;border:0;color:var(--accent);font-weight:600;padding:4px 0;text-decoration:underline}
+.back h3{font-size:18px;margin-bottom:8px}
+.mapbox{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--chip);margin-bottom:8px}
+.mapbox svg{display:block;width:100%;height:auto}
+.maplabel{font-size:12px;color:var(--muted);margin:0 0 12px}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:4px;width:100%}
+.row .t{font-family:var(--display);font-weight:700;font-size:17px}
+.row .s{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet .inner{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow-y:auto;border-radius:20px 20px 0 0;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet .grab{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.group{margin:0 0 4px;font-size:13px;color:var(--muted)}
+</style>
+
+<script>
+(function(){
+'use strict';
+var STATIONS=[
+ {n:'West Hampstead',la:51.5469,lo:-0.1906},{n:'West Hampstead Thameslink',la:51.5483,lo:-0.1913},
+ {n:'Finchley Road',la:51.5472,lo:-0.1803},{n:'Finchley Road & Frognal',la:51.5500,lo:-0.1834},
+ {n:'South Hampstead',la:51.5416,lo:-0.1789},{n:'Kilburn',la:51.5472,lo:-0.2046},
+ {n:'Brondesbury',la:51.5453,lo:-0.2022},{n:'Kilburn High Road',la:51.5374,lo:-0.1913},{n:'Kilburn Park',la:51.5351,lo:-0.1939}
+];
+var db=null,uid=null,listings=new Map(),votes=new Map();
+var tab='swipe',flipped=false,sheetId=null,sheetFlipped=false,lastVote=null,ready={l:false,v:false},writeChain=Promise.resolve(),toastTimer=null;
+
+function el(tag,attrs,kids){var e=document.createElement(tag);attrs=attrs||{};
+  for(var k in attrs){var v=attrs[k];if(v==null||v===false)continue;
+    if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v);}
+  (kids||[]).forEach(function(c){if(c==null||c===false)return;e.appendChild(typeof c==='string'?document.createTextNode(c):c);});return e;}
+function svgEl(tag,attrs){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+function money(n){return '£'+Math.round(n).toLocaleString('en-GB');}
+function safeUrl(u){return typeof u==='string'&&u.indexOf('https://')===0?u:null;}
+
+/* ---------- data helpers ---------- */
+function myVotes(){return votes.get(uid)||{};}
+function status(id){var y=0,n=0;votes.forEach(function(v){var x=v[id];if(x==='n')n++;else if(x==='y')y++;});
+  if(n)return 'archive';if(y>=1)return 'shortlist';return 'new';}
+function sorted(){return Array.from(listings.values()).sort(function(a,b){return (a.o||0)-(b.o||0);});}
+function bucket(name){return sorted().filter(function(l){return status(l.id)===name;});}
+function queue(){var mv=myVotes();return sorted().filter(function(l){return status(l.id)!=='archive'&&!mv[l.id];});}
+function otherVote(id){var r=null;votes.forEach(function(v,u){if(u!==uid&&v[id])r=v[id];});return r;}
+function fmtDate(s){if(!s)return '';var m=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec(s);if(!m)return s;
+  var mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1];return (+m[1])+' '+mon+' '+m[3];}
+function tagText(l){var m=/(Added|Reduced) on (\d\d)\/(\d\d)/.exec(l.rd||'');if(!m)return '';
+  var mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[3]-1];return m[1]+' '+(+m[2])+' '+mon;}
+function walkMin(d){return Math.max(1,Math.round(d*1609*1.25/80));}
+function nearest(l){var s=l.st||[];return s.length?s[0]:null;}
+function commute(l){var s=l.st||[];
+  var th=s.find(function(x){return /Thameslink/.test(x.n)&&x.d<=0.45;});
+  if(th)return 'Thameslink direct to Farringdon, about 13 min';
+  var fr=s.find(function(x){return x.n==='Finchley Road'&&x.d<=0.35;});
+  if(fr)return 'Metropolitan line direct to Farringdon, about 15 min (estimate)';
+  return 'No direct train to Farringdon. Needs a change, check the route.';}
+function floorplanUrl(l){if(!l.fp)return null;return 'https://media.rightmove.co.uk/property-floorplan/'+l.fp.slice(0,9)+'/'+l.id+'/'+l.fp+'.jpeg';}
+function listingUrl(l){return 'https://www.rightmove.co.uk/properties/'+l.id;}
+function mapsUrl(l){return 'https://www.google.com/maps/search/?api=1&query='+l.la+','+l.lo;}
+
+/* ---------- voting ---------- */
+function vote(id,val){
+  var mv=Object.assign({},myVotes());
+  var prev=mv[id]||null;
+  if(val==null)delete mv[id];else mv[id]=val;
+  votes.set(uid,mv);
+  lastVote={id:id,prev:prev};
+  try{localStorage.setItem(VKEY,JSON.stringify(votes.get(uid)||{}));}catch(e){toast('Could not save that vote on this phone.');}
+  flipped=false;render();
+}
+function undo(){if(!lastVote)return;var lv=lastVote;lastVote=null;vote(lv.id,lv.prev);lastVote=null;render();}
+function toast(msg){var old=document.querySelector('.toast');if(old)old.remove();
+  var t=el('div',{class:'toast',role:'status',text:msg});document.body.appendChild(t);clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.remove();},2600);}
+
+/* ---------- map ---------- */
+var MAP={W:1212,H:1424,fx0:32730.86293333333,fy0:21777.731263432943,n:65536,src:"map.jpg"};
+function mapSvg(l){
+  /* one fixed OpenStreetMap picture of West Hampstead; only the pin moves */
+  var px=((l.lo+180)/360*MAP.n-MAP.fx0)*256;
+  var r=l.la*Math.PI/180;
+  var py=((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*MAP.n-MAP.fy0)*256;
+  var vw=620,vh=520;
+  var vx=Math.max(0,Math.min(MAP.W-vw,px-vw/2)),vy=Math.max(0,Math.min(MAP.H-vh,py-vh/2));
+  var s=svgEl('svg',{viewBox:vx+' '+vy+' '+vw+' '+vh,role:'img','aria-label':'Map showing where this flat is'});
+  s.appendChild(svgEl('image',{href:MAP.src,x:0,y:0,width:MAP.W,height:MAP.H}));
+  s.appendChild(svgEl('circle',{cx:px,cy:py+2,r:26,fill:'rgba(0,0,0,.18)'}));
+  s.appendChild(svgEl('path',{d:'M'+px+' '+(py+2)+' c-34 -40 -30 -48 -30 -62 a30 30 0 1 1 60 0 c0 14 4 22 -30 62 z',transform:'translate(0,-2)',fill:'#d93025',stroke:'#fff','stroke-width':4}));
+  s.appendChild(svgEl('circle',{cx:px,cy:py-60,r:11,fill:'#fff'}));
+  return s;}
+
+/* ---------- card ---------- */
+function front(l){
+  var near=nearest(l);var tag=tagText(l);var other=otherVote(l.id);
+  var chips=[];
+  if(tag)chips.push(el('span',{class:'chip '+(/Reduced/.test(tag)?'good':''),text:tag}));
+  chips.push(el('span',{class:'chip',text:'Furnished'}));
+  if(l.dup&&l.dup.length)chips.push(el('span',{class:'chip',text:'Also listed by another agent'}));
+  function fact(k,v,wide){return el('div',{class:wide?'wide':''},[el('dt',{text:k}),el('dd',{text:v})]);}
+  var facts=el('dl',{class:'facts'},[
+    fact('Nearest station',near?near.n+', about '+walkMin(near.d)+' min walk':'Not listed',true),
+    fact('To Farringdon',commute(l),true),
+    fact('Available',l.av==='Now'?'Now':(l.av==='Ask agent'?'Ask the agent':fmtDate(l.av))),
+    fact('Deposit',l.dp?money(l.dp):'Not shown'),
+    fact('Size',l.sq?l.sq+' m²':'Not shown'),
+    fact('Bathrooms',String(l.ba||'Not shown')),
+    fact('Agent',l.ag||'Not shown',true)
+  ]);
+  var feat=(l.f&&l.f.length)?el('ul',{class:'feat'},l.f.map(function(x){return el('li',{text:x});})):null;
+  var card=el('article',{class:'card'},[
+    el('span',{class:'stamp yes',text:'YES'}),el('span',{class:'stamp no',text:'NO'}),
+    el('div',{class:'chips'},chips),
+    el('h2',{text:l.a}),
+    el('div',{class:'rent'},[el('span',{class:'big',text:money(l.r)+' pcm'}),el('span',{class:'half'},['Your half ',el('b',{text:money(l.r/2)})])]),
+    facts,feat,
+    el('div',{class:'links'},[
+      el('a',{class:'btn primary',href:listingUrl(l)+'#/?channel=RES_LET',target:'_blank',rel:'noopener',text:'Photos on Rightmove'}),
+      el('button',{class:'btn',type:'button',text:'Map and floor plan',onclick:function(){if(sheetId)sheetFlipped=true;else flipped=true;render();}})
+    ])
+  ]);
+  return card;}
+function backFace(l){
+  var fp=floorplanUrl(l);
+  var links=[el('a',{class:'btn',href:mapsUrl(l),target:'_blank',rel:'noopener',text:'Open in Google Maps'})];
+  if(fp)links.unshift(el('a',{class:'btn primary',href:fp,target:'_blank',rel:'noopener',text:'Open floor plan'}));
+  links.push(el('a',{class:'btn',href:listingUrl(l),target:'_blank',rel:'noopener',text:'Open listing'}));
+  var near=(l.st||[]).map(function(s){return s.n+' ('+walkMin(s.d)+' min)';}).join(', ');
+  return el('article',{class:'card back'},[
+    el('h3',{text:l.a}),
+    el('div',{class:'mapbox'},[mapSvg(l)]),
+    el('p',{class:'maplabel',text:'Red pin is the flat.'+(near?' Stations: '+near+'.':'')+' Map © OpenStreetMap contributors.'}),
+    el('p',{class:'maplabel',text:fp?'The floor plan opens in a new tab, because this page cannot show images from other sites.':'No floor plan was listed for this flat.'}),
+    el('div',{class:'links'},links),
+    el('div',{class:'links',style:'margin-top:12px'},[el('button',{class:'btn',type:'button',text:'Back to the card',onclick:function(){if(sheetId)sheetFlipped=false;else flipped=false;render();}})])
+  ]);}
+function attachDrag(card,id){
+  var sx=0,dx=0,active=false;var yes=card.querySelector('.stamp.yes'),no=card.querySelector('.stamp.no');
+  card.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;active=true;sx=e.clientX;dx=0;card.classList.add('dragging');try{card.setPointerCapture(e.pointerId);}catch(x){}});
+  card.addEventListener('pointermove',function(e){if(!active)return;dx=e.clientX-sx;card.style.transform='translateX('+dx+'px) rotate('+dx/30+'deg)';
+    yes.style.opacity=Math.max(0,Math.min(1,dx/100));no.style.opacity=Math.max(0,Math.min(1,-dx/100));});
+  function end(){if(!active)return;active=false;card.classList.remove('dragging');
+    if(dx>90)vote(id,'y');else if(dx<-90)vote(id,'n');else{card.style.transform='';yes.style.opacity=0;no.style.opacity=0;}}
+  card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);}
+
+/* ---------- views ---------- */
+function swipeView(main){
+  var q=queue();var total=sorted().filter(function(l){return status(l.id)!=='archive';}).length;
+  if(!q.length){main.appendChild(el('div',{class:'empty'},[el('h2',{text:'All caught up'}),el('p',{text:'You have voted on every flat in this deck. Check your Shortlist, or come back when there is a fresh scan.'})]));
+    if(lastVote)main.appendChild(el('button',{class:'link-btn',type:'button',text:'Undo last vote',onclick:undo}));return;}
+  var l=q[0];
+  main.appendChild(el('div',{class:'meta'},[el('span',{text:(total-q.length+1)+' of '+total}),lastVote?el('button',{class:'link-btn',type:'button',text:'Undo last vote',onclick:undo}):el('span')]));
+  var face=flipped?backFace(l):front(l);main.appendChild(face);
+  if(!flipped){attachDrag(face,l.id);}
+  main.appendChild(el('div',{class:'votes'},[
+    el('button',{class:'vbtn no',type:'button',text:'No',onclick:function(){vote(l.id,'n');}}),
+    el('button',{class:'vbtn yes',type:'button',text:'Yes',onclick:function(){vote(l.id,'y');}})]));
+  main.appendChild(el('p',{class:'group',style:'text-align:center;margin-top:10px',text:'Swipe right for yes, left for no'}));}
+function listView(main,name,note){
+  var items=bucket(name);
+  main.appendChild(el('p',{class:'group',text:note}));
+  if(!items.length){main.appendChild(el('div',{class:'empty'},[el('h2',{text:'Nothing here yet'})]));return;}
+  var rows=el('div',{class:'rows'});
+  items.forEach(function(l){var mv=myVotes()[l.id],ov=otherVote(l.id);
+    var who='You: '+(mv==='y'?'yes':mv==='n'?'no':'not yet');
+    rows.appendChild(el('button',{class:'row',type:'button',onclick:function(){sheetId=l.id;sheetFlipped=false;render();}},[
+      el('span',{class:'t',text:l.a}),
+      el('span',{class:'s',text:money(l.r)+' pcm · your half '+money(l.r/2)}),
+      el('span',{class:'s',text:who})]));});
+  main.appendChild(rows);}
+function sheetView(){
+  var old=document.getElementById('sheet');if(old)old.remove();
+  if(!sheetId||!listings.get(sheetId))return;
+  var l=listings.get(sheetId),mv=myVotes()[l.id];
+  var acts=el('div',{class:'votes'},[
+    el('button',{class:'vbtn no',type:'button',text:mv==='n'?'You said no':'Change to No',onclick:function(){vote(l.id,'n');}}),
+    el('button',{class:'vbtn yes',type:'button',text:mv==='y'?'You said yes':'Change to Yes',onclick:function(){vote(l.id,'y');}})]);
+  var kids=[el('div',{class:'grab'},[el('span',{class:'group',text:'Status: '+({later:'Save for later',shortlist:'Shortlist',archive:'Archive',new:'New'})[status(l.id)]}),
+      el('button',{class:'link-btn',type:'button',text:'Close',onclick:function(){sheetId=null;render();}})]),
+    sheetFlipped?backFace(l):front(l),acts];
+  if(mv)kids.push(el('div',{style:'text-align:center;margin-top:10px'},[el('button',{class:'link-btn',type:'button',text:'Take back my vote',onclick:function(){vote(l.id,null);}})]));
+  var sheet=el('div',{class:'sheet',id:'sheet',onclick:function(e){if(e.target===sheet){sheetId=null;render();}}},[el('div',{class:'inner'},kids)]);
+  document.body.appendChild(sheet);}
+function render(){
+  var main=document.getElementById('main');
+  if(!ready.l||!ready.v){return;}
+  main.textContent='';
+  if(!listings.size){main.appendChild(el('div',{class:'empty'},[el('h2',{text:'No flats yet'}),el('p',{text:'Ask Claude to load a scan into this page.'})]));}
+  else if(tab==='swipe')swipeView(main);
+  else if(tab==='later')listView(main,'later','One of you has said yes and the other has not answered yet.');
+  else if(tab==='shortlist')listView(main,'shortlist','You said yes. These are the flats to view.');
+  else listView(main,'archive','You said no. Tap a flat to change your vote.');
+  var tabs=document.getElementById('tabs');tabs.textContent='';
+  [['swipe','Swipe',queue().length],['shortlist','Shortlist',bucket('shortlist').length],['archive','Archive',bucket('archive').length]].forEach(function(t){
+    tabs.appendChild(el('button',{type:'button',role:'tab','aria-selected':String(tab===t[0]),onclick:function(){tab=t[0];flipped=false;sheetId=null;render();}},[el('b',{text:String(t[2])}),el('span',{text:t[1]})]));});
+  document.getElementById('seat').textContent=sorted().length+' flats';
+  sheetView();}
+
+/* ---------- start ---------- */
+function fail(msg){var m=document.getElementById('main');m.textContent='';m.appendChild(el('div',{class:'empty'},[el('h2',{text:'Cannot load'}),el('p',{text:msg})]));}
+var VKEY='flatswipe.votes.v1';
+async function start(){
+  uid='me';
+  var mine={};try{mine=JSON.parse(localStorage.getItem(VKEY)||'{}')||{};}catch(e){}
+  votes=new Map([[uid,mine]]);
+  try{
+    var r=await fetch('listings.json',{cache:'no-cache'});if(!r.ok)throw new Error(r.status);
+    var arr=await r.json();var m=new Map();arr.forEach(function(x){m.set(x.id,x);});listings=m;
+  }catch(e){fail('Could not load the flats. Check your connection and reopen.');return;}
+  ready.l=ready.v=true;render();
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+}
+start();
+})();
+</script>
+</body>
+</html>
