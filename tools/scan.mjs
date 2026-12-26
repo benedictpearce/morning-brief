@@ -42,7 +42,7 @@ const getProp = async (id) => {
 const rentPcm = (pd) => { const m = (pd.prices?.primaryPrice || '').replace(/,/g, '').match(/([\d.]+)\s*(pcm|pw)/i); if (!m) return null; return Math.round(m[2].toLowerCase() === 'pw' ? (Number(m[1]) * 52) / 12 : Number(m[1])); };
 const toRec = (id, pd) => {
   const L = pd.location || {}; const ph = (pd.images || []).map((i) => hashOf(i.url)); const fp = hashOf(pd.floorplans?.[0]?.url);
-  return { id, a: pd.address?.displayAddress || '', r: rentPcm(pd), av: pd.lettings?.letAvailableDate || '', dp: pd.lettings?.deposit ?? null, sq: pd.sizings?.[0]?.minimumSize ?? null, ba: pd.bathrooms ?? null, fp: fp || null, la: L.latitude ?? null, lo: L.longitude ?? null, f: pd.keyFeatures || [],
+  return { id, a: (pd.address?.displayAddress || '').split(',')[0].trim(), r: rentPcm(pd), av: pd.lettings?.letAvailableDate || '', dp: pd.lettings?.deposit ?? null, sq: pd.sizings?.[0]?.minimumSize ?? null, ba: pd.bathrooms ?? null, fp: fp || null, la: L.latitude ?? null, lo: L.longitude ?? null, f: pd.keyFeatures || [],
     st: (pd.nearestStations || []).slice(0, 3).map((s) => ({ n: s.name.replace(/ Station$/, ''), d: Math.round(s.distance * 100) / 100 })), ag: pd.customer?.branchDisplayName || '', rd: pd.listingHistory?.listingUpdateReason || '', ph, fx: false };
 };
 const screen = (pd, rec) => {
