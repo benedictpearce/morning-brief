@@ -99,9 +99,11 @@ const now = new Date().toISOString(); let added = 0; const addedBy = {};
 const baseline = Object.keys(seen).length === 0; // first live run: mark what is already on the market as seen, add nothing
 if (baseline) { for (const id of Object.keys(found)) if (!(id in known)) seen[id] = { at: now, state: 'baseline' }; for (const id of Object.keys(known)) seen[id] = { at: now, state: 'in-app' }; console.log('BASELINE: marked', Object.keys(seen).length, 'ids as seen'); }
 let fetched = 0;
-for (const [id, area] of Object.entries(found)) {
+const queues = Object.keys(SEARCH).map((a) => Object.entries(found).filter(([, x]) => x === a)); const order = [];
+for (let i = 0; queues.some((q) => i < q.length); i++) for (const q of queues) if (i < q.length) order.push(q[i]);
+for (const [id, area] of order) {
   if (id in known || seen[id]) continue;
-  if (++fetched > 40) { log.push('fetch cap reached, rest next run'); break; }
+  if (++fetched > 60) { log.push('fetch cap reached, rest next run'); break; }
   const g = await getProp(id); await sleep(1500);
   if (!g.pd) { log.push(`${id} ${g.gone ? 'gone' : g.err}`); continue; }
   const rec = toRec(id, g.pd); const why = screen(g.pd, rec); const round = rec.la != null ? areaOf(rec.la, rec.lo) : null;
