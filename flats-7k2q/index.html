@@ -53,7 +53,18 @@ header.top{max-width:552px;width:100%;margin:0 auto}
 nav.tabs{max-width:552px;width:100%;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
 nav.tabs button{background:none;border:0;border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:12px;font-weight:600}
 nav.tabs button b{font-family:var(--display);font-size:18px;color:var(--ink)}
-nav.tabs button[aria-selected="true"]{background:var(--chip);color:var(--ink)}
+nav.tabs button{position:relative;overflow:hidden}
+nav.tabs button::before{content:"";position:absolute;left:14%;right:14%;top:0;height:4px;border-radius:0 0 4px 4px;background:var(--tc)}
+nav.tabs button[data-c="grey"]{--tc:#8a909a;--tt:rgba(138,144,154,.18)}
+nav.tabs button[data-c="red"]{--tc:#d04a4a;--tt:rgba(208,74,74,.15)}
+nav.tabs button[data-c="yellow"]{--tc:#e0a526;--tt:rgba(224,165,38,.2)}
+nav.tabs button[data-c="green"]{--tc:#2f9a62;--tt:rgba(47,154,98,.17)}
+nav.tabs button[aria-selected="true"]{background:var(--tt);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.pchip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.pchip.y{background:rgba(47,154,98,.16);color:#1f7a4a}
+.pchip.n{background:rgba(208,74,74,.15);color:#b13a3a}
+.tagok{font-size:12px;font-weight:700;color:#1f7a4a}
 .empty{padding:40px 12px;text-align:center;color:var(--muted)}
 .empty h2{color:var(--ink);font-size:20px;margin-bottom:6px}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:30}
@@ -356,7 +367,7 @@ function roundSummary(main){
     el('p',{text:cheap?'Cheapest yes: '+cheap.a+', '+money(cheap.r)+' pcm (your half '+money(cheap.r/2)+').':'No yes votes in this round.'})];
   var next=ROUNDS[i+1],acts=[];
   if(next)acts.push(el('button',{class:'btn primary',type:'button',text:'Start round '+(i+2)+': '+next.name,onclick:function(){curRound=next.id;saveRound();render();}}));
-  acts.push(el('button',{class:'btn',type:'button',text:next?'See Finals so far':'See your Finals',onclick:function(){tab='shortlist';render();}}));
+  acts.push(el('button',{class:'btn',type:'button',text:'See First round',onclick:function(){tab='shortlist';render();}}));
   kids.push(el('div',{class:'links'},acts));
   main.appendChild(el('div',{class:'summary'},kids));
   if(lastVote)main.appendChild(el('button',{class:'link-btn',type:'button',text:'Undo last vote',onclick:undo}));}
@@ -372,16 +383,18 @@ function swipeView(main){
     el('button',{class:'vbtn yes',type:'button',text:'Yes',onclick:function(){vote(l.id,'y');}})]));}
 function listView(main,name,note){
   var isV=name==='viewings';
-  var items=isV?viewings():bucket(name);
+  var items=isV?viewings():name==='shortlist'?firstRound():archiveList();
   if(isV)main.appendChild(el('div',{class:'banner',text:votes.size>1?'Flats you all said yes to. Tap one to tick off your checks and arrange the viewing.':'Only your yeses so far. Tap the button at the top to invite a flatmate, then only flats you both like stay here.'}));
   else if(note)main.appendChild(el('p',{class:'group',text:note}));
+  if(name==='shortlist')main.appendChild(el('div',{class:'banner',text:'Every flat anyone said yes to. A flat shows here once you have voted on it yourself, so nobody sways anybody else. Flats you all like also appear in Viewings.'}));
   if(!items.length){main.appendChild(el('div',{class:'empty'},[el('h2',{text:'Nothing here yet'})]));return;}
   var rows=el('div',{class:'rows'});
   items.forEach(function(l){
     rows.appendChild(el('button',{class:'row',type:'button',onclick:function(){sheetId=l.id;sheetMode=isV?'view':'vote';sheetFlipped=false;render();}},[
       el('span',{class:'t',text:l.a}),
       el('span',{class:'s',text:roundLabel(l)+' · '+money(l.r)+' pcm · your half '+money(l.r/2)}),
-      el('span',{class:'s',text:isV?viewLine(l):whoLine(l)})]));});
+      isV?el('span',{class:'s',text:viewLine(l)}):chipsFor(l),
+      (!isV&&allYes(l))?el('span',{class:'tagok',text:'Everyone yes · in Viewings'}):el('span')]));});
   main.appendChild(rows);}
 function sheetView(){
   var old=document.getElementById('sheet'),keep=0;
@@ -395,7 +408,7 @@ function sheetView(){
     var acts=el('div',{class:'votes'},[
       el('button',{class:'vbtn no',type:'button',text:mv==='n'?'You said no':'Change to No',onclick:function(){vote(l.id,'n');}}),
       el('button',{class:'vbtn yes',type:'button',text:mv==='y'?'You said yes':'Change to Yes',onclick:function(){vote(l.id,'y');}})]);
-    kids=[el('div',{class:'grab'},[el('span',{class:'group',text:'Status: '+({shortlist:'Finals',archive:'Archive',new:'New'})[status(l.id)]}),closeBtn]),front(l),acts];
+    kids=[el('div',{class:'grab'},[el('span',{class:'group',text:allYes(l)?'Everyone said yes · in Viewings':anyYes(l)?'First round':anyNo(l)?'Archive':'Inbox'}),closeBtn]),front(l),el('div',{style:'margin:8px 0'},[chipsFor(l)]),acts];
     if(mv)kids.push(el('div',{style:'text-align:center;margin-top:10px'},[el('button',{class:'link-btn',type:'button',text:'Take back my vote',onclick:function(){vote(l.id,null);}})]));
   }
   var sheet=el('div',{class:'sheet',id:'sheet',onclick:function(e){if(e.target===sheet){sheetId=null;render();}}},[el('div',{class:'inner'},kids)]);
@@ -408,12 +421,12 @@ function render(){
   main.textContent='';
   if(!listings.size){main.appendChild(el('div',{class:'empty'},[el('h2',{text:'No flats yet'}),el('p',{text:'Nothing loaded yet. The next scan will appear here once the area bounds and scraping rules are agreed.'})]));}
   else if(tab==='swipe')swipeView(main);
-  else if(tab==='shortlist')listView(main,'shortlist','Every flat you said yes to, from all rounds.');
+  else if(tab==='shortlist')listView(main,'shortlist','');
   else if(tab==='viewings')listView(main,'viewings','');
-  else listView(main,'archive','You said no. Tap a flat to change your vote.');
+  else listView(main,'archive','Flats nobody said yes to. Tap one to change your vote.');
   var tabs=document.getElementById('tabs');tabs.textContent='';
-  [['swipe','Swipe',queue().length],['shortlist','Finals',bucket('shortlist').length],['viewings','Viewings',viewings().length],['archive','Archive',bucket('archive').length]].forEach(function(t){
-    tabs.appendChild(el('button',{type:'button',role:'tab','aria-selected':String(tab===t[0]),onclick:function(){tab=t[0];flipped=false;sheetId=null;render();}},[el('b',{text:String(t[2])}),el('span',{text:t[1]})]));});
+  [['swipe','Inbox',queue().length,'grey'],['archive','Archive',archiveList().length,'red'],['shortlist','First round',firstRound().length,'yellow'],['viewings','Viewings',viewings().length,'green']].forEach(function(t){
+    tabs.appendChild(el('button',{type:'button',role:'tab','data-c':t[3],'aria-selected':String(tab===t[0]),onclick:function(){tab=t[0];flipped=false;sheetId=null;render();}},[el('b',{text:String(t[2])}),el('span',{text:t[1]})]));});
   document.getElementById('seat').textContent=sorted().length+' flats';
   paintRoomBtn();sheetView();roomSheet();}
 function softRender(){var ae=document.activeElement;
@@ -426,6 +439,13 @@ var STAT=[['new','Not contacted'],['ask','Asked the agent'],['book','Viewing boo
 var ORD={book:0,ask:1,new:2,done:3,out:4};
 var CHECKS=[['b2','Two real bedrooms (no study or box room)'],['fu','Furnished confirmed with the agent'],['dp','Deposit and fees are fine'],['av','Move-in date works'],['st','Street and block checked (not an estate)'],['cm','Commute checked']];
 function lbl(x){return x==='y'?'yes':x==='n'?'no':'not yet';}
+function players(){var a=[{u:uid,n:(sync.room&&sync.name)?sync.name:'You',me:true}];votes.forEach(function(v,u){if(u!==uid)a.push({u:u,n:names.get(u)||'Flatmate',me:false});});return a;}
+function vOf(u,id){var v=votes.get(u)||{};return v[id];}
+function anyYes(l){var r=false;votes.forEach(function(v){if(v[l.id]==='y')r=true;});return r;}
+function anyNo(l){var r=false;votes.forEach(function(v){if(v[l.id]==='n')r=true;});return r;}
+function firstRound(){return sorted().filter(function(l){return myVotes()[l.id]&&anyYes(l);}).sort(function(a,b){return (allYes(b)?1:0)-(allYes(a)?1:0);});}
+function archiveList(){return sorted().filter(function(l){return myVotes()[l.id]&&!anyYes(l)&&anyNo(l);});}
+function chipsFor(l){return el('span',{class:'chips'},players().map(function(p){var x=vOf(p.u,l.id);return el('span',{class:'pchip '+(x||''),text:p.n+(p.me&&sync.room?' (you)':'')+': '+lbl(x)});}));}
 function whoLine(l){var p=['You: '+lbl(myVotes()[l.id])];votes.forEach(function(v,u){if(u!==uid)p.push((names.get(u)||'Flatmate')+': '+lbl(v[l.id]));});return p.join(' · ');}
 function allYes(l){if(myVotes()[l.id]!=='y')return false;var ok=true;votes.forEach(function(v,u){if(u!==uid&&v[l.id]!=='y')ok=false;});return ok;}
 function viewings(){return sorted().filter(allYes).sort(function(a,b){return ORD[(vw[a.id]||{}).s||'new']-ORD[(vw[b.id]||{}).s||'new'];});}
