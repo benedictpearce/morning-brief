@@ -50,7 +50,7 @@ header.top .sub{color:var(--muted);font-size:13px}
 #main{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 16px;-webkit-overflow-scrolling:touch}
 #main>*{max-width:520px;margin-left:auto;margin-right:auto}
 header.top{max-width:552px;width:100%;margin:0 auto}
-nav.tabs{max-width:552px;width:100%;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+nav.tabs{max-width:552px;width:100%;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
 nav.tabs button{background:none;border:0;border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:12px;font-weight:600}
 nav.tabs button b{font-family:var(--display);font-size:18px;color:var(--ink)}
 nav.tabs button[aria-selected="true"]{background:var(--chip);color:var(--ink)}
@@ -61,7 +61,7 @@ nav.tabs button[aria-selected="true"]{background:var(--chip);color:var(--ink)}
 
 <header class="top">
   <h1>Flat swipe</h1>
-  <div class="sub" id="seat"></div>
+  <div class="hdr"><div class="sub" id="seat"></div><button class="roombtn" id="roombtn" type="button">Not shared</button></div>
 </header>
 <main id="main" aria-live="polite"><div class="empty"><h2>Loading flats</h2><p>One moment.</p></div></main>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Buckets"></nav>
@@ -162,6 +162,21 @@ ul.feat{margin:0 0 12px;padding-left:18px;color:var(--ink);font-size:14px}
 .page .links{margin-top:18px}
 .votes.bar{position:sticky;bottom:0;z-index:5;margin:10px -16px -16px;padding:10px 16px 14px;background:linear-gradient(rgba(0,0,0,0),var(--bg) 35%)}
 .votes.bar .vbtn{background:var(--surface);box-shadow:var(--shadow)}
+header.top .hdr{display:flex;align-items:center;gap:10px}
+.roombtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.roombtn::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.roombtn.live::before{background:var(--yes)} .roombtn.off::before{background:var(--warn)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.panel h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:4px 0 8px}
+.panel p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;font-size:13px;color:var(--muted);font-weight:600}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px}
+.chk input{width:22px;height:22px;margin:0;flex:0 0 auto}
+.chk.flag span{color:var(--warn);font-weight:600}
+.banner{background:var(--chip);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--ink);margin-bottom:10px}
+.plist{margin:0 0 12px;padding:0;list-style:none;font-size:14px}
+.plist li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
 </style>
 
 <script>
@@ -175,6 +190,7 @@ var STATIONS=[
 ];
 var db=null,uid=null,listings=new Map(),votes=new Map();
 var ROUNDS=[],curRound=null,unlockAll=false,tab='swipe',flipped=false,sheetId=null,sheetFlipped=false,lastVote=null,ready={l:false,v:false},writeChain=Promise.resolve(),toastTimer=null;
+var sync={room:null,pid:null,name:'',es:null,dirty:false,timer:null,pullT:null,state:'solo'},names=new Map(),vw={},roomOpen=null,sheetMode='vote',pendingRender=false;
 
 function el(tag,attrs,kids){var e=document.createElement(tag);attrs=attrs||{};
   for(var k in attrs){var v=attrs[k];if(v==null||v===false)continue;
@@ -186,8 +202,7 @@ function safeUrl(u){return typeof u==='string'&&u.indexOf('https://')===0?u:null
 
 /* ---------- data helpers ---------- */
 function myVotes(){return votes.get(uid)||{};}
-function status(id){var y=0,n=0;votes.forEach(function(v){var x=v[id];if(x==='n')n++;else if(x==='y')y++;});
-  if(n)return 'archive';if(y>=1)return 'shortlist';return 'new';}
+function status(id){var m=myVotes()[id];if(m==='n')return 'archive';if(m==='y')return 'shortlist';return 'new';}
 function rIdx(id){for(var i=0;i<ROUNDS.length;i++)if(ROUNDS[i].id===id)return i;return 0;}
 function sorted(){return Array.from(listings.values()).sort(function(a,b){return (rIdx(a.round)*1000+(a.o||0))-(rIdx(b.round)*1000+(b.o||0));});}
 function roundList(id){return sorted().filter(function(l){return l.round===id;});}
@@ -195,7 +210,7 @@ function unlocked(i){if(i===0||unlockAll)return true;return roundList(ROUNDS[i-1
 function saveRound(){try{localStorage.setItem('flatswipe.round.v1',curRound);}catch(e){}}
 function roundLabel(l){return 'Round '+(rIdx(l.round)+1)+' · '+(l.rn||'');}
 function bucket(name){return sorted().filter(function(l){return status(l.id)===name;});}
-function queue(){var mv=myVotes();return sorted().filter(function(l){return l.round===curRound&&status(l.id)!=='archive'&&!mv[l.id];});}
+function queue(){var mv=myVotes();return sorted().filter(function(l){return l.round===curRound&&!mv[l.id];});}
 function otherVote(id){var r=null;votes.forEach(function(v,u){if(u!==uid&&v[id])r=v[id];});return r;}
 function fmtDate(s){if(!s)return '';var m=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec(s);if(!m)return s;
   var mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1];return (+m[1])+' '+mon+' '+m[3];}
@@ -224,7 +239,7 @@ function vote(id,val){
   if(val==null)delete mv[id];else mv[id]=val;
   votes.set(uid,mv);
   lastVote={id:id,prev:prev};
-  try{localStorage.setItem(VKEY,JSON.stringify(votes.get(uid)||{}));}catch(e){toast('Could not save that vote on this phone.');}
+  saveMine();pushMine();
   flipped=false;render();
 }
 function undo(){if(!lastVote)return;var lv=lastVote;lastVote=null;vote(lv.id,lv.prev);lastVote=null;render();}
@@ -345,7 +360,7 @@ function roundSummary(main){
   if(lastVote)main.appendChild(el('button',{class:'link-btn',type:'button',text:'Undo last vote',onclick:undo}));}
 function swipeView(main){
   roundsBar(main);
-  var q=queue();var total=roundList(curRound).filter(function(l){return status(l.id)!=='archive';}).length;
+  var q=queue();var total=roundList(curRound).length;
   if(!q.length){roundSummary(main);return;}
   var l=q[0];
   main.appendChild(el('div',{class:'meta'},[el('span',{text:(total-q.length+1)+' of '+total+' in '+ROUNDS[rIdx(curRound)].name}),lastVote?el('button',{class:'link-btn',type:'button',text:'Undo last vote',onclick:undo}):el('span')]));
@@ -354,50 +369,196 @@ function swipeView(main){
     el('button',{class:'vbtn no',type:'button',text:'No',onclick:function(){vote(l.id,'n');}}),
     el('button',{class:'vbtn yes',type:'button',text:'Yes',onclick:function(){vote(l.id,'y');}})]));}
 function listView(main,name,note){
-  var items=bucket(name);
-  main.appendChild(el('p',{class:'group',text:note}));
+  var isV=name==='viewings';
+  var items=isV?viewings():bucket(name);
+  if(isV)main.appendChild(el('div',{class:'banner',text:votes.size>1?'Flats you all said yes to. Tap one to tick off your checks and arrange the viewing.':'Only your yeses so far. Tap the button at the top to invite a flatmate, then only flats you both like stay here.'}));
+  else if(note)main.appendChild(el('p',{class:'group',text:note}));
   if(!items.length){main.appendChild(el('div',{class:'empty'},[el('h2',{text:'Nothing here yet'})]));return;}
   var rows=el('div',{class:'rows'});
-  items.forEach(function(l){var mv=myVotes()[l.id],ov=otherVote(l.id);
-    var who='You: '+(mv==='y'?'yes':mv==='n'?'no':'not yet');
-    rows.appendChild(el('button',{class:'row',type:'button',onclick:function(){sheetId=l.id;sheetFlipped=false;render();}},[
+  items.forEach(function(l){
+    rows.appendChild(el('button',{class:'row',type:'button',onclick:function(){sheetId=l.id;sheetMode=isV?'view':'vote';sheetFlipped=false;render();}},[
       el('span',{class:'t',text:l.a}),
       el('span',{class:'s',text:roundLabel(l)+' · '+money(l.r)+' pcm · your half '+money(l.r/2)}),
-      el('span',{class:'s',text:who})]));});
+      el('span',{class:'s',text:isV?viewLine(l):whoLine(l)})]));});
   main.appendChild(rows);}
 function sheetView(){
-  var old=document.getElementById('sheet');if(old)old.remove();
+  var old=document.getElementById('sheet'),keep=0;
+  if(old){var oi=old.querySelector('.inner');keep=oi?oi.scrollTop:0;old.remove();}
   if(!sheetId||!listings.get(sheetId))return;
-  var l=listings.get(sheetId),mv=myVotes()[l.id];
-  var acts=el('div',{class:'votes'},[
-    el('button',{class:'vbtn no',type:'button',text:mv==='n'?'You said no':'Change to No',onclick:function(){vote(l.id,'n');}}),
-    el('button',{class:'vbtn yes',type:'button',text:mv==='y'?'You said yes':'Change to Yes',onclick:function(){vote(l.id,'y');}})]);
-  var kids=[el('div',{class:'grab'},[el('span',{class:'group',text:'Status: '+({later:'Save for later',shortlist:'Shortlist',archive:'Archive',new:'New'})[status(l.id)]}),
-      el('button',{class:'link-btn',type:'button',text:'Close',onclick:function(){sheetId=null;render();}})]),
-    front(l),acts];
-  if(mv)kids.push(el('div',{style:'text-align:center;margin-top:10px'},[el('button',{class:'link-btn',type:'button',text:'Take back my vote',onclick:function(){vote(l.id,null);}})]));
+  var l=listings.get(sheetId),mv=myVotes()[l.id],kids;
+  var closeBtn=el('button',{class:'link-btn',type:'button',text:'Close',onclick:function(){sheetId=null;render();}});
+  if(sheetMode==='view'){
+    kids=[el('div',{class:'grab'},[el('span',{class:'group',text:'Viewing'}),closeBtn]),viewingPanel(l),front(l)];
+  }else{
+    var acts=el('div',{class:'votes'},[
+      el('button',{class:'vbtn no',type:'button',text:mv==='n'?'You said no':'Change to No',onclick:function(){vote(l.id,'n');}}),
+      el('button',{class:'vbtn yes',type:'button',text:mv==='y'?'You said yes':'Change to Yes',onclick:function(){vote(l.id,'y');}})]);
+    kids=[el('div',{class:'grab'},[el('span',{class:'group',text:'Status: '+({shortlist:'Finals',archive:'Archive',new:'New'})[status(l.id)]}),closeBtn]),front(l),acts];
+    if(mv)kids.push(el('div',{style:'text-align:center;margin-top:10px'},[el('button',{class:'link-btn',type:'button',text:'Take back my vote',onclick:function(){vote(l.id,null);}})]));
+  }
   var sheet=el('div',{class:'sheet',id:'sheet',onclick:function(e){if(e.target===sheet){sheetId=null;render();}}},[el('div',{class:'inner'},kids)]);
-  document.body.appendChild(sheet);}
+  document.body.appendChild(sheet);
+  if(keep)sheet.querySelector('.inner').scrollTop=keep;}
 function render(){
   var main=document.getElementById('main');
   if(!ready.l||!ready.v){return;}
+  pendingRender=false;
   main.textContent='';
   if(!listings.size){main.appendChild(el('div',{class:'empty'},[el('h2',{text:'No flats yet'}),el('p',{text:'Nothing loaded yet. The next scan will appear here once the area bounds and scraping rules are agreed.'})]));}
   else if(tab==='swipe')swipeView(main);
-  else if(tab==='later')listView(main,'later','One of you has said yes and the other has not answered yet.');
-  else if(tab==='shortlist')listView(main,'shortlist','Every flat you said yes to, from all rounds. Pick your viewings from here.');
+  else if(tab==='shortlist')listView(main,'shortlist','Every flat you said yes to, from all rounds.');
+  else if(tab==='viewings')listView(main,'viewings','');
   else listView(main,'archive','You said no. Tap a flat to change your vote.');
   var tabs=document.getElementById('tabs');tabs.textContent='';
-  [['swipe','Swipe',queue().length],['shortlist','Finals',bucket('shortlist').length],['archive','Archive',bucket('archive').length]].forEach(function(t){
+  [['swipe','Swipe',queue().length],['shortlist','Finals',bucket('shortlist').length],['viewings','Viewings',viewings().length],['archive','Archive',bucket('archive').length]].forEach(function(t){
     tabs.appendChild(el('button',{type:'button',role:'tab','aria-selected':String(tab===t[0]),onclick:function(){tab=t[0];flipped=false;sheetId=null;render();}},[el('b',{text:String(t[2])}),el('span',{text:t[1]})]));});
-  document.getElementById('seat').textContent=sorted().length+' flats · '+ROUNDS.length+' rounds';
-  sheetView();}
+  document.getElementById('seat').textContent=sorted().length+' flats';
+  paintRoomBtn();sheetView();roomSheet();}
+function softRender(){var ae=document.activeElement;
+  if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.closest&&(ae.closest('#sheet')||ae.closest('#roomsheet'))){pendingRender=true;return;}
+  render();}
+document.addEventListener('focusout',function(){if(pendingRender)setTimeout(softRender,80);});
+
+/* ---------- viewings helpers ---------- */
+var STAT=[['new','Not contacted'],['ask','Asked the agent'],['book','Viewing booked'],['done','Viewed'],['out','Ruled out']];
+var ORD={book:0,ask:1,new:2,done:3,out:4};
+var CHECKS=[['b2','Two real bedrooms (no study or box room)'],['fu','Furnished confirmed with the agent'],['dp','Deposit and fees are fine'],['av','Move-in date works'],['st','Street and block checked (not an estate)'],['cm','Commute checked']];
+function lbl(x){return x==='y'?'yes':x==='n'?'no':'not yet';}
+function whoLine(l){var p=['You: '+lbl(myVotes()[l.id])];votes.forEach(function(v,u){if(u!==uid)p.push((names.get(u)||'Flatmate')+': '+lbl(v[l.id]));});return p.join(' · ');}
+function allYes(l){if(myVotes()[l.id]!=='y')return false;var ok=true;votes.forEach(function(v,u){if(u!==uid&&v[l.id]!=='y')ok=false;});return ok;}
+function viewings(){return sorted().filter(allYes).sort(function(a,b){return ORD[(vw[a.id]||{}).s||'new']-ORD[(vw[b.id]||{}).s||'new'];});}
+function fmtDT(s){if(!s)return '';var t=new Date(s);if(isNaN(t))return s;return t.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}
+function viewLine(l){var v=vw[l.id]||{};var st=STAT.filter(function(o){return o[0]===(v.s||'new');})[0];return st[1]+(v.d?' · '+fmtDT(v.d):'');}
+function p2(n){return (n<10?'0':'')+n;}
+function icsStamp(t){return t.getFullYear()+p2(t.getMonth()+1)+p2(t.getDate())+'T'+p2(t.getHours())+p2(t.getMinutes())+'00';}
+function calLinks(l,v){var t=new Date(v.d);if(isNaN(t))return [];var e=new Date(t.getTime()+30*60000);
+  var title='Flat viewing: '+l.a,url=listingUrl(l);
+  var esc=function(x){return String(x).replace(/[\\,;]/g,'\\$&').replace(/\n/g,'\\n');};
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//flat-swipe//EN','BEGIN:VEVENT','UID:fs-'+l.id+'@flat-swipe','DTSTAMP:'+icsStamp(new Date()),'DTSTART:'+icsStamp(t),'DTEND:'+icsStamp(e),'SUMMARY:'+esc(title),'LOCATION:'+esc(l.a),'DESCRIPTION:'+esc(url),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  return [el('a',{class:'btn',href:'data:text/calendar;charset=utf-8,'+encodeURIComponent(ics),download:'viewing.ics',text:'Add to calendar'}),
+    el('a',{class:'btn',href:'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+icsStamp(t)+'/'+icsStamp(e)+'&details='+encodeURIComponent(url)+'&location='+encodeURIComponent(l.a),target:'_blank',rel:'noopener',text:'Google Calendar'})];}
+function viewingPanel(l){
+  var v=vw[l.id]||{s:'new',d:'',n:'',c:{},by:''};
+  var sel=el('select',{id:'vw-s',onchange:function(){setVw(l.id,{s:sel.value});}},STAT.map(function(o){return el('option',{value:o[0],text:o[1],selected:v.s===o[0]});}));
+  var dt=el('input',{id:'vw-d',type:'datetime-local'});dt.value=v.d||'';
+  dt.onchange=function(){setVw(l.id,{d:dt.value});sheetView();};
+  var chks=CHECKS.map(function(c){var cb=el('input',{type:'checkbox'});cb.checked=!!(v.c&&v.c[c[0]]);
+    cb.onchange=function(){var o={};o[c[0]]=cb.checked;setVw(l.id,null,o);};
+    var flag=(c[0]==='fu'&&l.fx);
+    return el('label',{class:'chk'+(flag?' flag':'')},[cb,el('span',{text:flag?'Furnished? The landlord is flexible, so check with the agent':c[1]})]);});
+  var ta=el('textarea',{id:'vw-n',rows:'3',placeholder:'Questions for the agent, things to look at on the day'});ta.value=v.n||'';
+  ta.onchange=function(){setVw(l.id,{n:ta.value});};
+  var kids=[el('h3',{text:'Booking'}),el('label',{class:'fld'},['Status',sel]),el('label',{class:'fld'},['Viewing date and time',dt])];
+  if(v.d)kids.push(el('div',{class:'links',style:'margin-bottom:10px'},calLinks(l,v)));
+  kids.push(el('h3',{text:'Checks before you go'}));
+  kids=kids.concat(chks);
+  kids.push(el('label',{class:'fld',style:'margin-top:10px'},['Notes',ta]));
+  if(v.by&&v.by!==sync.name)kids.push(el('p',{text:'Last changed by '+v.by+'.'}));
+  return el('div',{class:'panel'},kids);}
+
+/* ---------- sync: Firebase Realtime Database over REST ---------- */
+var FB='https://flat-swipe-b234a-default-rtdb.europe-west1.firebasedatabase.app';
+var RKEY='flatswipe.room.v1',WKEY='flatswipe.vw.v1';
+function saveMine(){try{localStorage.setItem(VKEY,JSON.stringify(myVotes()));}catch(e){toast('Could not save that vote on this phone.');}}
+function rnd(n){var a='abcdefghijklmnopqrstuvwxyz0123456789',o='',b=new Uint8Array(n);window.crypto.getRandomValues(b);for(var i=0;i<n;i++)o+=a[b[i]%a.length];return o;}
+function loadSync(){
+  try{var x=JSON.parse(localStorage.getItem(RKEY)||'null');if(x&&x.room&&x.pid){sync.room=x.room;sync.pid=x.pid;sync.name=x.name||'';}}catch(e){}
+  try{vw=JSON.parse(localStorage.getItem(WKEY)||'{}')||{};}catch(e){vw={};}}
+function saveSync(){try{if(sync.room)localStorage.setItem(RKEY,JSON.stringify({room:sync.room,pid:sync.pid,name:sync.name}));else localStorage.removeItem(RKEY);}catch(e){}}
+function saveVw(){try{localStorage.setItem(WKEY,JSON.stringify(vw));}catch(e){}}
+function fbUrl(p){return FB+'/rooms/'+sync.room+p+'.json';}
+function setState(x){sync.state=x;paintRoomBtn();}
+function paintRoomBtn(){var b=document.getElementById('roombtn');if(!b)return;
+  b.className='roombtn'+(sync.room?(sync.state==='live'?' live':sync.state==='offline'?' off':''):'');
+  b.textContent=!sync.room?'Not shared':(sync.state==='offline'?'Offline':'Synced · '+votes.size);}
+function pushMine(){if(!sync.room)return;sync.dirty=true;clearTimeout(sync.timer);sync.timer=setTimeout(doPush,350);}
+function doPush(){if(!sync.room)return Promise.resolve();
+  var mv=myVotes(),o={};Object.keys(mv).forEach(function(id){o['f'+id]=mv[id];});
+  return fetch(fbUrl('/p/'+sync.pid),{method:'PUT',body:JSON.stringify({name:sync.name,v:o,t:Date.now()})})
+    .then(function(r){if(!r.ok)throw 0;sync.dirty=false;setState('live');}).catch(function(){setState('offline');});}
+function mergeVw(r){Object.keys(r).forEach(function(k){if(k.charAt(0)!=='f')return;var x=r[k]||{};
+  vw[k.slice(1)]={s:x.s||'new',d:x.d||'',n:x.n||'',c:x.c||{},by:x.by||'',t:x.t||0};});saveVw();}
+function pull(){if(!sync.room)return Promise.resolve();
+  return fetch(fbUrl(''),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    d=d||{};var p=d.p||{};
+    Object.keys(p).forEach(function(pid){var node=p[pid]||{},m={};
+      Object.keys(node.v||{}).forEach(function(k){m[k.slice(1)]=node.v[k];});
+      if(pid===sync.pid){if(!Object.keys(myVotes()).length&&Object.keys(m).length){votes.set(uid,m);saveMine();}}
+      else{votes.set(pid,m);names.set(pid,node.name||'Flatmate');}});
+    mergeVw(d.vw||{});setState('live');softRender();
+  }).catch(function(){setState('offline');});}
+function connect(){if(!sync.room||sync.es||!window.EventSource)return;
+  try{sync.es=new EventSource(fbUrl(''));
+    var h=function(){clearTimeout(sync.pullT);sync.pullT=setTimeout(pull,250);};
+    sync.es.addEventListener('put',h);sync.es.addEventListener('patch',h);
+    sync.es.onerror=function(){setState('offline');};
+    sync.es.onopen=function(){if(sync.state==='offline')setState('live');};}catch(e){}}
+function disconnect(){if(sync.es){try{sync.es.close();}catch(e){}sync.es=null;}}
+function setVw(id,patch,chk){
+  var v=vw[id]||(vw[id]={s:'new',d:'',n:'',c:{},by:'',t:0}),body={};
+  if(patch)Object.keys(patch).forEach(function(k){v[k]=patch[k];body[k]=patch[k]===''?null:patch[k];});
+  if(chk)Object.keys(chk).forEach(function(k){if(!v.c)v.c={};if(chk[k])v.c[k]=true;else delete v.c[k];body['c/'+k]=chk[k]?true:null;});
+  v.by=sync.name||'';v.t=Date.now();body.by=v.by||null;body.t=v.t;saveVw();
+  if(sync.room)fetch(fbUrl('/vw/f'+id),{method:'PATCH',body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw 0;setState('live');})
+    .catch(function(){setState('offline');toast('Saved on this phone only for now.');});}
+function startSync(){roomOpen={};setState('connecting');doPush().then(pull).then(connect);render();}
+function createRoom(name){sync.room=rnd(20);sync.pid='u'+rnd(8);sync.name=name;saveSync();startSync();}
+function joinRoom(code,name){code=String(code||'').trim().toLowerCase();
+  if(!/^[a-z0-9]{12,40}$/.test(code)){toast('That code does not look right.');return;}
+  sync.room=code;sync.pid='u'+rnd(8);sync.name=name;saveSync();startSync();}
+function leaveRoom(){disconnect();sync.room=null;sync.pid=null;saveSync();
+  var mine=myVotes();votes=new Map([[uid,mine]]);names=new Map();roomOpen=null;setState('solo');render();}
+function shareLink(){return location.origin+location.pathname+'?room='+sync.room;}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Copied.');}).catch(function(){toast('Press and hold the link to copy it.');});else toast('Press and hold the link to copy it.');}
+var leaveArmed=false;
+function roomSheet(){
+  var old=document.getElementById('roomsheet');if(old)old.remove();
+  if(!roomOpen)return;
+  var inner=el('div',{class:'inner'});
+  inner.appendChild(el('div',{class:'grab'},[el('span',{class:'group',text:'Room'}),el('button',{class:'link-btn',type:'button',text:'Close',onclick:function(){roomOpen=null;render();}})]));
+  if(!sync.room){
+    var nameI=el('input',{type:'text',placeholder:'Your name',maxlength:'20',autocomplete:'off'});nameI.value=sync.name||'';
+    var codeI=el('input',{type:'text',placeholder:'Room code from your flatmate',autocapitalize:'none',autocorrect:'off',spellcheck:'false'});codeI.value=roomOpen.code||'';
+    function nm(){var n=nameI.value.trim();if(!n)toast('Add your name first.');return n;}
+    inner.appendChild(el('div',{class:'panel'},[el('h3',{text:'Vote together'}),
+      el('p',{text:'Votes sync live between your phones. Only people with the room code can see them.'}),
+      el('label',{class:'fld'},['Your name',nameI]),
+      el('div',{class:'links'},[el('button',{class:'btn primary',type:'button',text:roomOpen.code?'Join the room':'Create a room',onclick:function(){var n=nm();if(!n)return;if(roomOpen.code)joinRoom(roomOpen.code,n);else createRoom(n);}})])]));
+    if(!roomOpen.code)inner.appendChild(el('div',{class:'panel'},[el('h3',{text:'Already have a code'}),
+      el('label',{class:'fld'},['Room code',codeI]),
+      el('div',{class:'links'},[el('button',{class:'btn',type:'button',text:'Join with a code',onclick:function(){var n=nm();if(!n)return;joinRoom(codeI.value,n);}})])]));
+  }else{
+    var link=shareLink();
+    var rows=[el('li',{},[el('span',{text:(sync.name||'You')+' (you)'}),el('span',{text:Object.keys(myVotes()).length+' voted'})])];
+    votes.forEach(function(v,u){if(u!==uid)rows.push(el('li',{},[el('span',{text:names.get(u)||'Flatmate'}),el('span',{text:Object.keys(v).length+' voted'})]));});
+    var li=el('input',{type:'text',readonly:true});li.value=link;li.onclick=function(){li.select();};
+    var acts=[el('button',{class:'btn primary',type:'button',text:'Copy link',onclick:function(){copyText(link);}})];
+    if(navigator.share)acts.push(el('button',{class:'btn',type:'button',text:'Share',onclick:function(){navigator.share({title:'Flat swipe',text:'Join my flat swipe room',url:link}).catch(function(){});}}));
+    inner.appendChild(el('div',{class:'panel'},[el('h3',{text:'In the room'}),el('ul',{class:'plist'},rows),
+      el('p',{text:'Send this link to your flatmate. Anyone with it can join and see your votes, so keep it between you.'}),
+      el('label',{class:'fld'},['Room link',li]),el('div',{class:'links'},acts)]));
+    var lb=el('button',{class:'link-btn',type:'button',text:'Leave room',onclick:function(){if(!leaveArmed){leaveArmed=true;lb.textContent='Tap again to leave';setTimeout(function(){leaveArmed=false;},4000);}else{leaveArmed=false;leaveRoom();}}});
+    inner.appendChild(el('div',{style:'text-align:center'},[lb]));
+  }
+  var sh=el('div',{class:'sheet',id:'roomsheet',onclick:function(e){if(e.target===sh){roomOpen=null;render();}}},[inner]);
+  document.body.appendChild(sh);}
+function initSync(){
+  var b=document.getElementById('roombtn');b.onclick=function(){roomOpen=roomOpen?null:{};render();};
+  var qp=null;try{qp=new URLSearchParams(location.search).get('room');}catch(e){}
+  if(qp&&/^[a-z0-9]{12,40}$/i.test(qp)){
+    qp=qp.toLowerCase();
+    if(!sync.room)roomOpen={code:qp};else if(sync.room!==qp)toast('You are already in a room. Leave it first to join another.');
+    try{history.replaceState(null,'',location.pathname);}catch(e){}}
+  if(sync.room){setState('connecting');doPush().then(pull).then(connect);}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&sync.room){pull();connect();if(sync.dirty)doPush();}});
+  window.addEventListener('online',function(){if(sync.room){pull();connect();if(sync.dirty)doPush();}});
+  render();}
 
 /* ---------- start ---------- */
 function fail(msg){var m=document.getElementById('main');m.textContent='';m.appendChild(el('div',{class:'empty'},[el('h2',{text:'Cannot load'}),el('p',{text:msg})]));}
 var VKEY='flatswipe.votes.v2';
 async function start(){
-  uid='me';
+  uid='me';loadSync();
   var mine={};try{mine=JSON.parse(localStorage.getItem(VKEY)||'{}')||{};}catch(e){}
   votes=new Map([[uid,mine]]);
   try{
@@ -408,7 +569,7 @@ async function start(){
     var saved=null;try{saved=localStorage.getItem('flatswipe.round.v1');}catch(e){}
     curRound=ROUNDS.some(function(r){return r.id===saved;})?saved:(ROUNDS[0]?ROUNDS[0].id:null);
   }catch(e){fail('Could not load the flats. Check your connection and reopen.');return;}
-  ready.l=ready.v=true;render();
+  ready.l=ready.v=true;initSync();
   if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 }
 start();
