@@ -241,7 +241,8 @@ function commute(l){var best=null;
 function floorplanUrl(l){if(!l.fp)return null;return 'https://media.rightmove.co.uk/property-floorplan/'+l.fp.slice(0,9)+'/'+l.id+'/'+l.fp+'.jpeg';}
 function listingUrl(l){return 'https://www.rightmove.co.uk/properties/'+l.id;}
 function transitUrl(l){return 'https://www.google.com/maps/@'+l.la+','+l.lo+',15z/data=!5m1!1e2';}
-function mapsUrl(l){return 'https://www.google.com/maps/search/?api=1&query='+l.la+','+l.lo;}
+function hasLoc(l){return typeof l.la==='number'&&typeof l.lo==='number';}
+function mapsUrl(l){return 'https://www.google.com/maps/search/?api=1&query='+(hasLoc(l)?l.la+','+l.lo:encodeURIComponent(l.a+', London'));}
 function streetUrl(l){return 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+l.la+','+l.lo;}
 
 /* ---------- voting ---------- */
@@ -287,8 +288,8 @@ function front(l){
     floorSection(l),mapSection(l),photoSection(l),
     el('div',{class:'links'},[
       el('a',{class:'btn primary',href:listingUrl(l)+'#/?channel=RES_LET',target:'_blank',rel:'noopener',text:'Open listing'}),
-      el('a',{class:'btn',href:streetUrl(l),target:'_blank',rel:'noopener',text:'Street view'}),
-      el('a',{class:'btn',href:transitUrl(l),target:'_blank',rel:'noopener',text:'Transit map'}),
+      hasLoc(l)?el('a',{class:'btn',href:streetUrl(l),target:'_blank',rel:'noopener',text:'Street view'}):null,
+      hasLoc(l)?el('a',{class:'btn',href:transitUrl(l),target:'_blank',rel:'noopener',text:'Transit map'}):null,
       el('a',{class:'btn',href:mapsUrl(l),target:'_blank',rel:'noopener',text:'Google Maps'})])
   ]);
   return card;}
@@ -301,6 +302,7 @@ function floorSection(l){
   }else{fpBox=el('div',{class:'fpbox none'},[el('p',{class:'maplabel',text:'No floor plan was listed for this flat.'})]);}
   return el('section',{class:'sec'},[el('h3',{text:'Floor plan'}),fpBox]);}
 function mapSection(l){
+  if(!hasLoc(l))return el('section',{class:'sec'},[el('h3',{text:'Map'}),el('p',{class:'maplabel',text:'Exact location is not known yet for this flat. Google Maps below searches the street name. Check it is inside the boundary.'})]);
   var near=(l.st||[]).map(function(x){return x.n+' ('+walkMin(x.d)+' min)';}).join(', ');
   var box=el('div',{class:'mapbox'},[mapPlaceholder()]),leg=el('div',{class:'legend'});
   var sec=el('section',{class:'sec'},[el('h3',{text:'Map'}),box,leg,
@@ -316,7 +318,7 @@ var PHSIZE='_max_656x437';
 function photoUrl(l,h){return 'https://media.rightmove.co.uk/dir/property-photo/'+h.slice(0,9)+'/'+l.id+'/'+h+PHSIZE+'.jpeg';}
 function photoSection(l){
   var hs=l.ph||[];
-  if(!hs.length)return el('section',{class:'sec'},[el('h3',{text:'Photos'}),el('p',{class:'maplabel',text:'No photos were listed. Use Open listing below.'})]);
+  if(!hs.length)return el('section',{class:'sec'},[el('h3',{text:'Photos'}),el('p',{class:'maplabel',text:'No photos here yet. Use Open listing below to see them all.'})]);
   var box=el('div',{class:'photos'});
   hs.forEach(function(h,i){var img=el('img',{src:photoUrl(l,h),alt:'Photo '+(i+1)+' of '+l.a,loading:'lazy',referrerpolicy:'no-referrer'});
     img.addEventListener('error',function(){img.remove();});box.appendChild(img);});
