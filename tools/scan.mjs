@@ -36,7 +36,8 @@ const getProp = async (id) => {
       if (r.status() === 404 || r.status() === 410) return { gone: true };
       await p.waitForFunction(() => window.__PAGE_MODEL, null, { timeout: 15000 });
       const s = await p.evaluate(() => window.__PAGE_MODEL.data); const pd = decode(JSON.parse(s)).propertyData;
-      return pd ? { pd } : { err: 'no propertyData' };
+      const top = await p.evaluate(() => (document.body.innerText || '').slice(0, 1500));
+      return pd ? { pd, top } : { err: 'no propertyData' };
     } catch (e) { if (t) return { err: String(e).slice(0, 120) }; await sleep(3000); }
   } };
 const rentPcm = (pd) => { const m = (pd.prices?.primaryPrice || '').replace(/,/g, '').match(/([\d.]+)\s*(pcm|pw)/i); if (!m) return null; return Math.round(m[2].toLowerCase() === 'pw' ? (Number(m[1]) * 52) / 12 : Number(m[1])); };
@@ -107,10 +108,17 @@ for (const [id, area] of Object.entries(found)) {
   if (why || !round || !files[round]) { seen[id] = { at: now, state: 'skipped', why: why || 'outside areas' }; log.push(`${id} skipped: ${why || 'outside areas'}`); continue; }
   rec.o = Math.max(0, ...data[round].map((x) => x.o || 0)) + 1; data[round].push(rec); seen[id] = { at: now, state: 'added', round }; added++; addedBy[round] = (addedBy[round] || 0) + 1; log.push(`${id} ADDED to ${round}: ${rec.a} £${rec.r}`);
 }
-for (const r of rounds) if (addedBy[r.id]) wr(r.file, data[r.id]);
+// 4. Re-check flats already in the app: remove ones that are let agreed, unpublished or removed
+let gone = 0; const changed = new Set(Object.keys(addedBy));
+for (const r of rounds) for (const x of [...data[r.id]].slice(0, 40)) {
+  const g = await getProp(x.id); await sleep(1200);
+  const letAgreed = g.pd && (/let.?agreed/i.test(JSON.stringify(g.pd.tags || [])) || g.pd.status?.published === false || g.pd.status?.archived || (!(x.id in found) && /let agreed/i.test(g.top || '')));
+  if (g.gone || letAgreed) { data[r.id] = data[r.id].filter((y) => y.id !== x.id); seen[x.id] = { at: now, state: 'gone', round: r.id }; gone++; changed.add(r.id); log.push(`${x.id} GONE from ${r.id}: ${g.gone ? 'page removed' : 'let agreed/unpublished'}`); }
+}
+for (const r of rounds) if (changed.has(r.id)) wr(r.file, data[r.id]);
 wr('seen.json', seen);
 const day = Date.now() - 864e5;
 const newToday = (round) => Object.values(seen).filter((s) => s.state === 'added' && s.round === round && Date.parse(s.at) > day).length;
-wr('status.json', { at: now, scan: now, total: rounds.reduce((n, r) => n + data[r.id].length, 0), new: rounds.reduce((n, r) => n + newToday(r.id), 0), gone: 0, areas: rounds.map((r) => ({ n: r.name, c: data[r.id].length, new: newToday(r.id) })) });
-console.log(log.join('\n')); console.log(`LIVE RESULT: ${added} added`);
+wr('status.json', { at: now, scan: now, total: rounds.reduce((n, r) => n + data[r.id].length, 0), new: rounds.reduce((n, r) => n + newToday(r.id), 0), gone: Object.values(seen).filter((v) => v.state === 'gone' && Date.parse(v.at) > day).length, areas: rounds.map((r) => ({ n: r.name, c: data[r.id].length, new: newToday(r.id) })) });
+console.log(log.join('\n')); console.log(`LIVE RESULT: ${added} added, ${gone} gone`);
 await b.close();
