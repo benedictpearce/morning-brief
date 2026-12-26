@@ -122,10 +122,7 @@ ul.feat{margin:0 0 12px;padding-left:18px;color:var(--ink);font-size:14px}
 .hint{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
 .back>*{flex-shrink:0}
 .back .mapbox{height:300px;flex:0 0 auto;position:relative}
-.gmap{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--chip);z-index:1}
-.gmap .leaflet-control-attribution{font-size:9px}
-.fpin{background:none;border:0}
-.mapact{z-index:1000}
+.gmap{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:var(--chip)}
 .mapact{position:absolute;inset:0;background:none;border:0;display:flex;align-items:flex-end;justify-content:center;padding:8px}
 .mapact span{background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px}
 .back .mapbox svg{height:100%}
@@ -252,37 +249,20 @@ function backFace(l){
     el('h3',{text:l.a}),
     fpBox,
     el('div',{class:'mapbox'},[mapSvg(l)]),
-    el('p',{class:'maplabel',text:'Red pin is the flat.'+(near?' Stations: '+near+'.':'')+' Public transport map: tube, Overground and rail lines drawn in colour.'}),
+    el('p',{class:'maplabel',text:'Red pin is the flat.'+(near?' Stations: '+near+'.':'')+' Map by Google (offline fallback: OpenStreetMap).'}),
     el('div',{class:'links'},[
-      el('a',{class:'btn primary',href:transitUrl(l),target:'_blank',rel:'noopener',text:'Google transit map'}),
+      el('a',{class:'btn primary',href:transitUrl(l),target:'_blank',rel:'noopener',text:'Transit map (tube and rail lines)'}),
       el('a',{class:'btn',href:mapsUrl(l),target:'_blank',rel:'noopener',text:'Open in Google Maps'}),
       el('a',{class:'btn',href:listingUrl(l),target:'_blank',rel:'noopener',text:'Open listing'})]),
     el('div',{class:'hint',text:'Scroll for the map. Tap the floor plan to open it full size. Tap anywhere else to flip back.'})
   ]);}
-var leafletP=null;
-function loadLeaflet(){
-  if(window.L)return Promise.resolve();
-  if(leafletP)return leafletP;
-  leafletP=new Promise(function(res,rej){
-    var c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
-    var j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';j.onload=res;j.onerror=function(){leafletP=null;rej();};document.head.appendChild(j);});
-  return leafletP;}
 function showMap(wrap,l,on){
-  var box=wrap.querySelector('.mapbox');if(!box)return;var f=box.querySelector('.gmap');
+  var box=wrap.querySelector('.mapbox');if(!box)return;var f=box.querySelector('iframe');
   if(on&&!f&&navigator.onLine!==false){
-    f=el('div',{class:'gmap'});var ov;
-    ov=el('button',{class:'mapact',type:'button','aria-label':'Tap to move the map'},[el('span',{text:'Tap to move the map'})]);
-    box.appendChild(f);box.appendChild(ov);
-    loadLeaflet().then(function(){
-      if(!f.isConnected)return;
-      var m=L.map(f,{center:[l.la,l.lo],zoom:15,zoomControl:true,attributionControl:true,dragging:false,touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false});
-      L.tileLayer('https://tileserver.memomaps.de/tilegen/{z}/{x}/{y}.png',{maxZoom:18,attribution:'Map: ÖPNVKarte © memomaps.de, © OpenStreetMap contributors'}).addTo(m);
-      var pin=L.divIcon({className:'fpin',html:'<svg width="34" height="44" viewBox="0 0 34 44"><path d="M17 43C5 28 3 24 3 17a14 14 0 1 1 28 0c0 7-2 11-14 26z" fill="#d93025" stroke="#fff" stroke-width="3"/><circle cx="17" cy="17" r="5.5" fill="#fff"/></svg>',iconSize:[34,44],iconAnchor:[17,43]});
-      L.marker([l.la,l.lo],{icon:pin,interactive:false}).addTo(m);
-      f._m=m;
-      ov.onclick=function(){m.dragging.enable();m.touchZoom.enable();m.doubleClickZoom.enable();m.scrollWheelZoom.enable();ov.remove();};
-    }).catch(function(){f.remove();ov.remove();});}
-  if(!on&&f){setTimeout(function(){if(!wrap.classList.contains('flipped')){if(f._m)f._m.remove();f.remove();var o=box.querySelector('.mapact');if(o)o.remove();}},550);}}
+    f=el('iframe',{class:'gmap',src:'https://www.google.com/maps?q='+l.la+','+l.lo+'&z=15&output=embed',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade',title:'Google map of this flat'});
+    var ov=el('button',{class:'mapact',type:'button','aria-label':'Tap to move the map',onclick:function(){f.style.pointerEvents='auto';ov.remove();}},[el('span',{text:'Tap to move the map'})]);
+    box.appendChild(f);box.appendChild(ov);}
+  if(!on&&f){setTimeout(function(){if(!wrap.classList.contains('flipped')){f.remove();var o=box.querySelector('.mapact');if(o)o.remove();}},550);}}
 function flipCard(l,drag){
   var wrap=el('div',{class:'flip'},[
     drag?el('span',{class:'stamp yes',text:'YES'}):null,drag?el('span',{class:'stamp no',text:'NO'}):null,
