@@ -29,8 +29,8 @@ jobs:
       - name: Scan
         env:
           MODE: ${{ inputs.mode || 'live' }}
-          MAXRENT: ${{ vars.MAXRENT }}
-          NTFY_TOPIC: ${{ vars.NTFY_TOPIC }}
+          MAXRENT: ${{ secrets.MAXRENT }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NTFY_TEST: ${{ inputs.test }}
         run: node tools/scan.mjs
       - name: Publish changes
