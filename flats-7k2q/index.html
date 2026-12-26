@@ -275,7 +275,7 @@ function loadLeaflet(){
     var j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';j.onload=res;j.onerror=function(){leafletP=null;rej();};document.head.appendChild(j);});
   return leafletP;}
 function buildMap(f,l,leg,btn){
-  var m=L.map(f,{center:[l.la,l.lo],zoom:MAPZ,minZoom:11,maxZoom:18,dragging:false,touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false});
+  var m=L.map(f,{preferCanvas:true,center:[l.la,l.lo],zoom:MAPZ,minZoom:11,maxZoom:18,dragging:false,touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false});
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(m);
   TUBE.lines.forEach(function(ln){var ll=ln.p.map(function(p){return [p[0],p[1]];});
     L.polyline(ll,{color:'#fff',weight:7,opacity:.9,interactive:false}).addTo(m);
