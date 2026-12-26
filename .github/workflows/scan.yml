@@ -1,7 +1,7 @@
 name: Flat scan
 on:
   schedule:
-    - cron: '37 * * * *'
+    - cron: '53 * * * *'
   workflow_dispatch:
     inputs:
       mode:
