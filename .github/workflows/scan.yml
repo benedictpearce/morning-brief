@@ -1,6 +1,8 @@
 name: Flat scan
 on:
   schedule:
+    - cron: '13 * * * *'
+    - cron: '33 * * * *'
     - cron: '53 * * * *'
   workflow_dispatch:
     inputs:
@@ -22,11 +24,23 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Guard (scheduled runs skip if a scan finished recently)
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            last=$(python3 -c "import json,datetime;d=json.load(open('flats-7k2q/status.json'));s=d.get('scan');print(int(datetime.datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()) if s else 0)")
+            now=$(date +%s)
+            if [ $((now-last)) -lt 2700 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Last scan was recent; skipping this trigger"; fi
+          fi
+      - if: steps.guard.outputs.skip != 'true'
+        uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: npm init -y >/dev/null && npm i playwright@1.47.0 >/dev/null
-      - run: npx playwright install --with-deps chromium >/dev/null
+      - if: steps.guard.outputs.skip != 'true'
+        run: npm init -y >/dev/null && npm i playwright@1.47.0 >/dev/null
+      - if: steps.guard.outputs.skip != 'true'
+        run: npx playwright install --with-deps chromium >/dev/null
       - name: Scan
+        if: steps.guard.outputs.skip != 'true'
         env:
           MODE: ${{ inputs.mode || 'live' }}
           MAXRENT: ${{ secrets.MAXRENT }}
@@ -34,7 +48,7 @@ jobs:
           NTFY_TEST: ${{ inputs.test }}
         run: node tools/scan.mjs
       - name: Publish changes
-        if: ${{ inputs.mode != 'dry' }}
+        if: ${{ steps.guard.outputs.skip != 'true' && inputs.mode != 'dry' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
