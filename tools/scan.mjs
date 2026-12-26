@@ -103,7 +103,7 @@ const queues = Object.keys(SEARCH).map((a) => Object.entries(found).filter(([, x
 for (let i = 0; queues.some((q) => i < q.length); i++) for (const q of queues) if (i < q.length) order.push(q[i]);
 for (const [id, area] of order) {
   if (id in known || seen[id]) continue;
-  if (++fetched > 60) { log.push('fetch cap reached, rest next run'); break; }
+  if (++fetched > 200) { log.push('fetch cap reached, rest next run'); break; }
   const g = await getProp(id); await sleep(1500);
   if (!g.pd) { log.push(`${id} ${g.gone ? 'gone' : g.err}`); continue; }
   const rec = toRec(id, g.pd); const why = screen(g.pd, rec); const round = rec.la != null ? areaOf(rec.la, rec.lo) : null;
@@ -112,7 +112,7 @@ for (const [id, area] of order) {
 }
 // 4. Re-check flats already in the app: remove ones that are let agreed, unpublished or removed
 let gone = 0; const changed = new Set(Object.keys(addedBy));
-for (const r of rounds) for (const x of [...data[r.id]].slice(0, 40)) {
+for (const r of rounds) for (const x of [...data[r.id]].slice(0, 100)) {
   const g = await getProp(x.id); await sleep(1200);
   const letAgreed = g.pd && (/let.?agreed/i.test(JSON.stringify(g.pd.tags || [])) || g.pd.status?.published === false || g.pd.status?.archived || (!(x.id in found) && /let agreed/i.test(g.top || '')));
   if (g.gone || letAgreed) { data[r.id] = data[r.id].filter((y) => y.id !== x.id); seen[x.id] = { at: now, state: 'gone', round: r.id }; gone++; changed.add(r.id); log.push(`${x.id} GONE from ${r.id}: ${g.gone ? 'page removed' : 'let agreed/unpublished'}`); }
