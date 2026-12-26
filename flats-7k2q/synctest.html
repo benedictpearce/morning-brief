@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Sync test</title>
+<body style="font:16px system-ui;padding:16px;max-width:520px;margin:auto">
+<h2>Sync test (throwaway)</h2>
+<p>Tap the button. It tries two free shared stores with dummy data only.</p>
+<button id=go style="font-size:18px;padding:12px 20px">Run test</button>
+<pre id=out style="white-space:pre-wrap;margin-top:16px"></pre>
+<script>
+const o=document.getElementById('out');const log=s=>o.textContent+=s+'\n';
+document.getElementById('go').onclick=async()=>{
+ o.textContent='';
+ // Test 1: jsonblob
+ try{
+  const c=await fetch('https://jsonblob.com/api/jsonBlob',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({t:1})});
+  const loc=c.headers.get('Location');log('jsonblob create: '+c.status+(loc?' ok':' (no location header)'));
+  if(loc){const p=await fetch(loc,{method:'PUT',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({t:2})});
+   const g=await fetch(loc,{headers:{Accept:'application/json'}});log('jsonblob update+read: '+p.status+' / '+(await g.text()));
+   await fetch(loc,{method:'DELETE'});}
+ }catch(e){log('jsonblob FAILED: '+e)}
+ // Test 2: ntfy
+ try{
+  const topic='fstest-'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
+  const p=await fetch('https://ntfy.sh/'+topic,{method:'POST',body:'{"t":1}'});
+  const g=await fetch('https://ntfy.sh/'+topic+'/json?poll=1&since=all');
+  log('ntfy publish: '+p.status+' / read back: '+(await g.text()).includes('message')); 
+ }catch(e){log('ntfy FAILED: '+e)}
+ log('done');
+};
+</script>
