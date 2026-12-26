@@ -257,7 +257,7 @@ function backFace(l){
 function showMap(wrap,l,on){
   var box=wrap.querySelector('.mapbox');if(!box)return;var f=box.querySelector('iframe');
   if(on&&!f&&navigator.onLine!==false){
-    f=el('iframe',{class:'gmap',src:'https://www.google.com/maps?q='+l.la+','+l.lo+'&z=17&output=embed',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade',title:'Google map of this flat'});
+    f=el('iframe',{class:'gmap',src:'https://www.google.com/maps?q='+l.la+','+l.lo+'&z=15&output=embed',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade',title:'Google map of this flat'});
     var ov=el('button',{class:'mapact',type:'button','aria-label':'Tap to move the map',onclick:function(){f.style.pointerEvents='auto';ov.remove();}},[el('span',{text:'Tap to move the map'})]);
     box.appendChild(f);box.appendChild(ov);}
   if(!on&&f){setTimeout(function(){if(!wrap.classList.contains('flipped')){f.remove();var o=box.querySelector('.mapact');if(o)o.remove();}},550);}}
