@@ -105,8 +105,6 @@ for (const [id, area] of Object.entries(found)) {
   if (!g.pd) { log.push(`${id} ${g.gone ? 'gone' : g.err}`); continue; }
   const rec = toRec(id, g.pd); const why = screen(g.pd, rec); const round = rec.la != null ? areaOf(rec.la, rec.lo) : null;
   if (why || !round || !files[round]) { seen[id] = { at: now, state: 'skipped', why: why || 'outside areas' }; log.push(`${id} skipped: ${why || 'outside areas'}`); continue; }
-  const twin = Object.values(data).flat().find((x) => x.la != null && Math.hypot((x.la - rec.la) * 111320, (x.lo - rec.lo) * 69400) < 40);
-  if (twin) { seen[id] = { at: now, state: 'skipped', why: 'same building as ' + twin.id }; log.push(`${id} skipped: same building as ${twin.id}`); continue; }
   rec.o = Math.max(0, ...data[round].map((x) => x.o || 0)) + 1; data[round].push(rec); seen[id] = { at: now, state: 'added', round }; added++; addedBy[round] = (addedBy[round] || 0) + 1; log.push(`${id} ADDED to ${round}: ${rec.a} £${rec.r}`);
 }
 for (const r of rounds) if (addedBy[r.id]) wr(r.file, data[r.id]);
