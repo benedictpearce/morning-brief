@@ -140,6 +140,18 @@ ul.feat{margin:0 0 12px;padding-left:18px;color:var(--ink);font-size:14px}
 .fpbox img{width:100%;height:auto;display:block}
 .fpbox.none{background:var(--chip)}
 .fpbox .maplabel{margin:0;padding:8px;text-align:center}
+.rounds{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:2px}
+.rchip{flex:0 0 auto;min-width:110px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:1px;color:var(--ink)}
+.rchip b{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.rchip span{font-weight:700;font-size:14px}
+.rchip em{font-style:normal;font-size:12px;color:var(--muted)}
+.rchip.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.rchip.locked{opacity:.5}
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px;margin-top:6px}
+.summary h2{font-size:20px;margin-bottom:10px}
+.summary p{margin:0 0 8px;color:var(--ink)}
+.summary .links{margin-top:14px}
+.mapph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
 </style>
 
 <script>
@@ -152,7 +164,7 @@ var STATIONS=[
  {n:'Brondesbury',la:51.5453,lo:-0.2022},{n:'Kilburn High Road',la:51.5374,lo:-0.1913},{n:'Kilburn Park',la:51.5351,lo:-0.1939}
 ];
 var db=null,uid=null,listings=new Map(),votes=new Map();
-var tab='swipe',flipped=false,sheetId=null,sheetFlipped=false,lastVote=null,ready={l:false,v:false},writeChain=Promise.resolve(),toastTimer=null;
+var ROUNDS=[],curRound=null,unlockAll=false,tab='swipe',flipped=false,sheetId=null,sheetFlipped=false,lastVote=null,ready={l:false,v:false},writeChain=Promise.resolve(),toastTimer=null;
 
 function el(tag,attrs,kids){var e=document.createElement(tag);attrs=attrs||{};
   for(var k in attrs){var v=attrs[k];if(v==null||v===false)continue;
@@ -166,9 +178,14 @@ function safeUrl(u){return typeof u==='string'&&u.indexOf('https://')===0?u:null
 function myVotes(){return votes.get(uid)||{};}
 function status(id){var y=0,n=0;votes.forEach(function(v){var x=v[id];if(x==='n')n++;else if(x==='y')y++;});
   if(n)return 'archive';if(y>=1)return 'shortlist';return 'new';}
-function sorted(){return Array.from(listings.values()).sort(function(a,b){return (a.o||0)-(b.o||0);});}
+function rIdx(id){for(var i=0;i<ROUNDS.length;i++)if(ROUNDS[i].id===id)return i;return 0;}
+function sorted(){return Array.from(listings.values()).sort(function(a,b){return (rIdx(a.round)*1000+(a.o||0))-(rIdx(b.round)*1000+(b.o||0));});}
+function roundList(id){return sorted().filter(function(l){return l.round===id;});}
+function unlocked(i){if(i===0||unlockAll)return true;return roundList(ROUNDS[i-1].id).every(function(l){return myVotes()[l.id];});}
+function saveRound(){try{localStorage.setItem('flatswipe.round.v1',curRound);}catch(e){}}
+function roundLabel(l){return 'Round '+(rIdx(l.round)+1)+' · '+(l.rn||'');}
 function bucket(name){return sorted().filter(function(l){return status(l.id)===name;});}
-function queue(){var mv=myVotes();return sorted().filter(function(l){return status(l.id)!=='archive'&&!mv[l.id];});}
+function queue(){var mv=myVotes();return sorted().filter(function(l){return l.round===curRound&&status(l.id)!=='archive'&&!mv[l.id];});}
 function otherVote(id){var r=null;votes.forEach(function(v,u){if(u!==uid&&v[id])r=v[id];});return r;}
 function fmtDate(s){if(!s)return '';var m=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec(s);if(!m)return s;
   var mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1];return (+m[1])+' '+mon+' '+m[3];}
@@ -176,11 +193,14 @@ function tagText(l){var m=/(Added|Reduced) on (\d\d)\/(\d\d)/.exec(l.rd||'');if(
   var mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[3]-1];return m[1]+' '+(+m[2])+' '+mon;}
 function walkMin(d){return Math.max(1,Math.round(d*1609*1.25/80));}
 function nearest(l){var s=l.st||[];return s.length?s[0]:null;}
-function commute(l){var s=l.st||[];
-  var th=s.find(function(x){return /Thameslink/.test(x.n)&&x.d<=0.45;});
-  if(th)return 'Thameslink direct to Farringdon, about 13 min';
-  var fr=s.find(function(x){return x.n==='Finchley Road'&&x.d<=0.35;});
-  if(fr)return 'Metropolitan line direct to Farringdon, about 15 min (estimate)';
+var DIRECT={'Hammersmith (Hammersmith & City)':28,'Goldhawk Road':25,"Shepherd's Bush (Hammersmith & City)":23,"Shepherd's Bush Market":23,'Wood Lane':22,'Latimer Road':20,'Ladbroke Grove':19,'Westbourne Park':17,'Royal Oak':15};
+function commute(l){var best=null;
+  (l.st||[]).forEach(function(x){if(x.d>0.55)return;var nm=x.n,t=null;
+    if(/Thameslink/.test(nm)&&x.d<=0.45)t={m:13,line:'Thameslink',est:false};
+    else if(nm==='Finchley Road'&&x.d<=0.35)t={m:15,line:'Metropolitan line',est:true};
+    else if(DIRECT[nm])t={m:DIRECT[nm],line:'Hammersmith & City line',est:true};
+    if(t){t.stn=nm;t.w=walkMin(x.d);if(!best||t.m+t.w<best.m+best.w)best=t;}});
+  if(best)return best.line+' direct to Farringdon from '+best.stn+', about '+best.m+' min'+(best.est?' (estimate)':'')+'. '+best.w+' min walk to the station.';
   return 'No direct train to Farringdon. Needs a change, check the route.';}
 function floorplanUrl(l){if(!l.fp)return null;return 'https://media.rightmove.co.uk/property-floorplan/'+l.fp.slice(0,9)+'/'+l.id+'/'+l.fp+'.jpeg';}
 function listingUrl(l){return 'https://www.rightmove.co.uk/properties/'+l.id;}
@@ -202,25 +222,12 @@ function toast(msg){var old=document.querySelector('.toast');if(old)old.remove()
   var t=el('div',{class:'toast',role:'status',text:msg});document.body.appendChild(t);clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.remove();},2600);}
 
 /* ---------- map ---------- */
-var MAP={W:1212,H:1424,fx0:32730.86293333333,fy0:21777.731263432943,n:65536,src:"map.jpg"};
-function mapSvg(l){
-  /* one fixed OpenStreetMap picture of West Hampstead; only the pin moves */
-  var px=((l.lo+180)/360*MAP.n-MAP.fx0)*256;
-  var r=l.la*Math.PI/180;
-  var py=((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*MAP.n-MAP.fy0)*256;
-  var vw=620,vh=470;
-  var vx=Math.max(0,Math.min(MAP.W-vw,px-vw/2)),vy=Math.max(0,Math.min(MAP.H-vh,py-vh/2));
-  var s=svgEl('svg',{viewBox:vx+' '+vy+' '+vw+' '+vh,role:'img','aria-label':'Map showing where this flat is',preserveAspectRatio:'xMidYMid slice'});
-  s.appendChild(svgEl('image',{href:MAP.src,x:0,y:0,width:MAP.W,height:MAP.H}));
-  s.appendChild(svgEl('circle',{cx:px,cy:py+2,r:26,fill:'rgba(0,0,0,.18)'}));
-  s.appendChild(svgEl('path',{d:'M'+px+' '+(py+2)+' c-34 -40 -30 -48 -30 -62 a30 30 0 1 1 60 0 c0 14 4 22 -30 62 z',transform:'translate(0,-2)',fill:'#d93025',stroke:'#fff','stroke-width':4}));
-  s.appendChild(svgEl('circle',{cx:px,cy:py-60,r:11,fill:'#fff'}));
-  return s;}
+function mapPlaceholder(){return el('div',{class:'mapph',text:navigator.onLine===false?'The map needs a connection.':'Loading the map...'});}
 
 /* ---------- card ---------- */
 function front(l){
   var near=nearest(l);var tag=tagText(l);var other=otherVote(l.id);
-  var chips=[];
+  var chips=[el('span',{class:'chip',text:roundLabel(l)})];
   if(tag)chips.push(el('span',{class:'chip '+(/Reduced/.test(tag)?'good':''),text:tag}));
   chips.push(el('span',{class:'chip',text:'Furnished'}));
   if(l.dup&&l.dup.length)chips.push(el('span',{class:'chip',text:'Also listed by another agent'}));
@@ -258,7 +265,7 @@ function backFace(l){
   return el('article',{class:'card face back'},[
     el('h3',{text:l.a}),
     fpBox,
-    el('div',{class:'mapbox'},[mapSvg(l)]),
+    el('div',{class:'mapbox'},[mapPlaceholder()]),
     el('div',{class:'legend'}),
     el('p',{class:'maplabel',text:'Red pin is the flat.'+(near?' Stations: '+near+'.':'')+' Lines are approximate, drawn between stations. Map © OpenStreetMap contributors.'}),
     el('div',{class:'links'},[
@@ -326,12 +333,32 @@ function flipCard(l,drag){
   wrap.addEventListener('pointercancel',function(){active=false;if(moved){moved=false;wrap.classList.remove('dragging');wrap.style.transform='';if(yes){yes.style.opacity=0;no.style.opacity=0;}}});
   return wrap;}
 /* ---------- views ---------- */
+function roundsBar(main){
+  var bar=el('div',{class:'rounds'});var anyLocked=false;
+  ROUNDS.forEach(function(r,i){var list=roundList(r.id),done=list.filter(function(l){return myVotes()[l.id];}).length,open=unlocked(i);if(!open)anyLocked=true;
+    bar.appendChild(el('button',{class:'rchip'+(r.id===curRound?' on':'')+(open?'':' locked'),type:'button',onclick:function(){
+      if(!open){toast('Finish round '+i+' first, or tap Unlock all rounds.');return;}curRound=r.id;saveRound();render();}},
+      [el('b',{text:'Round '+(i+1)}),el('span',{text:r.name}),el('em',{text:open?(done>=list.length?'Done':done+' of '+list.length):'Locked'})]));});
+  main.appendChild(bar);
+  if(anyLocked)main.appendChild(el('button',{class:'link-btn',type:'button',style:'margin:0 0 8px',text:'Unlock all rounds',onclick:function(){unlockAll=true;render();}}));}
+function roundSummary(main){
+  var i=rIdx(curRound),r=ROUNDS[i],list=roundList(r.id);
+  var yes=list.filter(function(l){return myVotes()[l.id]==='y';}),no=list.filter(function(l){return myVotes()[l.id]==='n';});
+  var cheap=yes.slice().sort(function(a,b){return a.r-b.r;})[0];
+  var kids=[el('h2',{text:'Round '+(i+1)+' complete: '+r.name}),el('p',{text:yes.length+' yes and '+no.length+' no.'}),
+    el('p',{text:cheap?'Cheapest yes: '+cheap.a+', '+money(cheap.r)+' pcm (your half '+money(cheap.r/2)+').':'No yes votes in this round.'})];
+  var next=ROUNDS[i+1],acts=[];
+  if(next)acts.push(el('button',{class:'btn primary',type:'button',text:'Start round '+(i+2)+': '+next.name,onclick:function(){curRound=next.id;saveRound();render();}}));
+  acts.push(el('button',{class:'btn',type:'button',text:next?'See Finals so far':'See your Finals',onclick:function(){tab='shortlist';render();}}));
+  kids.push(el('div',{class:'links'},acts));
+  main.appendChild(el('div',{class:'summary'},kids));
+  if(lastVote)main.appendChild(el('button',{class:'link-btn',type:'button',text:'Undo last vote',onclick:undo}));}
 function swipeView(main){
-  var q=queue();var total=sorted().filter(function(l){return status(l.id)!=='archive';}).length;
-  if(!q.length){main.appendChild(el('div',{class:'empty'},[el('h2',{text:'All caught up'}),el('p',{text:'You have voted on every flat in this deck. Check your Shortlist, or come back when there is a fresh scan.'})]));
-    if(lastVote)main.appendChild(el('button',{class:'link-btn',type:'button',text:'Undo last vote',onclick:undo}));return;}
+  roundsBar(main);
+  var q=queue();var total=roundList(curRound).filter(function(l){return status(l.id)!=='archive';}).length;
+  if(!q.length){roundSummary(main);return;}
   var l=q[0];
-  main.appendChild(el('div',{class:'meta'},[el('span',{text:(total-q.length+1)+' of '+total}),lastVote?el('button',{class:'link-btn',type:'button',text:'Undo last vote',onclick:undo}):el('span')]));
+  main.appendChild(el('div',{class:'meta'},[el('span',{text:(total-q.length+1)+' of '+total+' in '+ROUNDS[rIdx(curRound)].name}),lastVote?el('button',{class:'link-btn',type:'button',text:'Undo last vote',onclick:undo}):el('span')]));
   main.appendChild(flipCard(l,true));
   main.appendChild(el('div',{class:'votes'},[
     el('button',{class:'vbtn no',type:'button',text:'No',onclick:function(){vote(l.id,'n');}}),
@@ -346,7 +373,7 @@ function listView(main,name,note){
     var who='You: '+(mv==='y'?'yes':mv==='n'?'no':'not yet');
     rows.appendChild(el('button',{class:'row',type:'button',onclick:function(){sheetId=l.id;sheetFlipped=false;render();}},[
       el('span',{class:'t',text:l.a}),
-      el('span',{class:'s',text:money(l.r)+' pcm · your half '+money(l.r/2)}),
+      el('span',{class:'s',text:roundLabel(l)+' · '+money(l.r)+' pcm · your half '+money(l.r/2)}),
       el('span',{class:'s',text:who})]));});
   main.appendChild(rows);}
 function sheetView(){
@@ -369,12 +396,12 @@ function render(){
   if(!listings.size){main.appendChild(el('div',{class:'empty'},[el('h2',{text:'No flats yet'}),el('p',{text:'Ask Claude to load a scan into this page.'})]));}
   else if(tab==='swipe')swipeView(main);
   else if(tab==='later')listView(main,'later','One of you has said yes and the other has not answered yet.');
-  else if(tab==='shortlist')listView(main,'shortlist','You said yes. These are the flats to view.');
+  else if(tab==='shortlist')listView(main,'shortlist','Every flat you said yes to, from all rounds. Pick your viewings from here.');
   else listView(main,'archive','You said no. Tap a flat to change your vote.');
   var tabs=document.getElementById('tabs');tabs.textContent='';
-  [['swipe','Swipe',queue().length],['shortlist','Shortlist',bucket('shortlist').length],['archive','Archive',bucket('archive').length]].forEach(function(t){
+  [['swipe','Swipe',queue().length],['shortlist','Finals',bucket('shortlist').length],['archive','Archive',bucket('archive').length]].forEach(function(t){
     tabs.appendChild(el('button',{type:'button',role:'tab','aria-selected':String(tab===t[0]),onclick:function(){tab=t[0];flipped=false;sheetId=null;render();}},[el('b',{text:String(t[2])}),el('span',{text:t[1]})]));});
-  document.getElementById('seat').textContent=sorted().length+' flats';
+  document.getElementById('seat').textContent=sorted().length+' flats · '+ROUNDS.length+' rounds';
   sheetView();}
 
 /* ---------- start ---------- */
@@ -385,8 +412,12 @@ async function start(){
   var mine={};try{mine=JSON.parse(localStorage.getItem(VKEY)||'{}')||{};}catch(e){}
   votes=new Map([[uid,mine]]);
   try{
-    var r=await fetch('listings.json',{cache:'no-cache'});if(!r.ok)throw new Error(r.status);
-    var arr=await r.json();var m=new Map();arr.forEach(function(x){m.set(x.id,x);});listings=m;
+    ROUNDS=await (await fetch('rounds.json',{cache:'no-cache'})).json();
+    var m=new Map();
+    var lists=await Promise.all(ROUNDS.map(function(r){return fetch(r.file,{cache:'no-cache'}).then(function(x){if(!x.ok)throw new Error(x.status);return x.json();});}));
+    lists.forEach(function(arr,i){arr.forEach(function(x){x.round=ROUNDS[i].id;x.rn=ROUNDS[i].name;m.set(x.id,x);});});listings=m;
+    var saved=null;try{saved=localStorage.getItem('flatswipe.round.v1');}catch(e){}
+    curRound=ROUNDS.some(function(r){return r.id===saved;})?saved:ROUNDS[0].id;
   }catch(e){fail('Could not load the flats. Check your connection and reopen.');return;}
   ready.l=ready.v=true;render();
   if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
