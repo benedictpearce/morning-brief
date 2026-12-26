@@ -5,14 +5,12 @@ const decode = (arr) => { const memo = new Map(); const rv = (i) => { if (i === 
   if (Array.isArray(v)) { out = []; memo.set(i, out); for (const x of v) out.push(typeof x === 'number' ? rv(x) : x); }
   else if (v && typeof v === 'object') { out = {}; memo.set(i, out); for (const [k, x] of Object.entries(v)) out[k] = typeof x === 'number' ? rv(x) : x; }
   else { out = v; memo.set(i, out); } return out; }; return rv(0); };
-const pageModel = async () => { const s = await p.evaluate(() => (window.__PAGE_MODEL ? window.__PAGE_MODEL.data : null)); return s ? decode(JSON.parse(s)) : null; };
-const url = 'https://www.rightmove.co.uk/property-to-rent/find.html?locationIdentifier=REGION%5E85236&minBedrooms=2&maxBedrooms=2&maxPrice=2500&radius=1.0&furnishTypes=furnished&dontShow=houseShare%2Cretirement&includeLetAgreed=false&sortType=6';
-let r = await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 }); await p.waitForTimeout(4000);
-console.log('SEARCH STATUS', r.status(), await p.title());
-const sm = await pageModel(); console.log('SEARCH model keys', sm ? Object.keys(sm) : null);
-const html = await p.content(); console.log('SEARCH ids in html', new Set([...html.matchAll(/\/properties\/(\d{7,10})/g)].map((m) => m[1])).size);
-if (sm) for (const k of Object.keys(sm)) { const v = JSON.stringify(sm[k]); console.log('  SEARCH.' + k, (v || '').slice(0, 300)); }
-r = await p.goto('https://www.rightmove.co.uk/properties/96140448', { waitUntil: 'domcontentloaded', timeout: 45000 }); await p.waitForTimeout(3000);
-const m = await pageModel(); const pd = m && m.propertyData; console.log('PROP keys', pd && Object.keys(pd));
-if (pd) for (const k of Object.keys(pd)) { const v = JSON.stringify(pd[k]); console.log('  PROP.' + k, (v || '').slice(0, 260)); }
+const ids = async (u) => { await p.goto(u, { waitUntil: 'domcontentloaded', timeout: 45000 }); await p.waitForTimeout(3500); const h = await p.content(); return [...new Set([...h.matchAll(/\/properties\/(\d{7,10})/g)].map((m) => m[1]))]; };
+const base = (la) => `https://www.rightmove.co.uk/property-to-rent/find.html?locationIdentifier=REGION%5E85236&minBedrooms=2&maxBedrooms=2&radius=1.0&includeLetAgreed=${la}&sortType=6`;
+const withLA = await ids(base('true')), without = new Set(await ids(base('false')));
+const cand = withLA.filter((i) => !without.has(i)).slice(0, 3); console.log('LETAGREED candidates', cand.join(','));
+for (const id of cand) { await p.goto(`https://www.rightmove.co.uk/properties/${id}`, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => window.__PAGE_MODEL, null, { timeout: 15000 });
+  const pd = decode(JSON.parse(await p.evaluate(() => window.__PAGE_MODEL.data))).propertyData; const j = (x) => JSON.stringify(x);
+  console.log('LA', id, 'status', j(pd.status), 'tags', j(pd.tags), 'prices', j(pd.prices).slice(0, 200), 'lettings', j(pd.lettings).slice(0, 200), 'misInfo', j(pd.misInfo));
+  const m = j(pd).match(/.{60}let agreed.{60}/i); console.log('LA-text', id, m && m[0]); }
 await b.close();
