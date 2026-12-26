@@ -382,7 +382,7 @@ function render(){
   var main=document.getElementById('main');
   if(!ready.l||!ready.v){return;}
   main.textContent='';
-  if(!listings.size){main.appendChild(el('div',{class:'empty'},[el('h2',{text:'No flats yet'}),el('p',{text:'Ask Claude to load a scan into this page.'})]));}
+  if(!listings.size){main.appendChild(el('div',{class:'empty'},[el('h2',{text:'No flats yet'}),el('p',{text:'Nothing loaded yet. The next scan will appear here once the area bounds and scraping rules are agreed.'})]));}
   else if(tab==='swipe')swipeView(main);
   else if(tab==='later')listView(main,'later','One of you has said yes and the other has not answered yet.');
   else if(tab==='shortlist')listView(main,'shortlist','Every flat you said yes to, from all rounds. Pick your viewings from here.');
@@ -395,7 +395,7 @@ function render(){
 
 /* ---------- start ---------- */
 function fail(msg){var m=document.getElementById('main');m.textContent='';m.appendChild(el('div',{class:'empty'},[el('h2',{text:'Cannot load'}),el('p',{text:msg})]));}
-var VKEY='flatswipe.votes.v1';
+var VKEY='flatswipe.votes.v2';
 async function start(){
   uid='me';
   var mine={};try{mine=JSON.parse(localStorage.getItem(VKEY)||'{}')||{};}catch(e){}
@@ -406,7 +406,7 @@ async function start(){
     var lists=await Promise.all(ROUNDS.map(function(r){return fetch(r.file,{cache:'no-cache'}).then(function(x){if(!x.ok)throw new Error(x.status);return x.json();});}));
     lists.forEach(function(arr,i){arr.forEach(function(x){x.round=ROUNDS[i].id;x.rn=ROUNDS[i].name;m.set(x.id,x);});});listings=m;
     var saved=null;try{saved=localStorage.getItem('flatswipe.round.v1');}catch(e){}
-    curRound=ROUNDS.some(function(r){return r.id===saved;})?saved:ROUNDS[0].id;
+    curRound=ROUNDS.some(function(r){return r.id===saved;})?saved:(ROUNDS[0]?ROUNDS[0].id:null);
   }catch(e){fail('Could not load the flats. Check your connection and reopen.');return;}
   ready.l=ready.v=true;render();
   if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
