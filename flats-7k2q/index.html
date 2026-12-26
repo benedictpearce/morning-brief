@@ -122,12 +122,16 @@ ul.feat{margin:0 0 12px;padding-left:18px;color:var(--ink);font-size:14px}
 .hint{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
 .back>*{flex-shrink:0}
 .back .mapbox{height:300px;flex:0 0 auto;position:relative}
-.gmap{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:var(--chip)}
-svg.lines{position:absolute;left:0;top:0;pointer-events:none;overflow:hidden}
+.gmap{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--chip);z-index:1}
+.gmap .leaflet-control-attribution{font-size:9px}
+.fpin{background:none;border:0}
+.leaflet-tooltip.stn{background:rgba(255,255,255,.85);border:0;box-shadow:none;color:#111;font-weight:700;font-size:10px;padding:1px 4px}
+.leaflet-tooltip.stn::before{display:none}
+.gmap.nolabels .leaflet-tooltip.stn{display:none}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .legend span{font-size:11px;font-weight:600;padding:3px 9px 3px 7px;border-radius:999px;background:var(--chip);color:var(--ink);display:inline-flex;align-items:center;gap:5px}
 .legend span::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dot);border:1px solid rgba(0,0,0,.3)}
-.mapact{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:none;border:0;padding:0;z-index:5}
+.mapact{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:none;border:0;padding:0;z-index:1000}
 .mapact span{background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px}
 .back .mapbox svg{height:100%}
 .fpbox{flex:0 0 auto;border:1px solid var(--line);border-radius:14px;background:#fff;display:block;overflow:hidden;margin-bottom:12px;text-decoration:none}
@@ -254,7 +258,7 @@ function backFace(l){
     fpBox,
     el('div',{class:'mapbox'},[mapSvg(l)]),
     el('div',{class:'legend'}),
-    el('p',{class:'maplabel',text:'Red pin is the flat.'+(near?' Stations: '+near+'.':'')+' Lines are approximate, drawn between stations.'}),
+    el('p',{class:'maplabel',text:'Red pin is the flat.'+(near?' Stations: '+near+'.':'')+' Lines are approximate, drawn between stations. Map © OpenStreetMap contributors.'}),
     el('div',{class:'links'},[
       el('a',{class:'btn primary',href:transitUrl(l),target:'_blank',rel:'noopener',text:'Transit map (tube and rail lines)'}),
       el('a',{class:'btn',href:mapsUrl(l),target:'_blank',rel:'noopener',text:'Open in Google Maps'}),
@@ -262,43 +266,40 @@ function backFace(l){
     el('div',{class:'hint',text:'Scroll for the map. Tap the floor plan to open it full size. Tap anywhere else to flip back.'})
   ]);}
 var TUBE={"lines":[{"n":"Hammersmith & City","c":"#F3A9BB","p":[[51.4936,-0.2251],[51.5018,-0.2267],[51.5058,-0.2265],[51.5098,-0.2244],[51.5139,-0.2172],[51.5172,-0.2107],[51.521,-0.2011],[51.519,-0.188],[51.5189,-0.179],[51.5199,-0.1679],[51.5226,-0.1571],[51.5238,-0.1439],[51.5258,-0.1359],[51.5308,-0.1238],[51.5203,-0.1053]]},{"n":"Thameslink","c":"#E9438B","p":[[51.5486,-0.1918],[51.5507,-0.1403],[51.532,-0.126],[51.5203,-0.1053],[51.514,-0.104]]},{"n":"Overground","c":"#EE7C0E","p":[[51.4633,-0.3013],[51.477,-0.285],[51.4917,-0.2754],[51.4997,-0.27],[51.5087,-0.263],[51.5326,-0.2478],[51.5345,-0.2199],[51.5404,-0.2101],[51.5452,-0.2025],[51.5475,-0.191],[51.55,-0.183],[51.5555,-0.1655],[51.5554,-0.1511],[51.5465,-0.1467],[51.5419,-0.1387],[51.5432,-0.1166],[51.5461,-0.104]]},{"n":"District","c":"#00782A","p":[[51.4633,-0.3013],[51.477,-0.285],[51.4917,-0.2754],[51.4952,-0.2547],[51.495,-0.2459],[51.4942,-0.2359],[51.4923,-0.2236],[51.4905,-0.2139],[51.4905,-0.2063],[51.492,-0.1934],[51.4945,-0.1829],[51.4941,-0.1738],[51.4924,-0.1565],[51.4965,-0.1447],[51.4994,-0.1335],[51.501,-0.1254],[51.5074,-0.1223]]},{"n":"Piccadilly","c":"#003688","p":[[51.4952,-0.2547],[51.4923,-0.2236],[51.4905,-0.2139],[51.492,-0.1934],[51.4945,-0.1829],[51.4941,-0.1738],[51.5015,-0.1607],[51.5027,-0.1527],[51.5067,-0.1428],[51.5098,-0.1342],[51.5113,-0.1281],[51.5174,-0.1201],[51.523,-0.1244],[51.5308,-0.1238]]},{"n":"Central","c":"#E32017","p":[[51.515,-0.3017],[51.518,-0.281],[51.5237,-0.2597],[51.5168,-0.2474],[51.512,-0.224],[51.5046,-0.2187],[51.5075,-0.206],[51.5094,-0.1967],[51.5107,-0.1871],[51.5119,-0.1756],[51.5136,-0.1586],[51.5142,-0.1494],[51.5152,-0.1415],[51.5165,-0.131],[51.5174,-0.1201],[51.5185,-0.1111],[51.5146,-0.0973]]},{"n":"Elizabeth","c":"#6950A1","p":[[51.515,-0.3017],[51.517,-0.2667],[51.5154,-0.1755],[51.5142,-0.1494],[51.5165,-0.131],[51.5203,-0.1053],[51.5178,-0.0817]]},{"n":"Jubilee","c":"#7C8084","p":[[51.5469,-0.1906],[51.5472,-0.1803],[51.5432,-0.1747],[51.5347,-0.174],[51.5226,-0.1571],[51.5142,-0.1494],[51.5067,-0.1428],[51.501,-0.1254]]},{"n":"Northern","c":"#222222","p":[[51.5503,-0.1404],[51.5392,-0.1426],[51.5342,-0.1387],[51.5282,-0.1337],[51.5247,-0.1384],[51.5205,-0.1347],[51.5165,-0.131],[51.5113,-0.1281],[51.508,-0.1247]]},{"n":"Victoria","c":"#0098D4","p":[[51.5461,-0.104],[51.5308,-0.1238],[51.5282,-0.1337],[51.5247,-0.1384],[51.5152,-0.1415],[51.5067,-0.1428],[51.4965,-0.1447]]},{"n":"Bakerloo","c":"#B36305","p":[[51.5341,-0.2047],[51.5351,-0.1939],[51.5298,-0.1854],[51.5235,-0.1835],[51.5154,-0.1755],[51.5203,-0.1701],[51.5225,-0.1631],[51.5226,-0.1571],[51.5234,-0.1466],[51.5152,-0.1415],[51.5098,-0.1342]]},{"n":"Metropolitan","c":"#9B0056","p":[[51.5472,-0.1803],[51.5226,-0.1571],[51.5238,-0.1439],[51.5258,-0.1359],[51.5308,-0.1238],[51.5203,-0.1053]]}],"st":[["Hammersmith",51.4936,-0.2251],["Goldhawk Road",51.5018,-0.2267],["Shepherd's Bush Market",51.5058,-0.2265],["Wood Lane",51.5098,-0.2244],["Latimer Road",51.5139,-0.2172],["Ladbroke Grove",51.5172,-0.2107],["Westbourne Park",51.521,-0.2011],["Royal Oak",51.519,-0.188],["Paddington",51.5189,-0.179],["Edgware Road",51.5199,-0.1679],["Baker Street",51.5226,-0.1571],["Great Portland Street",51.5238,-0.1439],["Euston Square",51.5258,-0.1359],["King's Cross St Pancras",51.5308,-0.1238],["Farringdon",51.5203,-0.1053],["West Hampstead Thameslink",51.5486,-0.1918],["Kentish Town",51.5507,-0.1403],["St Pancras",51.532,-0.126],["City Thameslink",51.514,-0.104],["Richmond",51.4633,-0.3013],["Kew Gardens",51.477,-0.285],["Gunnersbury",51.4917,-0.2754],["South Acton",51.4997,-0.27],["Acton Central",51.5087,-0.263],["Willesden Junction",51.5326,-0.2478],["Kensal Rise",51.5345,-0.2199],["Brondesbury Park",51.5404,-0.2101],["Brondesbury",51.5452,-0.2025],["West Hampstead",51.5475,-0.191],["Finchley Road & Frognal",51.55,-0.183],["Hampstead Heath",51.5555,-0.1655],["Gospel Oak",51.5554,-0.1511],["Kentish Town West",51.5465,-0.1467],["Camden Road",51.5419,-0.1387],["Caledonian Road & Barnsbury",51.5432,-0.1166],["Highbury & Islington",51.5461,-0.104],["Turnham Green",51.4952,-0.2547],["Stamford Brook",51.495,-0.2459],["Ravenscourt Park",51.4942,-0.2359],["Barons Court",51.4905,-0.2139],["West Kensington",51.4905,-0.2063],["Earl's Court",51.492,-0.1934],["Gloucester Road",51.4945,-0.1829],["South Kensington",51.4941,-0.1738],["Sloane Square",51.4924,-0.1565],["Victoria",51.4965,-0.1447],["St James's Park",51.4994,-0.1335],["Westminster",51.501,-0.1254],["Embankment",51.5074,-0.1223],["Knightsbridge",51.5015,-0.1607],["Hyde Park Corner",51.5027,-0.1527],["Green Park",51.5067,-0.1428],["Piccadilly Circus",51.5098,-0.1342],["Leicester Square",51.5113,-0.1281],["Holborn",51.5174,-0.1201],["Russell Square",51.523,-0.1244],["Ealing Broadway",51.515,-0.3017],["West Acton",51.518,-0.281],["North Acton",51.5237,-0.2597],["East Acton",51.5168,-0.2474],["White City",51.512,-0.224],["Shepherd's Bush",51.5046,-0.2187],["Holland Park",51.5075,-0.206],["Notting Hill Gate",51.5094,-0.1967],["Queensway",51.5107,-0.1871],["Lancaster Gate",51.5119,-0.1756],["Marble Arch",51.5136,-0.1586],["Bond Street",51.5142,-0.1494],["Oxford Circus",51.5152,-0.1415],["Tottenham Court Road",51.5165,-0.131],["Chancery Lane",51.5185,-0.1111],["St Paul's",51.5146,-0.0973],["Acton Main Line",51.517,-0.2667],["Liverpool Street",51.5178,-0.0817],["Finchley Road",51.5472,-0.1803],["Swiss Cottage",51.5432,-0.1747],["St John's Wood",51.5347,-0.174],["Camden Town",51.5392,-0.1426],["Mornington Crescent",51.5342,-0.1387],["Euston",51.5282,-0.1337],["Warren Street",51.5247,-0.1384],["Goodge Street",51.5205,-0.1347],["Charing Cross",51.508,-0.1247],["Queen's Park",51.5341,-0.2047],["Kilburn Park",51.5351,-0.1939],["Maida Vale",51.5298,-0.1854],["Warwick Avenue",51.5235,-0.1835],["Marylebone",51.5225,-0.1631],["Regent's Park",51.5234,-0.1466]]};
-var MAPZ=14;
-function proj(lat,lon){var n=256*Math.pow(2,MAPZ),r=lat*Math.PI/180;return [(lon+180)/360*n,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n];}
-function lineOverlay(l,w,h){
-  var c=proj(l.la,l.lo);function P(a){var q=proj(a[0],a[1]);return [w/2+q[0]-c[0],h/2+q[1]-c[1]];}
-  var svg=svgEl('svg',{class:'lines',viewBox:'0 0 '+w+' '+h,width:w,height:h});
-  var seen={};
-  function inView(p){return p[0]>=-4&&p[0]<=w+4&&p[1]>=-4&&p[1]<=h+4;}
-  TUBE.lines.forEach(function(ln){
-    var pts=ln.p.map(P);
-    for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],len=Math.hypot(b[0]-a[0],b[1]-a[1]),k=Math.max(1,Math.ceil(len/15));
-      for(var j=0;j<=k;j++){if(inView([a[0]+(b[0]-a[0])*j/k,a[1]+(b[1]-a[1])*j/k])){seen[ln.n]=ln.c;break;}}}
-    var d='M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1);}).join(' L');
-    svg.appendChild(svgEl('path',{d:d,fill:'none',stroke:'#fff','stroke-width':7,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.9}));
-    svg.appendChild(svgEl('path',{d:d,fill:'none',stroke:ln.c,'stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round'}));});
-  TUBE.st.forEach(function(s){var p=P([s[1],s[2]]);if(!inView(p))return;
-    svg.appendChild(svgEl('circle',{cx:p[0],cy:p[1],r:4.5,fill:'#fff',stroke:'#222','stroke-width':2}));
-    var t=svgEl('text',{x:p[0]+7,y:p[1]+3.5,'font-size':10,'font-weight':700,fill:'#111'});t.textContent=s[0];
-    t.setAttribute('paint-order','stroke');t.setAttribute('stroke','#fff');t.setAttribute('stroke-width','3');svg.appendChild(t);});
-  var pin=svgEl('g',{transform:'translate('+w/2+','+h/2+')'});
-  pin.appendChild(svgEl('path',{d:'M0 0 c-11 -14 -12 -17 -12 -22 a12 12 0 1 1 24 0 c0 5 -1 8 -12 22 z',fill:'#d93025',stroke:'#fff','stroke-width':2.5}));
-  pin.appendChild(svgEl('circle',{cx:0,cy:-22,r:4.5,fill:'#fff'}));svg.appendChild(pin);
-  return {svg:svg,seen:seen};}
+var MAPZ=14,leafletP=null;
+function loadLeaflet(){
+  if(window.L)return Promise.resolve();
+  if(leafletP)return leafletP;
+  leafletP=new Promise(function(res,rej){
+    var c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
+    var j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';j.onload=res;j.onerror=function(){leafletP=null;rej();};document.head.appendChild(j);});
+  return leafletP;}
+function buildMap(f,l,leg,btn){
+  var m=L.map(f,{center:[l.la,l.lo],zoom:MAPZ,minZoom:11,maxZoom:18,dragging:false,touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(m);
+  TUBE.lines.forEach(function(ln){var ll=ln.p.map(function(p){return [p[0],p[1]];});
+    L.polyline(ll,{color:'#fff',weight:7,opacity:.9,interactive:false}).addTo(m);
+    L.polyline(ll,{color:ln.c,weight:4,opacity:1,interactive:false}).addTo(m);});
+  var labels=[];
+  TUBE.st.forEach(function(s){var mk=L.circleMarker([s[1],s[2]],{radius:5,color:'#222',weight:2,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(m);
+    mk.bindTooltip(s[0],{permanent:true,direction:'right',offset:[6,0],className:'stn'});labels.push(mk);});
+  var pin=L.divIcon({className:'fpin',html:'<svg width="34" height="44" viewBox="0 0 34 44"><path d="M17 43C5 28 3 24 3 17a14 14 0 1 1 28 0c0 7-2 11-14 26z" fill="#d93025" stroke="#fff" stroke-width="3"/><circle cx="17" cy="17" r="5.5" fill="#fff"/></svg>',iconSize:[34,44],iconAnchor:[17,43]});
+  L.marker([l.la,l.lo],{icon:pin,interactive:false,zIndexOffset:1000}).addTo(m);
+  function legend(){if(!leg)return;var bnd=m.getBounds().pad(0.05),seen={};
+    TUBE.lines.forEach(function(ln){for(var i=1;i<ln.p.length&&!seen[ln.n];i++){var a=ln.p[i-1],b=ln.p[i];
+      for(var j=0;j<=12;j++){if(bnd.contains([a[0]+(b[0]-a[0])*j/12,a[1]+(b[1]-a[1])*j/12])){seen[ln.n]=ln.c;break;}}}});
+    leg.textContent='';Object.keys(seen).forEach(function(n){var sp=el('span',{text:n});sp.style.setProperty('--dot',seen[n]);leg.appendChild(sp);});
+    f.classList.toggle('nolabels',m.getZoom()<14);}
+  m.on('moveend zoomend',legend);legend();
+  btn.onclick=function(){m.dragging.enable();m.touchZoom.enable();m.doubleClickZoom.enable();m.scrollWheelZoom.enable();btn.remove();};
+  f._m=m;setTimeout(function(){m.invalidateSize();legend();},650);}
 function showMap(wrap,l,on){
-  var box=wrap.querySelector('.mapbox'),leg=wrap.querySelector('.legend');if(!box)return;var f=box.querySelector('iframe');
+  var box=wrap.querySelector('.mapbox'),leg=wrap.querySelector('.legend');if(!box)return;var f=box.querySelector('.gmap');
   if(on&&!f&&navigator.onLine!==false){
-    var w=box.clientWidth||340,h=box.clientHeight||300;
-    var src='https://www.google.com/maps?q='+l.la+','+l.lo+'&z='+MAPZ+'&output=embed';
-    f=el('iframe',{class:'gmap',src:src,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade',title:'Google map of this flat'});
-    var ov=lineOverlay(l,w,h);ov.svg.setAttribute('class','lines');
-    var moving=false;
-    var btn=el('button',{class:'mapact',type:'button'},[el('span',{text:'Move the map (hides the lines)'})]);
-    btn.onclick=function(){moving=!moving;
-      if(moving){ov.svg.style.display='none';f.style.pointerEvents='auto';btn.firstChild.textContent='Back to the lines view';}
-      else{ov.svg.style.display='';f.style.pointerEvents='none';f.src=src;btn.firstChild.textContent='Move the map (hides the lines)';}};
-    box.appendChild(f);box.appendChild(ov.svg);box.appendChild(btn);
-    if(leg){leg.textContent='';Object.keys(ov.seen).forEach(function(n){var sp=el('span',{text:n});sp.style.setProperty('--dot',ov.seen[n]);leg.appendChild(sp);});}}
-  if(!on&&f){setTimeout(function(){if(!wrap.classList.contains('flipped')){f.remove();var x=box.querySelector('svg.lines');if(x)x.remove();var o=box.querySelector('.mapact');if(o)o.remove();if(leg)leg.textContent='';}},550);}}
+    f=el('div',{class:'gmap'});var btn=el('button',{class:'mapact',type:'button','aria-label':'Tap to move the map'},[el('span',{text:'Tap to move the map'})]);
+    box.appendChild(f);box.appendChild(btn);
+    loadLeaflet().then(function(){if(!f.isConnected)return;buildMap(f,l,leg,btn);}).catch(function(){f.remove();btn.remove();});}
+  if(!on&&f){setTimeout(function(){if(!wrap.classList.contains('flipped')){if(f._m)f._m.remove();f.remove();var o=box.querySelector('.mapact');if(o)o.remove();if(leg)leg.textContent='';}},550);}}
 function flipCard(l,drag){
   var wrap=el('div',{class:'flip'},[
     drag?el('span',{class:'stamp yes',text:'YES'}):null,drag?el('span',{class:'stamp no',text:'NO'}):null,
