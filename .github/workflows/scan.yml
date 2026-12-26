@@ -1,5 +1,7 @@
 name: Flat scan
 on:
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -23,11 +25,11 @@ jobs:
       - run: npx playwright install --with-deps chromium >/dev/null
       - name: Scan
         env:
-          MODE: ${{ inputs.mode || 'dry' }}
+          MODE: ${{ inputs.mode || 'live' }}
           MAXRENT: ${{ vars.MAXRENT }}
         run: node tools/scan.mjs
       - name: Publish changes
-        if: ${{ inputs.mode == 'live' }}
+        if: ${{ inputs.mode != 'dry' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
