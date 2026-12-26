@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+const id = '94973226';
+const b = await chromium.launch();
+const ctx = await b.newContext({ locale: 'en-GB', userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36' });
+const p = await ctx.newPage();
+const r = await p.goto('https://www.rightmove.co.uk/properties/' + id, { waitUntil: 'domcontentloaded', timeout: 45000 });
+console.log('STATUS', r && r.status(), 'TITLE', await p.title());
+await p.waitForTimeout(4000);
+const html = await p.content();
+console.log('HTML length', html.length);
+const pm = await p.evaluate(() => { const m = window.PAGE_MODEL; return m ? JSON.stringify({ loc: m.propertyData?.location, nimg: (m.propertyData?.images||[]).length, imgs: (m.propertyData?.images||[]).slice(0,3).map(i=>i.url), fp: (m.propertyData?.floorplans||[]).length }) : null; });
+console.log('PAGE_MODEL', pm);
+const imgs = [...html.matchAll(/media\.rightmove\.co\.uk\/(?:dir\/)?property-photo\/[^"'\s\\]+/g)].map(m=>m[0]);
+console.log('PHOTO URLS in html', new Set(imgs).size);
+const ll = html.match(/"latitude":\s*(-?[\d.]+),\s*"longitude":\s*(-?[\d.]+)/);
+console.log('LATLON', ll && ll.slice(1,3));
+await b.close();

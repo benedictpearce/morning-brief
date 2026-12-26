@@ -1,0 +1,14 @@
+name: Rightmove access test (one-off)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm init -y >/dev/null && npm i playwright@1.47.0 >/dev/null
+      - run: npx playwright install --with-deps chromium >/dev/null
+      - run: node tools/rm-test.mjs
