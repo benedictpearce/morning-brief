@@ -231,6 +231,7 @@ function floorplanUrl(l){if(!l.fp)return null;return 'https://media.rightmove.co
 function listingUrl(l){return 'https://www.rightmove.co.uk/properties/'+l.id;}
 function transitUrl(l){return 'https://www.google.com/maps/@'+l.la+','+l.lo+',15z/data=!5m1!1e2';}
 function mapsUrl(l){return 'https://www.google.com/maps/search/?api=1&query='+l.la+','+l.lo;}
+function streetUrl(l){return 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+l.la+','+l.lo;}
 
 /* ---------- voting ---------- */
 function vote(id,val){
@@ -275,6 +276,7 @@ function front(l){
     floorSection(l),mapSection(l),photoSection(l),
     el('div',{class:'links'},[
       el('a',{class:'btn primary',href:listingUrl(l)+'#/?channel=RES_LET',target:'_blank',rel:'noopener',text:'Open listing'}),
+      el('a',{class:'btn',href:streetUrl(l),target:'_blank',rel:'noopener',text:'Street view'}),
       el('a',{class:'btn',href:transitUrl(l),target:'_blank',rel:'noopener',text:'Transit map'}),
       el('a',{class:'btn',href:mapsUrl(l),target:'_blank',rel:'noopener',text:'Google Maps'})])
   ]);
