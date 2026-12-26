@@ -7,6 +7,9 @@ on:
       mode:
         description: dry (compare only) or live (add flats)
         default: dry
+      test:
+        description: set to 1 to send a test phone alert
+        default: ''
 permissions:
   contents: write
   pages: write
@@ -27,6 +30,8 @@ jobs:
         env:
           MODE: ${{ inputs.mode || 'live' }}
           MAXRENT: ${{ vars.MAXRENT }}
+          NTFY_TOPIC: ${{ vars.NTFY_TOPIC }}
+          NTFY_TEST: ${{ inputs.test }}
         run: node tools/scan.mjs
       - name: Publish changes
         if: ${{ inputs.mode != 'dry' }}
