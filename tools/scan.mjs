@@ -49,7 +49,7 @@ const screen = (pd, rec) => {
   if (pd.bedrooms !== 2) return 'not 2 beds';
   if (!/furnished/i.test(pd.lettings?.furnishType || '') || /unfurnished$/i.test(pd.lettings?.furnishType || '')) return 'not furnished';
   if (MAXRENT && rec.r && rec.r > MAXRENT) return 'over cap';
-  if (/student/i.test(`${pd.lettings?.letType} ${(pd.keyFeatures || []).join(' ')} ${pd.text?.description || ''}`)) return 'student let';
+  if (/student/i.test(pd.lettings?.letType || '') || /students? (only|let|accommodation|property)|student-?(only|let)/i.test(`${(pd.keyFeatures || []).join(' | ')} ${pd.propertySubType || ''}`)) return 'student let';
   if (/house ?share|retirement/i.test(pd.propertySubType || '')) return 'house share';
   if (rec.la == null) return 'no coordinates';
   if (/let agreed/i.test(JSON.stringify(pd.tags || []))) return 'let agreed';
@@ -93,9 +93,14 @@ if (MODE === 'dry') {
 }
 
 // 3. Live: add new flats that pass the rules
+if (!MAXRENT) { console.log('LIVE needs the MAXRENT repo variable; refusing to run without it'); await b.close(); process.exit(1); }
 const now = new Date().toISOString(); let added = 0; const addedBy = {};
+const baseline = Object.keys(seen).length === 0; // first live run: mark what is already on the market as seen, add nothing
+if (baseline) { for (const id of Object.keys(found)) if (!(id in known)) seen[id] = { at: now, state: 'baseline' }; for (const id of Object.keys(known)) seen[id] = { at: now, state: 'in-app' }; console.log('BASELINE: marked', Object.keys(seen).length, 'ids as seen'); }
+let fetched = 0;
 for (const [id, area] of Object.entries(found)) {
   if (id in known || seen[id]) continue;
+  if (++fetched > 40) { log.push('fetch cap reached, rest next run'); break; }
   const g = await getProp(id); await sleep(1500);
   if (!g.pd) { log.push(`${id} ${g.gone ? 'gone' : g.err}`); continue; }
   const rec = toRec(id, g.pd); const why = screen(g.pd, rec); const round = rec.la != null ? areaOf(rec.la, rec.lo) : null;
