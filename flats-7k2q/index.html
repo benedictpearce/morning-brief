@@ -108,6 +108,24 @@ ul.feat{margin:0 0 12px;padding-left:18px;color:var(--ink);font-size:14px}
 .sheet .inner{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow-y:auto;border-radius:20px 20px 0 0;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}
 .sheet .grab{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .group{margin:0 0 4px;font-size:13px;color:var(--muted)}
+/* flip card (same idea as the morning brief) */
+.flip{display:grid;perspective:1400px;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;--ch:clamp(500px,calc(100dvh - 300px),690px)}
+.flip.dragging{transition:none}
+.flip:not(.dragging){transition:transform .18s ease}
+.flip>.face{grid-area:1/1;height:var(--ch);overflow-y:auto;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s ease}
+.flip>.back{transform:rotateY(-180deg)}
+.flip.flipped>.front{transform:rotateY(180deg);pointer-events:none}
+.flip.flipped>.back{transform:rotateY(0)}
+.flip:not(.flipped)>.back{pointer-events:none}
+.flip>.stamp{z-index:3}
+.face .links{margin-top:auto}
+.hint{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+.back .mapbox{height:150px;flex:0 0 auto}
+.back .mapbox svg{height:100%}
+.fpbox{flex:1 1 0;min-height:130px;border:1px solid var(--line);border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;text-decoration:none}
+.fpbox img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.fpbox.none{background:var(--chip)}
+.fpbox .maplabel{margin:0;padding:8px;text-align:center}
 </style>
 
 <script>
@@ -175,9 +193,9 @@ function mapSvg(l){
   var px=((l.lo+180)/360*MAP.n-MAP.fx0)*256;
   var r=l.la*Math.PI/180;
   var py=((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*MAP.n-MAP.fy0)*256;
-  var vw=620,vh=520;
+  var vw=620,vh=360;
   var vx=Math.max(0,Math.min(MAP.W-vw,px-vw/2)),vy=Math.max(0,Math.min(MAP.H-vh,py-vh/2));
-  var s=svgEl('svg',{viewBox:vx+' '+vy+' '+vw+' '+vh,role:'img','aria-label':'Map showing where this flat is'});
+  var s=svgEl('svg',{viewBox:vx+' '+vy+' '+vw+' '+vh,role:'img','aria-label':'Map showing where this flat is',preserveAspectRatio:'xMidYMid slice'});
   s.appendChild(svgEl('image',{href:MAP.src,x:0,y:0,width:MAP.W,height:MAP.H}));
   s.appendChild(svgEl('circle',{cx:px,cy:py+2,r:26,fill:'rgba(0,0,0,.18)'}));
   s.appendChild(svgEl('path',{d:'M'+px+' '+(py+2)+' c-34 -40 -30 -48 -30 -62 a30 30 0 1 1 60 0 c0 14 4 22 -30 62 z',transform:'translate(0,-2)',fill:'#d93025',stroke:'#fff','stroke-width':4}));
@@ -202,41 +220,54 @@ function front(l){
     fact('Agent',l.ag||'Not shown',true)
   ]);
   var feat=(l.f&&l.f.length)?el('ul',{class:'feat'},l.f.map(function(x){return el('li',{text:x});})):null;
-  var card=el('article',{class:'card'},[
-    el('span',{class:'stamp yes',text:'YES'}),el('span',{class:'stamp no',text:'NO'}),
+  var card=el('article',{class:'card face front'},[
     el('div',{class:'chips'},chips),
     el('h2',{text:l.a}),
     el('div',{class:'rent'},[el('span',{class:'big',text:money(l.r)+' pcm'}),el('span',{class:'half'},['Your half ',el('b',{text:money(l.r/2)})])]),
     facts,feat,
     el('div',{class:'links'},[
       el('a',{class:'btn primary',href:listingUrl(l)+'#/?channel=RES_LET',target:'_blank',rel:'noopener',text:'Photos on Rightmove'}),
-      el('button',{class:'btn',type:'button',text:'Map and floor plan',onclick:function(){if(sheetId)sheetFlipped=true;else flipped=true;render();}})
-    ])
+      el('button',{class:'btn',type:'button',text:'Map and floor plan',onclick:function(e){e.currentTarget.closest('.flip').classList.add('flipped');}})
+    ]),
+    el('div',{class:'hint',text:'Tap the card to flip it'})
   ]);
   return card;}
 function backFace(l){
-  var fp=floorplanUrl(l);
-  var links=[el('a',{class:'btn',href:mapsUrl(l),target:'_blank',rel:'noopener',text:'Open in Google Maps'})];
-  if(fp)links.unshift(el('a',{class:'btn primary',href:fp,target:'_blank',rel:'noopener',text:'Open floor plan'}));
-  links.push(el('a',{class:'btn',href:listingUrl(l),target:'_blank',rel:'noopener',text:'Open listing'}));
-  var near=(l.st||[]).map(function(s){return s.n+' ('+walkMin(s.d)+' min)';}).join(', ');
-  return el('article',{class:'card back'},[
+  var fp=floorplanUrl(l);var fpBox;
+  if(fp){
+    var img=el('img',{src:fp,alt:'Floor plan for '+l.a,loading:'lazy',referrerpolicy:'no-referrer'});
+    img.addEventListener('error',function(){fpBox.textContent='';fpBox.appendChild(el('p',{class:'maplabel',text:'The floor plan would not load here. Use Open listing below.'}));});
+    fpBox=el('a',{class:'fpbox',href:fp,target:'_blank',rel:'noopener','aria-label':'Open the floor plan full size'},[img]);
+  }else{fpBox=el('div',{class:'fpbox none'},[el('p',{class:'maplabel',text:'No floor plan was listed for this flat.'})]);}
+  var near=(l.st||[]).map(function(x){return x.n+' ('+walkMin(x.d)+' min)';}).join(', ');
+  return el('article',{class:'card face back'},[
     el('h3',{text:l.a}),
     el('div',{class:'mapbox'},[mapSvg(l)]),
     el('p',{class:'maplabel',text:'Red pin is the flat.'+(near?' Stations: '+near+'.':'')+' Map © OpenStreetMap contributors.'}),
-    el('p',{class:'maplabel',text:fp?'The floor plan opens in a new tab, because this page cannot show images from other sites.':'No floor plan was listed for this flat.'}),
-    el('div',{class:'links'},links),
-    el('div',{class:'links',style:'margin-top:12px'},[el('button',{class:'btn',type:'button',text:'Back to the card',onclick:function(){if(sheetId)sheetFlipped=false;else flipped=false;render();}})])
+    fpBox,
+    el('div',{class:'links'},[
+      el('a',{class:'btn primary',href:mapsUrl(l),target:'_blank',rel:'noopener',text:'Open in Google Maps'}),
+      el('a',{class:'btn',href:listingUrl(l),target:'_blank',rel:'noopener',text:'Open listing'})]),
+    el('div',{class:'hint',text:'Tap the card to flip back. Tap the floor plan to see it full size.'})
   ]);}
-function attachDrag(card,id){
-  var sx=0,dx=0,active=false;var yes=card.querySelector('.stamp.yes'),no=card.querySelector('.stamp.no');
-  card.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;active=true;sx=e.clientX;dx=0;card.classList.add('dragging');try{card.setPointerCapture(e.pointerId);}catch(x){}});
-  card.addEventListener('pointermove',function(e){if(!active)return;dx=e.clientX-sx;card.style.transform='translateX('+dx+'px) rotate('+dx/30+'deg)';
-    yes.style.opacity=Math.max(0,Math.min(1,dx/100));no.style.opacity=Math.max(0,Math.min(1,-dx/100));});
-  function end(){if(!active)return;active=false;card.classList.remove('dragging');
-    if(dx>90)vote(id,'y');else if(dx<-90)vote(id,'n');else{card.style.transform='';yes.style.opacity=0;no.style.opacity=0;}}
-  card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);}
-
+function flipCard(l,drag){
+  var wrap=el('div',{class:'flip'},[
+    drag?el('span',{class:'stamp yes',text:'YES'}):null,drag?el('span',{class:'stamp no',text:'NO'}):null,
+    front(l),backFace(l)]);
+  var sx=0,sy=0,dx=0,dy=0,active=false,moved=false;
+  var yes=wrap.querySelector('.stamp.yes'),no=wrap.querySelector('.stamp.no');
+  wrap.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;active=true;moved=false;sx=e.clientX;sy=e.clientY;dx=dy=0;});
+  wrap.addEventListener('pointermove',function(e){if(!active)return;dx=e.clientX-sx;dy=e.clientY-sy;
+    if(drag&&!moved&&!wrap.classList.contains('flipped')&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){moved=true;wrap.classList.add('dragging');try{wrap.setPointerCapture(e.pointerId);}catch(x){}}
+    if(moved){wrap.style.transform='translateX('+dx+'px) rotate('+dx/30+'deg)';
+      yes.style.opacity=Math.max(0,Math.min(1,dx/100));no.style.opacity=Math.max(0,Math.min(1,-dx/100));}});
+  wrap.addEventListener('pointerup',function(e){if(!active)return;active=false;
+    if(moved){wrap.classList.remove('dragging');
+      if(dx>90)vote(l.id,'y');else if(dx<-90)vote(l.id,'n');else{wrap.style.transform='';yes.style.opacity=0;no.style.opacity=0;}
+      moved=false;return;}
+    if(Math.abs(dx)<8&&Math.abs(dy)<8&&!e.target.closest('a,button'))wrap.classList.toggle('flipped');});
+  wrap.addEventListener('pointercancel',function(){active=false;if(moved){moved=false;wrap.classList.remove('dragging');wrap.style.transform='';if(yes){yes.style.opacity=0;no.style.opacity=0;}}});
+  return wrap;}
 /* ---------- views ---------- */
 function swipeView(main){
   var q=queue();var total=sorted().filter(function(l){return status(l.id)!=='archive';}).length;
@@ -244,12 +275,11 @@ function swipeView(main){
     if(lastVote)main.appendChild(el('button',{class:'link-btn',type:'button',text:'Undo last vote',onclick:undo}));return;}
   var l=q[0];
   main.appendChild(el('div',{class:'meta'},[el('span',{text:(total-q.length+1)+' of '+total}),lastVote?el('button',{class:'link-btn',type:'button',text:'Undo last vote',onclick:undo}):el('span')]));
-  var face=flipped?backFace(l):front(l);main.appendChild(face);
-  if(!flipped){attachDrag(face,l.id);}
+  main.appendChild(flipCard(l,true));
   main.appendChild(el('div',{class:'votes'},[
     el('button',{class:'vbtn no',type:'button',text:'No',onclick:function(){vote(l.id,'n');}}),
     el('button',{class:'vbtn yes',type:'button',text:'Yes',onclick:function(){vote(l.id,'y');}})]));
-  main.appendChild(el('p',{class:'group',style:'text-align:center;margin-top:10px',text:'Swipe right for yes, left for no'}));}
+  main.appendChild(el('p',{class:'group',style:'text-align:center;margin-top:10px',text:'Swipe right for yes, left for no. Tap the card for the map and floor plan.'}));}
 function listView(main,name,note){
   var items=bucket(name);
   main.appendChild(el('p',{class:'group',text:note}));
@@ -271,7 +301,7 @@ function sheetView(){
     el('button',{class:'vbtn yes',type:'button',text:mv==='y'?'You said yes':'Change to Yes',onclick:function(){vote(l.id,'y');}})]);
   var kids=[el('div',{class:'grab'},[el('span',{class:'group',text:'Status: '+({later:'Save for later',shortlist:'Shortlist',archive:'Archive',new:'New'})[status(l.id)]}),
       el('button',{class:'link-btn',type:'button',text:'Close',onclick:function(){sheetId=null;render();}})]),
-    sheetFlipped?backFace(l):front(l),acts];
+    flipCard(l,false),acts];
   if(mv)kids.push(el('div',{style:'text-align:center;margin-top:10px'},[el('button',{class:'link-btn',type:'button',text:'Take back my vote',onclick:function(){vote(l.id,null);}})]));
   var sheet=el('div',{class:'sheet',id:'sheet',onclick:function(e){if(e.target===sheet){sheetId=null;render();}}},[el('div',{class:'inner'},kids)]);
   document.body.appendChild(sheet);}
