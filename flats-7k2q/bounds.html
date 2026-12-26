@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Area bounds check</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>html,body{margin:0;height:100%;font-family:system-ui,sans-serif}#m{position:absolute;inset:0 0 56px 0}#bar{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;gap:8px;align-items:center;justify-content:center;background:#fff;border-top:1px solid #ddd}
+button{border:1px solid #bbb;background:#fff;border-radius:10px;padding:8px 12px;font-size:14px}</style></head><body><div id="m"></div><div id="bar"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script>
+fetch('areas.json').then(function(r){return r.json();}).then(function(A){
+var m=L.map('m',{preferCanvas:false}).setView([51.525,-0.2],12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(m);
+var bar=document.getElementById('bar'),pg={};
+A.forEach(function(a){var p=L.polygon(a.poly,{color:a.color,weight:3,fillOpacity:.15}).addTo(m);p.bindTooltip(a.name,{permanent:true,direction:'center'});pg[a.id]=p;
+var b=document.createElement('button');b.textContent=a.name;b.onclick=function(){m.fitBounds(p.getBounds().pad(.3));};bar.appendChild(b);});
+var all=document.createElement('button');all.textContent='All';all.onclick=function(){m.fitBounds(L.featureGroup(Object.values(pg)).getBounds().pad(.1));};bar.appendChild(all);
+m.fitBounds(pg['brook-green'].getBounds().pad(.3));});
+</script></body></html>
