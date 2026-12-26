@@ -152,6 +152,16 @@ ul.feat{margin:0 0 12px;padding-left:18px;color:var(--ink);font-size:14px}
 .summary p{margin:0 0 8px;color:var(--ink)}
 .summary .links{margin-top:14px}
 .mapph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+.chip.warn{background:#fff3d6;color:#7a5200}
+.sec{margin-top:18px}
+.sec h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.page .mapbox{height:320px;position:relative}
+.page .fpbox{margin-bottom:0}
+.photos{display:flex;flex-direction:column;gap:10px}
+.photos img{width:100%;height:auto;display:block;border-radius:14px;background:var(--chip);min-height:120px;object-fit:cover}
+.page .links{margin-top:18px}
+.votes.bar{position:sticky;bottom:0;z-index:5;margin:10px -16px -16px;padding:10px 16px 14px;background:linear-gradient(rgba(0,0,0,0),var(--bg) 35%)}
+.votes.bar .vbtn{background:var(--surface);box-shadow:var(--shadow)}
 </style>
 
 <script>
@@ -229,7 +239,7 @@ function front(l){
   var near=nearest(l);var tag=tagText(l);var other=otherVote(l.id);
   var chips=[el('span',{class:'chip',text:roundLabel(l)})];
   if(tag)chips.push(el('span',{class:'chip '+(/Reduced/.test(tag)?'good':''),text:tag}));
-  chips.push(el('span',{class:'chip',text:'Furnished'}));
+  chips.push(el('span',{class:'chip'+(l.fx?' warn':''),text:l.fx?'Furnished or not: landlord flexible':'Furnished'}));
   if(l.dup&&l.dup.length)chips.push(el('span',{class:'chip',text:'Also listed by another agent'}));
   function fact(k,v,wide){return el('div',{class:wide?'wide':''},[el('dt',{text:k}),el('dd',{text:v})]);}
   var facts=el('dl',{class:'facts'},[
@@ -242,38 +252,47 @@ function front(l){
     fact('Agent',l.ag||'Not shown',true)
   ]);
   var feat=(l.f&&l.f.length)?el('ul',{class:'feat'},l.f.map(function(x){return el('li',{text:x});})):null;
-  var card=el('article',{class:'card face front'},[
+  var card=el('article',{class:'card page'},[
     el('div',{class:'chips'},chips),
     el('h2',{text:l.a}),
     el('div',{class:'rent'},[el('span',{class:'big',text:money(l.r)+' pcm'}),el('span',{class:'half'},['Your half ',el('b',{text:money(l.r/2)})])]),
     facts,feat,
+    floorSection(l),mapSection(l),photoSection(l),
     el('div',{class:'links'},[
-      el('a',{class:'btn primary',href:listingUrl(l)+'#/?channel=RES_LET',target:'_blank',rel:'noopener',text:'Photos on Rightmove'}),
-      el('button',{class:'btn',type:'button',text:'Map and floor plan',onclick:function(e){setFlip(e.currentTarget.closest('.flip'),l,true);}})
-    ]),
-    el('div',{class:'hint',text:'Tap the card to flip it'})
+      el('a',{class:'btn primary',href:listingUrl(l)+'#/?channel=RES_LET',target:'_blank',rel:'noopener',text:'Open listing'}),
+      el('a',{class:'btn',href:transitUrl(l),target:'_blank',rel:'noopener',text:'Transit map'}),
+      el('a',{class:'btn',href:mapsUrl(l),target:'_blank',rel:'noopener',text:'Google Maps'})])
   ]);
   return card;}
-function backFace(l){
+function floorSection(l){
   var fp=floorplanUrl(l);var fpBox;
   if(fp){
     var img=el('img',{src:fp,alt:'Floor plan for '+l.a,loading:'lazy',referrerpolicy:'no-referrer'});
     img.addEventListener('error',function(){fpBox.textContent='';fpBox.appendChild(el('p',{class:'maplabel',text:'The floor plan would not load here. Use Open listing below.'}));});
     fpBox=el('a',{class:'fpbox',href:fp,target:'_blank',rel:'noopener','aria-label':'Open the floor plan full size'},[img]);
   }else{fpBox=el('div',{class:'fpbox none'},[el('p',{class:'maplabel',text:'No floor plan was listed for this flat.'})]);}
+  return el('section',{class:'sec'},[el('h3',{text:'Floor plan'}),fpBox]);}
+function mapSection(l){
   var near=(l.st||[]).map(function(x){return x.n+' ('+walkMin(x.d)+' min)';}).join(', ');
-  return el('article',{class:'card face back'},[
-    el('h3',{text:l.a}),
-    fpBox,
-    el('div',{class:'mapbox'},[mapPlaceholder()]),
-    el('div',{class:'legend'}),
-    el('p',{class:'maplabel',text:'Red pin is the flat.'+(near?' Stations: '+near+'.':'')+' Lines are approximate, drawn between stations. Map © OpenStreetMap contributors.'}),
-    el('div',{class:'links'},[
-      el('a',{class:'btn primary',href:transitUrl(l),target:'_blank',rel:'noopener',text:'Transit map (tube and rail lines)'}),
-      el('a',{class:'btn',href:mapsUrl(l),target:'_blank',rel:'noopener',text:'Open in Google Maps'}),
-      el('a',{class:'btn',href:listingUrl(l),target:'_blank',rel:'noopener',text:'Open listing'})]),
-    el('div',{class:'hint',text:'Scroll for the map. Tap the floor plan to open it full size. Tap anywhere else to flip back.'})
-  ]);}
+  var box=el('div',{class:'mapbox'},[mapPlaceholder()]),leg=el('div',{class:'legend'});
+  var sec=el('section',{class:'sec'},[el('h3',{text:'Map'}),box,leg,
+    el('p',{class:'maplabel',text:'Red pin is the flat.'+(near?' Stations: '+near+'.':'')+' Lines are approximate. Map © OpenStreetMap contributors.'})]);
+  function go(){if(box.querySelector('.gmap')||navigator.onLine===false)return;
+    var f=el('div',{class:'gmap'});var btn=el('button',{class:'mapact',type:'button','aria-label':'Tap to move the map'},[el('span',{text:'Tap to move the map'})]);
+    box.appendChild(f);box.appendChild(btn);
+    loadLeaflet().then(function(){if(!f.isConnected)return;buildMap(f,l,leg,btn);}).catch(function(){f.remove();btn.remove();});}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en.some(function(x){return x.isIntersecting;})){io.disconnect();go();}},{rootMargin:'400px 0px'});io.observe(box);}
+  else go();
+  return sec;}
+var PHSIZE='_max_656x437';
+function photoUrl(l,h){return 'https://media.rightmove.co.uk/dir/property-photo/'+h.slice(0,9)+'/'+l.id+'/'+h+PHSIZE+'.jpeg';}
+function photoSection(l){
+  var hs=l.ph||[];
+  if(!hs.length)return el('section',{class:'sec'},[el('h3',{text:'Photos'}),el('p',{class:'maplabel',text:'No photos were listed. Use Open listing below.'})]);
+  var box=el('div',{class:'photos'});
+  hs.forEach(function(h,i){var img=el('img',{src:photoUrl(l,h),alt:'Photo '+(i+1)+' of '+l.a,loading:'lazy',referrerpolicy:'no-referrer'});
+    img.addEventListener('error',function(){img.remove();});box.appendChild(img);});
+  return el('section',{class:'sec'},[el('h3',{text:'Photos'}),box]);}
 var TUBE={"lines":[{"n":"Hammersmith & City","c":"#F3A9BB","p":[[51.4936,-0.2251],[51.5018,-0.2267],[51.5058,-0.2265],[51.5098,-0.2244],[51.5139,-0.2172],[51.5172,-0.2107],[51.521,-0.2011],[51.519,-0.188],[51.5189,-0.179],[51.5199,-0.1679],[51.5226,-0.1571],[51.5238,-0.1439],[51.5258,-0.1359],[51.5308,-0.1238],[51.5203,-0.1053]]},{"n":"Thameslink","c":"#E9438B","p":[[51.5486,-0.1918],[51.5507,-0.1403],[51.532,-0.126],[51.5203,-0.1053],[51.514,-0.104]]},{"n":"Overground","c":"#EE7C0E","p":[[51.4633,-0.3013],[51.477,-0.285],[51.4917,-0.2754],[51.4997,-0.27],[51.5087,-0.263],[51.5326,-0.2478],[51.5345,-0.2199],[51.5404,-0.2101],[51.5452,-0.2025],[51.5475,-0.191],[51.55,-0.183],[51.5555,-0.1655],[51.5554,-0.1511],[51.5465,-0.1467],[51.5419,-0.1387],[51.5432,-0.1166],[51.5461,-0.104]]},{"n":"District","c":"#00782A","p":[[51.4633,-0.3013],[51.477,-0.285],[51.4917,-0.2754],[51.4952,-0.2547],[51.495,-0.2459],[51.4942,-0.2359],[51.4923,-0.2236],[51.4905,-0.2139],[51.4905,-0.2063],[51.492,-0.1934],[51.4945,-0.1829],[51.4941,-0.1738],[51.4924,-0.1565],[51.4965,-0.1447],[51.4994,-0.1335],[51.501,-0.1254],[51.5074,-0.1223]]},{"n":"Piccadilly","c":"#003688","p":[[51.4952,-0.2547],[51.4923,-0.2236],[51.4905,-0.2139],[51.492,-0.1934],[51.4945,-0.1829],[51.4941,-0.1738],[51.5015,-0.1607],[51.5027,-0.1527],[51.5067,-0.1428],[51.5098,-0.1342],[51.5113,-0.1281],[51.5174,-0.1201],[51.523,-0.1244],[51.5308,-0.1238]]},{"n":"Central","c":"#E32017","p":[[51.515,-0.3017],[51.518,-0.281],[51.5237,-0.2597],[51.5168,-0.2474],[51.512,-0.224],[51.5046,-0.2187],[51.5075,-0.206],[51.5094,-0.1967],[51.5107,-0.1871],[51.5119,-0.1756],[51.5136,-0.1586],[51.5142,-0.1494],[51.5152,-0.1415],[51.5165,-0.131],[51.5174,-0.1201],[51.5185,-0.1111],[51.5146,-0.0973]]},{"n":"Elizabeth","c":"#6950A1","p":[[51.515,-0.3017],[51.517,-0.2667],[51.5154,-0.1755],[51.5142,-0.1494],[51.5165,-0.131],[51.5203,-0.1053],[51.5178,-0.0817]]},{"n":"Jubilee","c":"#7C8084","p":[[51.5469,-0.1906],[51.5472,-0.1803],[51.5432,-0.1747],[51.5347,-0.174],[51.5226,-0.1571],[51.5142,-0.1494],[51.5067,-0.1428],[51.501,-0.1254]]},{"n":"Northern","c":"#222222","p":[[51.5503,-0.1404],[51.5392,-0.1426],[51.5342,-0.1387],[51.5282,-0.1337],[51.5247,-0.1384],[51.5205,-0.1347],[51.5165,-0.131],[51.5113,-0.1281],[51.508,-0.1247]]},{"n":"Victoria","c":"#0098D4","p":[[51.5461,-0.104],[51.5308,-0.1238],[51.5282,-0.1337],[51.5247,-0.1384],[51.5152,-0.1415],[51.5067,-0.1428],[51.4965,-0.1447]]},{"n":"Bakerloo","c":"#B36305","p":[[51.5341,-0.2047],[51.5351,-0.1939],[51.5298,-0.1854],[51.5235,-0.1835],[51.5154,-0.1755],[51.5203,-0.1701],[51.5225,-0.1631],[51.5226,-0.1571],[51.5234,-0.1466],[51.5152,-0.1415],[51.5098,-0.1342]]},{"n":"Metropolitan","c":"#9B0056","p":[[51.5472,-0.1803],[51.5226,-0.1571],[51.5238,-0.1439],[51.5258,-0.1359],[51.5308,-0.1238],[51.5203,-0.1053]]}],"st":[["Hammersmith",51.4936,-0.2251],["Goldhawk Road",51.5018,-0.2267],["Shepherd's Bush Market",51.5058,-0.2265],["Wood Lane",51.5098,-0.2244],["Latimer Road",51.5139,-0.2172],["Ladbroke Grove",51.5172,-0.2107],["Westbourne Park",51.521,-0.2011],["Royal Oak",51.519,-0.188],["Paddington",51.5189,-0.179],["Edgware Road",51.5199,-0.1679],["Baker Street",51.5226,-0.1571],["Great Portland Street",51.5238,-0.1439],["Euston Square",51.5258,-0.1359],["King's Cross St Pancras",51.5308,-0.1238],["Farringdon",51.5203,-0.1053],["West Hampstead Thameslink",51.5486,-0.1918],["Kentish Town",51.5507,-0.1403],["St Pancras",51.532,-0.126],["City Thameslink",51.514,-0.104],["Richmond",51.4633,-0.3013],["Kew Gardens",51.477,-0.285],["Gunnersbury",51.4917,-0.2754],["South Acton",51.4997,-0.27],["Acton Central",51.5087,-0.263],["Willesden Junction",51.5326,-0.2478],["Kensal Rise",51.5345,-0.2199],["Brondesbury Park",51.5404,-0.2101],["Brondesbury",51.5452,-0.2025],["West Hampstead",51.5475,-0.191],["Finchley Road & Frognal",51.55,-0.183],["Hampstead Heath",51.5555,-0.1655],["Gospel Oak",51.5554,-0.1511],["Kentish Town West",51.5465,-0.1467],["Camden Road",51.5419,-0.1387],["Caledonian Road & Barnsbury",51.5432,-0.1166],["Highbury & Islington",51.5461,-0.104],["Turnham Green",51.4952,-0.2547],["Stamford Brook",51.495,-0.2459],["Ravenscourt Park",51.4942,-0.2359],["Barons Court",51.4905,-0.2139],["West Kensington",51.4905,-0.2063],["Earl's Court",51.492,-0.1934],["Gloucester Road",51.4945,-0.1829],["South Kensington",51.4941,-0.1738],["Sloane Square",51.4924,-0.1565],["Victoria",51.4965,-0.1447],["St James's Park",51.4994,-0.1335],["Westminster",51.501,-0.1254],["Embankment",51.5074,-0.1223],["Knightsbridge",51.5015,-0.1607],["Hyde Park Corner",51.5027,-0.1527],["Green Park",51.5067,-0.1428],["Piccadilly Circus",51.5098,-0.1342],["Leicester Square",51.5113,-0.1281],["Holborn",51.5174,-0.1201],["Russell Square",51.523,-0.1244],["Ealing Broadway",51.515,-0.3017],["West Acton",51.518,-0.281],["North Acton",51.5237,-0.2597],["East Acton",51.5168,-0.2474],["White City",51.512,-0.224],["Shepherd's Bush",51.5046,-0.2187],["Holland Park",51.5075,-0.206],["Notting Hill Gate",51.5094,-0.1967],["Queensway",51.5107,-0.1871],["Lancaster Gate",51.5119,-0.1756],["Marble Arch",51.5136,-0.1586],["Bond Street",51.5142,-0.1494],["Oxford Circus",51.5152,-0.1415],["Tottenham Court Road",51.5165,-0.131],["Chancery Lane",51.5185,-0.1111],["St Paul's",51.5146,-0.0973],["Acton Main Line",51.517,-0.2667],["Liverpool Street",51.5178,-0.0817],["Finchley Road",51.5472,-0.1803],["Swiss Cottage",51.5432,-0.1747],["St John's Wood",51.5347,-0.174],["Camden Town",51.5392,-0.1426],["Mornington Crescent",51.5342,-0.1387],["Euston",51.5282,-0.1337],["Warren Street",51.5247,-0.1384],["Goodge Street",51.5205,-0.1347],["Charing Cross",51.508,-0.1247],["Queen's Park",51.5341,-0.2047],["Kilburn Park",51.5351,-0.1939],["Maida Vale",51.5298,-0.1854],["Warwick Avenue",51.5235,-0.1835],["Marylebone",51.5225,-0.1631],["Regent's Park",51.5234,-0.1466]]};
 var MAPZ=14,leafletP=null;
 function loadLeaflet(){
@@ -302,36 +321,6 @@ function buildMap(f,l,leg,btn){
   m.on('moveend zoomend',legend);legend();
   btn.onclick=function(){m.dragging.enable();m.touchZoom.enable();m.doubleClickZoom.enable();m.scrollWheelZoom.enable();btn.remove();};
   f._m=m;setTimeout(function(){m.invalidateSize();legend();},650);}
-function setFlip(wrap,l,on){
-  if(!on)wrap.classList.remove('settled');
-  wrap.classList.toggle('flipped',on);
-  if(on)setTimeout(function(){if(wrap.classList.contains('flipped'))wrap.classList.add('settled');},560);
-  showMap(wrap,l,on);}
-function showMap(wrap,l,on){
-  var box=wrap.querySelector('.mapbox'),leg=wrap.querySelector('.legend');if(!box)return;var f=box.querySelector('.gmap');
-  if(on&&!f&&navigator.onLine!==false){
-    f=el('div',{class:'gmap'});var btn=el('button',{class:'mapact',type:'button','aria-label':'Tap to move the map'},[el('span',{text:'Tap to move the map'})]);
-    box.appendChild(f);box.appendChild(btn);
-    loadLeaflet().then(function(){if(!f.isConnected)return;buildMap(f,l,leg,btn);}).catch(function(){f.remove();btn.remove();});}
-  if(!on&&f){setTimeout(function(){if(!wrap.classList.contains('flipped')){if(f._m)f._m.remove();f.remove();var o=box.querySelector('.mapact');if(o)o.remove();if(leg)leg.textContent='';}},550);}}
-function flipCard(l,drag){
-  var wrap=el('div',{class:'flip'},[
-    drag?el('span',{class:'stamp yes',text:'YES'}):null,drag?el('span',{class:'stamp no',text:'NO'}):null,
-    front(l),backFace(l)]);
-  var sx=0,sy=0,dx=0,dy=0,active=false,moved=false;
-  var yes=wrap.querySelector('.stamp.yes'),no=wrap.querySelector('.stamp.no');
-  wrap.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;active=true;moved=false;sx=e.clientX;sy=e.clientY;dx=dy=0;});
-  wrap.addEventListener('pointermove',function(e){if(!active)return;dx=e.clientX-sx;dy=e.clientY-sy;
-    if(drag&&!moved&&!wrap.classList.contains('flipped')&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){moved=true;wrap.classList.add('dragging');try{wrap.setPointerCapture(e.pointerId);}catch(x){}}
-    if(moved){wrap.style.transform='translateX('+dx+'px) rotate('+dx/30+'deg)';
-      yes.style.opacity=Math.max(0,Math.min(1,dx/100));no.style.opacity=Math.max(0,Math.min(1,-dx/100));}});
-  wrap.addEventListener('pointerup',function(e){if(!active)return;active=false;
-    if(moved){wrap.classList.remove('dragging');
-      if(dx>90)vote(l.id,'y');else if(dx<-90)vote(l.id,'n');else{wrap.style.transform='';yes.style.opacity=0;no.style.opacity=0;}
-      moved=false;return;}
-    if(Math.abs(dx)<8&&Math.abs(dy)<8&&!e.target.closest('a,button'))setFlip(wrap,l,!wrap.classList.contains('flipped'));});
-  wrap.addEventListener('pointercancel',function(){active=false;if(moved){moved=false;wrap.classList.remove('dragging');wrap.style.transform='';if(yes){yes.style.opacity=0;no.style.opacity=0;}}});
-  return wrap;}
 /* ---------- views ---------- */
 function roundsBar(main){
   var bar=el('div',{class:'rounds'});var anyLocked=false;
@@ -359,11 +348,10 @@ function swipeView(main){
   if(!q.length){roundSummary(main);return;}
   var l=q[0];
   main.appendChild(el('div',{class:'meta'},[el('span',{text:(total-q.length+1)+' of '+total+' in '+ROUNDS[rIdx(curRound)].name}),lastVote?el('button',{class:'link-btn',type:'button',text:'Undo last vote',onclick:undo}):el('span')]));
-  main.appendChild(flipCard(l,true));
-  main.appendChild(el('div',{class:'votes'},[
+  main.scrollTop=0;main.appendChild(front(l));
+  main.appendChild(el('div',{class:'votes bar'},[
     el('button',{class:'vbtn no',type:'button',text:'No',onclick:function(){vote(l.id,'n');}}),
-    el('button',{class:'vbtn yes',type:'button',text:'Yes',onclick:function(){vote(l.id,'y');}})]));
-  main.appendChild(el('p',{class:'group',style:'text-align:center;margin-top:10px',text:'Swipe right for yes, left for no. Tap the card for the map and floor plan.'}));}
+    el('button',{class:'vbtn yes',type:'button',text:'Yes',onclick:function(){vote(l.id,'y');}})]));}
 function listView(main,name,note){
   var items=bucket(name);
   main.appendChild(el('p',{class:'group',text:note}));
@@ -385,7 +373,7 @@ function sheetView(){
     el('button',{class:'vbtn yes',type:'button',text:mv==='y'?'You said yes':'Change to Yes',onclick:function(){vote(l.id,'y');}})]);
   var kids=[el('div',{class:'grab'},[el('span',{class:'group',text:'Status: '+({later:'Save for later',shortlist:'Shortlist',archive:'Archive',new:'New'})[status(l.id)]}),
       el('button',{class:'link-btn',type:'button',text:'Close',onclick:function(){sheetId=null;render();}})]),
-    flipCard(l,false),acts];
+    front(l),acts];
   if(mv)kids.push(el('div',{style:'text-align:center;margin-top:10px'},[el('button',{class:'link-btn',type:'button',text:'Take back my vote',onclick:function(){vote(l.id,null);}})]));
   var sheet=el('div',{class:'sheet',id:'sheet',onclick:function(e){if(e.target===sheet){sheetId=null;render();}}},[el('div',{class:'inner'},kids)]);
   document.body.appendChild(sheet);}
