@@ -121,7 +121,10 @@ ul.feat{margin:0 0 12px;padding-left:18px;color:var(--ink);font-size:14px}
 .face .links{margin-top:auto}
 .hint{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
 .back>*{flex-shrink:0}
-.back .mapbox{height:270px;flex:0 0 auto}
+.back .mapbox{height:300px;flex:0 0 auto;position:relative}
+.gmap{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:var(--chip)}
+.mapact{position:absolute;inset:0;background:none;border:0;display:flex;align-items:flex-end;justify-content:center;padding:8px}
+.mapact span{background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px}
 .back .mapbox svg{height:100%}
 .fpbox{flex:0 0 auto;border:1px solid var(--line);border-radius:14px;background:#fff;display:block;overflow:hidden;margin-bottom:12px;text-decoration:none}
 .fpbox img{width:100%;height:auto;display:block}
@@ -228,7 +231,7 @@ function front(l){
     facts,feat,
     el('div',{class:'links'},[
       el('a',{class:'btn primary',href:listingUrl(l)+'#/?channel=RES_LET',target:'_blank',rel:'noopener',text:'Photos on Rightmove'}),
-      el('button',{class:'btn',type:'button',text:'Map and floor plan',onclick:function(e){e.currentTarget.closest('.flip').classList.add('flipped');}})
+      el('button',{class:'btn',type:'button',text:'Map and floor plan',onclick:function(e){var w=e.currentTarget.closest('.flip');w.classList.add('flipped');showMap(w,l,true);}})
     ]),
     el('div',{class:'hint',text:'Tap the card to flip it'})
   ]);
@@ -245,12 +248,19 @@ function backFace(l){
     el('h3',{text:l.a}),
     fpBox,
     el('div',{class:'mapbox'},[mapSvg(l)]),
-    el('p',{class:'maplabel',text:'Red pin is the flat.'+(near?' Stations: '+near+'.':'')+' Map © OpenStreetMap contributors.'}),
+    el('p',{class:'maplabel',text:'Red pin is the flat.'+(near?' Stations: '+near+'.':'')+' Map by Google (offline fallback: OpenStreetMap).'}),
     el('div',{class:'links'},[
       el('a',{class:'btn primary',href:mapsUrl(l),target:'_blank',rel:'noopener',text:'Open in Google Maps'}),
       el('a',{class:'btn',href:listingUrl(l),target:'_blank',rel:'noopener',text:'Open listing'})]),
     el('div',{class:'hint',text:'Scroll for the map. Tap the floor plan to open it full size. Tap anywhere else to flip back.'})
   ]);}
+function showMap(wrap,l,on){
+  var box=wrap.querySelector('.mapbox');if(!box)return;var f=box.querySelector('iframe');
+  if(on&&!f&&navigator.onLine!==false){
+    f=el('iframe',{class:'gmap',src:'https://www.google.com/maps?q='+l.la+','+l.lo+'&z=17&output=embed',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade',title:'Google map of this flat'});
+    var ov=el('button',{class:'mapact',type:'button','aria-label':'Tap to move the map',onclick:function(){f.style.pointerEvents='auto';ov.remove();}},[el('span',{text:'Tap to move the map'})]);
+    box.appendChild(f);box.appendChild(ov);}
+  if(!on&&f){setTimeout(function(){if(!wrap.classList.contains('flipped')){f.remove();var o=box.querySelector('.mapact');if(o)o.remove();}},550);}}
 function flipCard(l,drag){
   var wrap=el('div',{class:'flip'},[
     drag?el('span',{class:'stamp yes',text:'YES'}):null,drag?el('span',{class:'stamp no',text:'NO'}):null,
@@ -266,7 +276,7 @@ function flipCard(l,drag){
     if(moved){wrap.classList.remove('dragging');
       if(dx>90)vote(l.id,'y');else if(dx<-90)vote(l.id,'n');else{wrap.style.transform='';yes.style.opacity=0;no.style.opacity=0;}
       moved=false;return;}
-    if(Math.abs(dx)<8&&Math.abs(dy)<8&&!e.target.closest('a,button'))wrap.classList.toggle('flipped');});
+    if(Math.abs(dx)<8&&Math.abs(dy)<8&&!e.target.closest('a,button')){wrap.classList.toggle('flipped');showMap(wrap,l,wrap.classList.contains('flipped'));}});
   wrap.addEventListener('pointercancel',function(){active=false;if(moved){moved=false;wrap.classList.remove('dragging');wrap.style.transform='';if(yes){yes.style.opacity=0;no.style.opacity=0;}}});
   return wrap;}
 /* ---------- views ---------- */
