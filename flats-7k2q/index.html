@@ -299,8 +299,9 @@ function loadLeaflet(){
   if(window.L)return Promise.resolve();
   if(leafletP)return leafletP;
   leafletP=new Promise(function(res,rej){
-    var c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
-    var j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';j.onload=res;j.onerror=function(){leafletP=null;rej();};document.head.appendChild(j);});
+    var c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+    var cssOk=new Promise(function(r){c.onload=r;c.onerror=r;setTimeout(r,4000);});document.head.appendChild(c);
+    var j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';j.onload=function(){cssOk.then(res);};j.onerror=function(){leafletP=null;rej();};document.head.appendChild(j);});
   return leafletP;}
 function buildMap(f,l,leg,btn){
   var m=L.map(f,{inertia:false,preferCanvas:true,attributionControl:false,center:[l.la,l.lo],zoom:MAPZ,minZoom:11,maxZoom:18,dragging:false,touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false});
@@ -320,7 +321,7 @@ function buildMap(f,l,leg,btn){
     f.classList.toggle('nolabels',m.getZoom()<14);}
   m.on('moveend zoomend',legend);legend();
   btn.onclick=function(){m.dragging.enable();m.touchZoom.enable();m.doubleClickZoom.enable();m.scrollWheelZoom.enable();btn.remove();};
-  f._m=m;setTimeout(function(){m.invalidateSize();legend();},650);}
+  f._m=m;[300,1200,2500].forEach(function(t){setTimeout(function(){m.invalidateSize();legend();},t);});}
 /* ---------- views ---------- */
 function roundsBar(main){
   var bar=el('div',{class:'rounds'});var anyLocked=false;
