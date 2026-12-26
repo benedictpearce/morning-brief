@@ -120,10 +120,11 @@ ul.feat{margin:0 0 12px;padding-left:18px;color:var(--ink);font-size:14px}
 .flip>.stamp{z-index:3}
 .face .links{margin-top:auto}
 .hint{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
-.back .mapbox{height:150px;flex:0 0 auto}
+.back>*{flex-shrink:0}
+.back .mapbox{height:270px;flex:0 0 auto}
 .back .mapbox svg{height:100%}
-.fpbox{flex:1 1 0;min-height:130px;border:1px solid var(--line);border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px;text-decoration:none}
-.fpbox img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.fpbox{flex:0 0 auto;border:1px solid var(--line);border-radius:14px;background:#fff;display:block;overflow:hidden;margin-bottom:12px;text-decoration:none}
+.fpbox img{width:100%;height:auto;display:block}
 .fpbox.none{background:var(--chip)}
 .fpbox .maplabel{margin:0;padding:8px;text-align:center}
 </style>
@@ -193,7 +194,7 @@ function mapSvg(l){
   var px=((l.lo+180)/360*MAP.n-MAP.fx0)*256;
   var r=l.la*Math.PI/180;
   var py=((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*MAP.n-MAP.fy0)*256;
-  var vw=620,vh=360;
+  var vw=620,vh=470;
   var vx=Math.max(0,Math.min(MAP.W-vw,px-vw/2)),vy=Math.max(0,Math.min(MAP.H-vh,py-vh/2));
   var s=svgEl('svg',{viewBox:vx+' '+vy+' '+vw+' '+vh,role:'img','aria-label':'Map showing where this flat is',preserveAspectRatio:'xMidYMid slice'});
   s.appendChild(svgEl('image',{href:MAP.src,x:0,y:0,width:MAP.W,height:MAP.H}));
@@ -242,13 +243,13 @@ function backFace(l){
   var near=(l.st||[]).map(function(x){return x.n+' ('+walkMin(x.d)+' min)';}).join(', ');
   return el('article',{class:'card face back'},[
     el('h3',{text:l.a}),
+    fpBox,
     el('div',{class:'mapbox'},[mapSvg(l)]),
     el('p',{class:'maplabel',text:'Red pin is the flat.'+(near?' Stations: '+near+'.':'')+' Map © OpenStreetMap contributors.'}),
-    fpBox,
     el('div',{class:'links'},[
       el('a',{class:'btn primary',href:mapsUrl(l),target:'_blank',rel:'noopener',text:'Open in Google Maps'}),
       el('a',{class:'btn',href:listingUrl(l),target:'_blank',rel:'noopener',text:'Open listing'})]),
-    el('div',{class:'hint',text:'Tap the card to flip back. Tap the floor plan to see it full size.'})
+    el('div',{class:'hint',text:'Scroll for the map. Tap the floor plan to open it full size. Tap anywhere else to flip back.'})
   ]);}
 function flipCard(l,drag){
   var wrap=el('div',{class:'flip'},[
