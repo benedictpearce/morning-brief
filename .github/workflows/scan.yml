@@ -1,0 +1,39 @@
+name: Flat scan
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: dry (compare only) or live (add flats)
+        default: dry
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: flat-scan
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm init -y >/dev/null && npm i playwright@1.47.0 >/dev/null
+      - run: npx playwright install --with-deps chromium >/dev/null
+      - name: Scan
+        env:
+          MODE: ${{ inputs.mode || 'dry' }}
+          MAXRENT: ${{ vars.MAXRENT }}
+        run: node tools/scan.mjs
+      - name: Publish changes
+        if: ${{ inputs.mode == 'live' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "flat-scan"; git config user.email "flat-scan@users.noreply.github.com"
+          git add flats-7k2q/*.json
+          git diff --cached --quiet && { echo "no changes"; exit 0; }
+          git commit -m "Flat scan: update listings"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          gh api -X POST repos/${{ github.repository }}/pages/builds >/dev/null || true
