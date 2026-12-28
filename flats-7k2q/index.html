@@ -358,14 +358,14 @@ function roundsBar(main){
   ROUNDS.forEach(function(r,i){var list=roundList(r.id),done=list.filter(function(l){return myVotes()[l.id];}).length,open=unlocked(i);if(!open)anyLocked=true;
     bar.appendChild(el('button',{class:'rchip'+(r.id===curRound?' on':'')+(open?'':' locked'),type:'button',onclick:function(){
       if(!open){toast('Finish round '+i+' first, or tap Unlock all rounds.');return;}curRound=r.id;saveRound();render();}},
-      [el('b',{text:'Round '+(i+1)}),el('span',{text:r.name}),el('em',{text:open?(done>=list.length?'Done':done+' of '+list.length):'Locked'})]));});
+      [el('b',{text:'Round '+(i+1)}),el('span',{text:r.name}),el('em',{text:open?(done>=list.length?'Caught up':done+' of '+list.length):'Locked'})]));});
   main.appendChild(bar);
   if(anyLocked)main.appendChild(el('button',{class:'link-btn',type:'button',style:'margin:0 0 8px',text:'Unlock all rounds',onclick:function(){unlockAll=true;render();}}));}
 function roundSummary(main){
   var i=rIdx(curRound),r=ROUNDS[i],list=roundList(r.id);
   var yes=list.filter(function(l){return myVotes()[l.id]==='y';}),no=list.filter(function(l){return myVotes()[l.id]==='n';});
   var cheap=yes.slice().sort(function(a,b){return a.r-b.r;})[0];
-  var kids=[el('h2',{text:'Round '+(i+1)+' complete: '+r.name}),el('p',{text:yes.length+' yes and '+no.length+' no.'}),
+  var kids=[el('h2',{text:'All caught up in '+r.name}),el('p',{class:'group',text:'No new flats to look at. The hourly scan adds new ones here as they are listed.'}),el('p',{text:'You said '+yes.length+' yes and '+no.length+' no.'}),
     el('p',{text:cheap?'Cheapest yes: '+cheap.a+', '+money(cheap.r)+' pcm (your half '+money(cheap.r/2)+').':'No yes votes in this round.'})];
   var next=ROUNDS[i+1],acts=[];
   if(next)acts.push(el('button',{class:'btn primary',type:'button',text:'Start round '+(i+2)+': '+next.name,onclick:function(){curRound=next.id;saveRound();render();}}));
