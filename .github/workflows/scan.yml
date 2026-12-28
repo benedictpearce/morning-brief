@@ -41,6 +41,7 @@ jobs:
           MODE: ${{ inputs.mode || 'live' }}
           MAXRENT: ${{ secrets.MAXRENT }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          ROOM: ${{ secrets.FLATROOM }}
           NTFY_TEST: ${{ inputs.test }}
         run: node tools/scan.mjs
       - name: Publish changes

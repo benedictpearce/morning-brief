@@ -121,7 +121,20 @@ for (const r of rounds) if (changed.has(r.id)) wr(r.file, data[r.id]);
 wr('seen.json', seen);
 const day = Date.now() - 864e5;
 const newToday = (round) => Object.values(seen).filter((s) => s.state === 'added' && s.round === round && Date.parse(s.at) > day).length;
-wr('status.json', { at: now, scan: now, total: rounds.reduce((n, r) => n + data[r.id].length, 0), new: rounds.reduce((n, r) => n + newToday(r.id), 0), gone: Object.values(seen).filter((v) => v.state === 'gone' && Date.parse(v.at) > day).length, areas: rounds.map((r) => ({ n: r.name, c: data[r.id].length, new: newToday(r.id) })) });
+// Viewings counts: flats every person in the private room said yes to. The room code is a secret; only counts are published.
+let vw = rd('status.json', {}).vw || null;
+if (process.env.ROOM) {
+  try {
+    const rr = await fetch(`https://flat-swipe-b234a-default-rtdb.europe-west1.firebasedatabase.app/rooms/${process.env.ROOM}/p.json`);
+    const people = rr.ok ? Object.values((await rr.json()) || {}) : [];
+    if (people.length) {
+      const yes = (id) => people.every((q) => q.v && q.v['f' + id] === 'y');
+      const a = rounds.map((r) => data[r.id].filter((y) => yes(y.id)).length);
+      vw = { t: a.reduce((n, c) => n + c, 0), a, at: now };
+    } else console.log('ROOM: no people found, keeping last counts');
+  } catch { console.log('ROOM: could not read, keeping last counts'); }
+} else console.log('ROOM: not set, skipping viewings counts');
+wr('status.json', { ...(vw ? { vw } : {}), at: now, scan: now, total: rounds.reduce((n, r) => n + data[r.id].length, 0), new: rounds.reduce((n, r) => n + newToday(r.id), 0), gone: Object.values(seen).filter((v) => v.state === 'gone' && Date.parse(v.at) > day).length, areas: rounds.map((r) => ({ n: r.name, c: data[r.id].length, new: newToday(r.id) })) });
 const NTFY = process.env.NTFY_TOPIC;
 const push = async (title, body) => { if (!NTFY) return console.log('NTFY: no topic set, skipping'); try { const r = await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', headers: { Title: title, Click: 'https://benedictpearce.github.io/morning-brief/flats-7k2q/' }, body }); console.log('NTFY status', r.status); } catch (e) { console.log('NTFY failed', String(e).slice(0, 80)); } };
 if (process.env.NTFY_TEST) await push('Flat alerts working', 'Test message from the hourly flat scan.');
