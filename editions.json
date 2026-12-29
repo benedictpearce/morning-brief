@@ -1,5 +1,292 @@
 [
  {
+  "id": "2026-12-29",
+  "date": "2026-12-29",
+  "kind": "daily",
+  "minutes": 14,
+  "note": "A holiday-week edition: US newsletters are back, but no consulting or law sources arrived, so those sections are off today.",
+  "inbox": 0,
+  "updated": "05:55",
+  "glance": [
+   [
+    "Cuba:",
+    "Trump calls the strike on a Havana shipyard 'phase one', while officials question his drone rationale.",
+    "cuba-strike-phase-one"
+   ],
+   [
+    "Chip bill:",
+    "Trump will let the China AI-chip curbs become law without his signature, and calls Taiwan China's.",
+    "chip-bill-no-signature"
+   ],
+   [
+    "Iran:",
+    "Tehran rejects a Vance–Bessent offer of direct talks because sanctions and the blockade were off the table.",
+    "iran-rejects-direct-talks"
+   ],
+   [
+    "Deals:",
+    "2026 global M&A passed $5.1 trillion and IPOs raised $334 billion, led by Anthropic and SpaceX.",
+    "year-in-deals-2026"
+   ],
+   [
+    "Health costs:",
+    "family health plans topped $28,000, and employers are cutting jobs and raises to pay for them.",
+    "health-costs-jobs"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "world",
+    "name": "World & geopolitics",
+    "minutes": 4,
+    "items": [
+     {
+      "k": "cuba-strike-phase-one",
+      "h": "The US strikes a Havana shipyard; Trump calls it 'phase one' as officials question the threat",
+      "s": "US forces hit a naval shipyard and military site in Havana; Trump admits there was no imminent threat.",
+      "facts": "Overnight US strikes destroyed a military facility and naval shipyard in Havana's port, with no ground troops involved. Trump cited Cuban missiles and armed drones, but later conceded there was no imminent threat, and members of both parties condemned the action. Cuba detained three dissidents within hours.",
+      "story": [
+       "The US struck Cuba overnight into Monday, hitting a naval shipyard and a military facility in the port of Havana. Trump said the aim was to eliminate Cuba's drone and missile programme. He told the WSJ no further strikes were expected but that this could change if Cuba retaliated; he later called the attack the first phase of a US effort to force change on the island, and told the NYT there were people who could do a good job running it.",
+       "The justification is under strain. Current and former officials told the WSJ there was little sign Cuba had the offensive capability Trump described, and the NYT notes neither the Pentagon nor Southern Command had flagged a drone threat before. At a press conference Trump accepted there had been no imminent threat. Lawmakers from both parties condemned the strikes and renewed demands for congressional authorisation. Cuba called the attack a breach of international law.",
+       "The strike caps nearly a year of sanctions and an oil blockade that have left Cubans facing hunger, medicine shortages and power for only a few hours a day. Secretary of State Rubio, the campaign's main architect, posted photos of weapons he said showed a Cuban drone build-up. Havana's response so far has been inward: it arrested three dissidents, including a long-time advocate of peaceful transition.",
+       "Watch the 1 January revolution anniversary, any Cuban retaliation, and whether Congress moves on war powers."
+      ],
+      "takeaways": [
+       "Strikes hit a Havana naval shipyard and military site; no ground troops were used.",
+       "Trump called it 'phase one' but conceded there was no imminent threat.",
+       "Officials and analysts doubt Cuba had the drone and missile threat described.",
+       "Both parties condemned the strike; Cuba detained three dissidents."
+      ],
+      "quote": [
+       "little evidence that Cuba possessed the offensive capabilities that Trump had described",
+       "WSJ"
+      ],
+      "why": "Cruise, airline and Caribbean tourism clients, and banks with Latin America sanctions exposure, need scenarios for escalation and a possible regime-change push.",
+      "angles": [
+       [
+        "WSJ",
+        "Focuses on the shaky drone rationale and Trump's 'phase one' framing"
+       ],
+       [
+        "NYT",
+        "Stresses the year-long pressure campaign and its humanitarian toll"
+       ]
+      ],
+      "sources": "WSJ · NYT",
+      "url": "https://www.wsj.com/world/trump-calls-cuba-strike-phase-one-as-officials-question-the-drone-rationale-1ccc78e8",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "iran-rejects-direct-talks",
+      "h": "Iran rejects a US offer of direct talks to end the Gulf war",
+      "s": "A Vance–Bessent letter sought direct negotiations within days; Tehran refused because sanctions were excluded.",
+      "facts": "On 5 December, Vice President JD Vance and Treasury Secretary Scott Bessent wrote to Iran's leaders seeking direct talks and saying the US would stop using intermediaries. Iran dismissed the offer because the first round would not cover sanctions or the US naval blockade.",
+      "story": [
+       "The WSJ and NYT report that JD Vance and Scott Bessent sent Iran's leaders a joint letter on 5 December proposing direct negotiations within days to avoid escalation, and saying Washington would no longer talk through third parties. US officials told the NYT the aim was to break a stalemate that is neither peace nor war.",
+       "An Iranian Foreign Ministry spokesman said Tehran turned it down because the opening round excluded sanctions and the US naval blockade. Neither newsletter reported a US response or any next step, so the war looks set to run into 2027 without a diplomatic track."
+      ],
+      "takeaways": [
+       "The US offered direct talks and dropped intermediaries.",
+       "Iran refused because sanctions and the blockade were excluded from round one.",
+       "No follow-up was reported, leaving the Gulf conflict without a negotiating channel."
+      ],
+      "quote": [
+       "status quo of neither peace nor war",
+       "NYT"
+      ],
+      "why": "Shipping, refining and airline clients exposed to Gulf routes should plan for the blockade and higher energy risk premiums lasting well into 2027.",
+      "sources": "WSJ · NYT",
+      "url": "https://www.wsj.com/world/middle-east/iran-rejects-u-s-move-for-direct-negotiations-over-war-06d918db",
+      "pills": []
+     }
+    ],
+    "quick": "A secret Air Force report found failures in the first weeks of the Iran war that would leave the US exposed against China (NYT) · Israel's new prime minister Gadi Eisenkot faces Netanyahu-led unrest two weeks in (NYT) · Sheikh Hasina tries to return to Bangladesh from exile in India, where she faces a death sentence (NYT) · Aden braces as Houthi fighters advance (NYT) · The US plans to ban remittances to Somalia from Somalis living in the US (WSJ, Reuters) · China is using its robotics strength to test military robots across land, sea and space (WSJ) · An appeals court pauses border-wall construction in a tribal-rights dispute (NYT)"
+   },
+   {
+    "id": "ai",
+    "name": "AI & tech",
+    "minutes": 4,
+    "items": [
+     {
+      "k": "chip-bill-no-signature",
+      "h": "Trump will let the China AI-chip bill become law without his signature, and calls Taiwan 'China'",
+      "s": "Trump reverses his pledge to sign the export-control bill and warns it makes a Chinese attack on Taiwan inevitable.",
+      "facts": "Trump said he would let the bipartisan bill restricting advanced AI chip sales to China become law without signing it, three days after saying he would sign. In a message to Republican lawmakers he warned it would make a Chinese attack on Taiwan inevitable and referred to Taiwan as China's territory, drawing pushback from Taipei.",
+      "story": [
+       "The chip-export bill that passed Congress almost unanimously will become law, expected in January, but without the president's signature. Reuters reports Trump reversed his 24 December promise to sign it and warned it would damage relations with Beijing. He has said he will not veto it.",
+       "The bigger shock is diplomatic. In a message to Republican lawmakers seen by the WSJ, Trump argued the curbs would make a Chinese attack on Taiwan inevitable and described the island as China's territory. Taipei pushed back. For decades the US 'One China' policy has acknowledged Beijing's claim without endorsing it, so the remark is being read in Taipei and Beijing as a possible shift, even if the formal policy has not changed.",
+       "For the industry, the outcome is clear: tighter limits on high-end AI chips, largely made in Taiwan for US firms such as Nvidia. China has already threatened countermeasures, including rare-earth curbs, which the brief covered last week."
+      ],
+      "takeaways": [
+       "The bill becomes law without Trump's signature; he will not veto it.",
+       "Trump reversed a pledge made three days earlier to sign it.",
+       "He called Taiwan China's territory, and Taipei rejected that.",
+       "Expect Chinese retaliation talk, including rare earths, to return."
+      ],
+      "quote": [
+       "reversing his position from three days earlier that he would sign it",
+       "Reuters"
+      ],
+      "why": "Semiconductor and hardware clients with Taiwan fabs or China sales should stress-test both tighter US controls and a weaker US security guarantee for Taiwan.",
+      "angles": [
+       [
+        "WSJ",
+        "Leads on the Taiwan remark and the strain on decades of US diplomacy"
+       ],
+       [
+        "Reuters",
+        "Frames it as a policy reversal and a hit to US–China relations"
+       ]
+      ],
+      "sources": "Reuters · WSJ · NYT",
+      "url": "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "megaspeed-162m",
+      "h": "Singapore sets out its case: Megaspeed allegedly moved about $162 million of Nvidia-chip servers",
+      "s": "Prosecutors formally charged Megaspeed with conspiring to illegally transfer servers containing Nvidia chips.",
+      "facts": "Singapore authorities said Megaspeed International conspired to illegally transfer nearly $162 million worth of servers with Nvidia chips. The company is at the centre of a global smuggling scandal; a former executive is the woman who had an affair with Nvidia's Jensen Huang.",
+      "story": [
+       "Singapore's prosecutors have now filed criminal charges against Megaspeed and put a number on the case: servers worth nearly $162 million containing Nvidia chips, allegedly obtained through illicit means and transferred illegally. The NYT says the company is accused of diverting the chips to China.",
+       "The brief reported last week that charges were coming; what is new is the formal filing and the value. The newsletters did not give a court date or penalties sought."
+      ],
+      "takeaways": [
+       "Charges are now filed, alleging about $162 million of servers were transferred illegally.",
+       "The case is tied to US claims that Nvidia chips were smuggled to China.",
+       "No hearing date or penalties were reported."
+      ],
+      "quote": [
+       "conspired to illegally transfer nearly $162 million worth of servers",
+       "WSJ"
+      ],
+      "why": "Data-centre operators and chip distributors in Southeast Asia should expect tougher end-user checks and audits on Nvidia hardware.",
+      "sources": "WSJ · NYT · Reuters",
+      "url": "https://www.wsj.com/world/china/singapore-charges-megaspeed-over-transfer-of-servers-with-nvidia-ai-chips-e4704f84",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "datacentre-construction-53",
+      "h": "US data-centre construction spending is up 53% this year, but 2027 may slow",
+      "s": "The AI build-out added construction jobs, but debt worries and rising rates threaten the pace.",
+      "facts": "Spending on data-centre construction in the first 10 months of 2026 was 53% higher than a year earlier. Construction added 100,000 jobs through November.",
+      "story": [
+       "The WSJ's number of the day: spending on US data-centre construction in January to October was 53% above the same period of 2025, helping the construction sector add 100,000 jobs through November.",
+       "The paper warns the pace may be hard to keep up in 2027, as investors worry about the debt behind the build-out and higher rates make funding dearer. The item was a short note; it did not break down the spending by region or company."
+      ],
+      "takeaways": [
+       "Data-centre construction spending rose 53% year on year in the first 10 months.",
+       "Construction added 100,000 jobs through November.",
+       "Debt worries and rate rises could slow the build-out in 2027."
+      ],
+      "quote": [
+       "could prove difficult to sustain in 2027",
+       "WSJ"
+      ],
+      "why": "Contractors, equipment suppliers and lenders to data-centre projects should plan pipelines for slower 2027 growth and tighter financing terms.",
+      "sources": "WSJ",
+      "url": "https://www.wsj.com/tech/ai/ais-impact-on-jobs-is-becoming-clearer-14191e1a",
+      "pills": []
+     }
+    ],
+    "quick": "Banks worldwide are shifting tech budgets to cyber defence as AI fuels hacking, and Chinese banks plan higher cyber spending in 2027 (Reuters) · The US removed memory-chip maker CXMT from the Pentagon's list of Chinese military companies (Reuters) · Google adds Gemini safeguards against cryptography risks (Reuters) · Swisscom's CEO says cyberattacks have surged since late September (Reuters) · South Korea scrambles to fix errors in its homegrown AI service (Reuters) · Google's AI agent is now available; the NYT suggests five tasks to try (NYT)"
+   },
+   {
+    "id": "business",
+    "name": "Business debrief",
+    "minutes": 5,
+    "items": [
+     {
+      "k": "year-in-deals-2026",
+      "h": "2026 was the year of the megadeal: $5.1 trillion of M&A and $334 billion of IPOs",
+      "s": "AI drove record-sized deals and IPOs, but deal counts fell and 2027 faces rate and political risks.",
+      "facts": "Global M&A passed $5.1 trillion through 23 December, up 15%, and IPOs raised more than $334 billion, up 129%, per LSEG; both were the second-best years since 2002. The number of takeovers was the lowest since 2015.",
+      "story": [
+       "DealBook's review of the year says 2026 was defined by a handful of giant, mostly AI-linked transactions. Global M&A topped $5.1 trillion through 23 December, up 15% on 2025, and IPO proceeds exceeded $334 billion, up 129%. Both were the strongest since 2002 apart from 2021.",
+       "The biggest IPOs were Anthropic, which raised $93.5 billion, and SpaceX, which raised $86.3 billion. The largest mergers were SpaceX's takeover of xAI at about $250 billion, NextEra Energy's roughly $120 billion bid for Dominion Energy, driven by data-centre power demand, and Marvell's roughly $115 billion bid for Lumentum.",
+       "The catch is volume: the number of deals fell again, with takeovers at their lowest count since 2015, and non-AI IPOs struggled. Private equity has still not returned to normal selling.",
+       "For 2027, bankers expect boards to rush deals through while the Trump administration is friendly, before a Democratic Congress takes over and state attorneys general sue more. Risks include heavy AI borrowing, expected Fed rate rises and shocks such as the Cuba strike. OpenAI could list as early as spring."
+      ],
+      "takeaways": [
+       "Global M&A topped $5.1 trillion (+15%) and IPOs raised $334 billion (+129%).",
+       "Anthropic ($93.5bn) and SpaceX ($86.3bn) were the year's biggest IPOs.",
+       "Deal counts fell; takeovers were the fewest since 2015.",
+       "Boards may rush deals before Washington's mood shifts; OpenAI could list in spring."
+      ],
+      "quote": [
+       "the year of the megadeal",
+       "NYT"
+      ],
+      "why": "Corporate development teams should pull forward deals that need antitrust approval in 2027, while PE clients face growing pressure from banks to sell assets.",
+      "sources": "NYT",
+      "url": "https://duckduckgo.com/?q=site%3Anytimes.com+DealBook+The+year+in+deals",
+      "pills": []
+     },
+     {
+      "k": "munis-yields",
+      "h": "Municipal bonds offer near 20-year-high yields, close to stock-like returns",
+      "s": "The muni index yields 4.58%, worth 7.74% taxable to top-bracket US investors.",
+      "facts": "Rising Treasury yields, heavy borrowing by states and cities and choppy stock markets have revived interest in municipal bonds. The Bloomberg Municipal Bond Index yields 4.58%, equal to a 7.74% taxable yield in the top federal bracket.",
+      "story": [
+       "The WSJ says US municipal bonds now yield the most in almost 20 years. The Bloomberg Municipal Bond Index yields 4.58%, which for an investor in the highest federal tax bracket matches a 7.74% taxable return.",
+       "Three forces are behind it: a jump in Treasury yields, heavy borrowing by states and cities, and two bumpy quarters for stocks. Wealth advisers, including one at UBS quoted by the paper, are pitching munis as a lower-risk way to earn equity-like returns. The newsletter did not cover default risk or which issuers are borrowing most."
+      ],
+      "takeaways": [
+       "Muni yields are at their highest in nearly 20 years.",
+       "The index's 4.58% equals 7.74% taxable for top-bracket investors.",
+       "Higher Treasury yields and heavy state and city borrowing are the drivers."
+      ],
+      "quote": [
+       "Boring all of a sudden became beautiful",
+       "WSJ"
+      ],
+      "why": "Wealth managers and US public-sector clients should note cheaper-than-equity tax-free income is pulling money from stocks and raising borrowing costs for cities.",
+      "sources": "WSJ",
+      "url": "https://www.wsj.com/finance/investing/munis-are-now-offering-stock-like-returnsat-a-fraction-of-the-risk-ecb7af88",
+      "pills": []
+     },
+     {
+      "k": "health-costs-jobs",
+      "h": "Record health-plan costs push US employers to cut jobs, hiring and raises",
+      "s": "The average family health plan topped $28,000 in 2026, and switching insurers is no longer enough.",
+      "facts": "The average cost of a US family health plan passed a record $28,000 this year. Many employers have tried new insurers and plan redesigns, and some are now laying off staff, slowing hiring and cutting raises and bonuses.",
+      "story": [
+       "The WSJ reports that employer health costs are now weighing on American business. The average family health plan cost more than $28,000 in 2026, a record.",
+       "Companies have tried changing insurers and redesigning plans; for some that has not been enough, and they are cutting headcount, hiring more slowly and trimming raises and bonuses to pay the bills. The newsletter summary did not say how many employers are affected or what cost rise is expected for 2027."
+      ],
+      "takeaways": [
+       "Average family plan cost topped $28,000, a record.",
+       "Some employers are cutting jobs, hiring and pay to cover premiums.",
+       "Plan redesigns and insurer switches are no longer enough for many."
+      ],
+      "quote": [
+       "Employers are laying off workers, slowing hiring and scaling back raises",
+       "WSJ"
+      ],
+      "why": "HR and reward teams at large US employers, and benefits consultancies, face demand for plan redesign, self-insurance and pay-mix trade-offs in 2027 budgets.",
+      "sources": "WSJ",
+      "url": "https://www.wsj.com/health/healthcare/health-costs-are-skyrocketingand-companies-are-facing-brutal-choices-8154e966",
+      "pills": []
+     }
+    ],
+    "quick": "Commerzbank says UniCredit's proposed supervisory board candidates may lack independence (Reuters) · The US bull market starts 2027 under pressure (Reuters) · In 2026 gold often traded more like a stock than a safe haven (WSJ) · A WSJ columnist reviews the year's big calls: the AI bubble, the gold bubble and the dollar (WSJ) · A major pickleball court franchiser has filed for bankruptcy (NYT) · 'Avengers: Doomsday' held No. 1 with $118 million but had the series' steepest second-weekend drop (NYT) · Hollywood writers squeezed by streaming are moving into advertising (NYT)"
+   }
+  ],
+  "save": {
+   "title": "See how Trump's policies are remaking global business ties (WSJ)",
+   "url": "https://www.wsj.com/economy/trade/see-how-trumps-policies-are-remaking-global-business-ties-d9badd19",
+   "why": "A visual guide to the US–allies economic split, using Global Trade Alert data; useful context for any client supply-chain or market-entry discussion in 2027."
+  },
+  "held": "Americans are commuting further for affordable homes; the average employee lives over 50% further from work than before the pandemic (WSJ) · The chaos of Amazon (NYT On Tech, headline only) · How Nvidia's oldest ally became a back door for chip smuggling, and Musk's relationship with Jensen Huang (NYT, headlines only) · Sam Altman's prepper estate (NYT)",
+  "feeds": "Read: WSJ (What's News, 10-Point), NYT (Today's Headlines, The Morning, DealBook, On Tech), Reuters (Technology Roundup, Global Investor) · Not received (holiday breaks): McKinsey, Bain, BCG, The Lawyer, Reuters Daily Docket, WSJ CEO Brief and Markets A.M., Economist Today · No consulting or law sections today: no consulting sources and no business-of-law stories · Dropped as already run: OpenAI's agent 'wedding' (NYT On Tech) · Inbox: nothing needs review; 3 automated alert emails left in the inbox, not filed as newsletters"
+ },
+ {
   "id": "2026-12-28",
   "date": "2026-12-28",
   "kind": "daily",
@@ -3034,412 +3321,5 @@
   },
   "held": "Inside the fraught Ukraine talks: Putin loves Trump's latest peace gambit and Europe is spooked (WSJ) · The Economist's word of the year for 2026, and the words to watch in 2027 (Economist) · Trump administration bets billions on a new type of geothermal energy (NYT) · Colossal Biosciences used political allies to sidestep oversight of its de-extinction push (NYT) · Apple's revamped Health app scores how well you are ageing (WSJ) · AI can now reconstruct shredded documents (WSJ) · Secular Solstice: AI workers' cautious optimism about existential-risk debate (WSJ)",
   "feeds": "Read: WSJ (What's News, 10-Point, Technology weekly) · NYT (Today's Headlines, The Morning, Climate Forward weekly) · Reuters (Technology Roundup, headlines only) · Economist (Today, Sunday edition; This Week special) · McKinsey (Re:think roundup). Not yet in at the time of this run on Monday: NYT DealBook, WSJ CEO Brief and Markets A.M., Reuters Daily Briefing and Docket, The Lawyer, Bain and BCG, so there is no Law section today; Climate Forward offered only headlines on stories already covered. Skipped one Economist promotional email. No new newsletter senders found in the inbox."
- },
- {
-  "id": "2026-12-20",
-  "date": "2026-12-20",
-  "kind": "sunday",
-  "minutes": 15,
-  "note": "Week in review, 14–19 December. Built from the five daily editions (14–18 Dec) plus Friday's and Saturday's newsletters. Several Reuters newsletters have now sent their last issues of 2026.",
-  "inbox": 0,
-  "updated": "05:50",
-  "glance": [
-   [
-    "Washington:",
-    "Congress overrode Trump's Epstein veto and grilled Lutnick as Republicans broke ranks.",
-    "gop-rebellion-week"
-   ],
-   [
-    "Nvidia:",
-    "more Huang revelations, a China halt and a 47-firm US blacklist that Taiwan will now investigate.",
-    "nvidia-review"
-   ],
-   [
-    "AI debt:",
-    "chip-backed loans hit $232 billion and CoreWeave's bonds trade at distressed levels.",
-    "ai-debt-review"
-   ],
-   [
-    "Markets:",
-    "the Dow turned negative for 2026 as January Fed hike odds rose to about 83%.",
-    "rates-markets-week"
-   ],
-   [
-    "El Niño:",
-    "the strongest on record could cost $10 trillion and lift food prices into 2027.",
-    "elnino-review"
-   ]
-  ],
-  "sections": [
-   {
-    "id": "world",
-    "name": "World & geopolitics",
-    "minutes": 5,
-    "items": [
-     {
-      "k": "gop-rebellion-week",
-      "h": "Republicans turn on Trump: an Epstein veto override, a Lutnick grilling and a sunk nominee",
-      "s": "Congress spent its final weeks rebuking the president on several fronts at once, led by the Nvidia scandal and the Epstein files.",
-      "facts": "The House voted 415-5 and the Senate 98-1 to override Trump's veto of the Epstein files bill. In the same week senators of both parties tore into Commerce Secretary Howard Lutnick over Nvidia chips reaching China, and lawmakers derailed a loyalist nominee.",
-      "story": [
-       "The week's biggest political story was not a single vote but a pattern. On Thursday Congress overrode Donald Trump's veto of legislation forcing the Justice Department to release more of its Jeffrey Epstein records, by 415-5 in the House and 98-1 in the Senate. Trump had vetoed it minutes before it would have become law and said he would keep vetoing it, but it is now law. Attorney General Todd Blanche says the department will probably challenge it in court, and Epstein's victims have already sued him over personal details the department published.",
-       "The same day, Commerce Secretary Howard Lutnick faced the Senate Banking Committee over advanced Nvidia chips reaching China. Rather than calm Republicans, he blamed Treasury Secretary Scott Bessent and trade representative Jamieson Greer for delaying the blacklisting of Megaspeed, the Singapore firm at the centre of the scandal. Republican John Kennedy told him he was hurting the president, and committee chair Tim Scott now wants Bessent and Greer to testify. Lawmakers also derailed a Trump loyalist's nomination to a key post.",
-       "The New York Times reads this as a broader rebellion: after two years of deferring to the White House, Republicans in the last days of their majority are suddenly keen on oversight. With Democrats taking control of the House in January under incoming Speaker Hakeem Jeffries, and the Senate Banking Committee soon to be Democrat-led, the scrutiny is set to intensify rather than fade.",
-       "Next: a court fight over the Epstein law, possible testimony from Bessent, Greer and Nvidia's board, and a new Congress that has already promised investigations, including into how the US went to war with Iran."
-      ],
-      "takeaways": [
-       "Congress overrode Trump's Epstein veto 415-5 in the House and 98-1 in the Senate.",
-       "The Justice Department is likely to challenge the new law in court.",
-       "Lutnick blamed Bessent and Greer for the Megaspeed delay; senators now want both to testify.",
-       "Republicans also derailed a loyalist nominee for a key post.",
-       "Democrats take over the House in January, so oversight is likely to grow."
-      ],
-      "quote": [
-       "Few Republicans expressed concern about incurring his wrath.",
-       "NYT"
-      ],
-      "why": "A Congress willing to cross the White House raises policy risk on export controls, trade deals and regulatory appointments that clients have been planning around.",
-      "sources": "Reuters · NYT · WSJ",
-      "url": "https://www.reuters.com/legal/government/day-republican-defiance-exposes-limits-trumps-power-2026-12-17/",
-      "pills": [
-       "Update"
-      ],
-      "angles": [
-       [
-        "NYT",
-        "a G.O.P. rebellion as Republicans rediscover oversight in their final weeks"
-       ],
-       [
-        "Reuters",
-        "a day that exposed the limits of Trump's power"
-       ],
-       [
-        "DealBook",
-        "whatever the turf war, chip policy ultimately traces back to Trump"
-       ]
-      ]
-     },
-     {
-      "k": "g20-review",
-      "h": "The Miami G20: deals for India and Vietnam, no US–China truce, and climate dropped",
-      "s": "Trump's G20 produced bilateral trade deals but exposed US isolation on Russia, trade and climate.",
-      "facts": "Leaders met at Trump's Doral resort on 14–15 December. Trump announced preliminary deals with India and Vietnam, but the US–China trade truce was not extended, Canada, Mexico and Brazil moved to trade more without the US, and the final declaration did not mention climate change.",
-      "story": [
-       "The G20 summit at Donald Trump's Doral golf resort in Miami was the week's main diplomatic event, and it ended with more division than agreement. On day one Trump announced preliminary trade deals with India, which he valued at $500 billion, and Vietnam, which is set to scrap tariffs on US industrial goods and should keep its own US tariff near 18% rather than 35% next year.",
-       "The centrepiece was Trump's fourth meeting this year with Xi Jinping, but it did not extend the US–China trade truce, which expires next month. Rare earth prices outside China have soared, Beijing plans tighter export controls in January, and talks on AI have stalled. Trump said he could accept AI guardrails, including a power to pause models, but only if China did the same.",
-       "Elsewhere the summit exposed America's isolation. European leaders rounded on Vladimir Putin after his video address and criticised Trump for siding with Moscow on Ukraine and for his approach to Iran. Canada, Mexico and Brazil agreed to deepen trade among themselves, a pact without the US that Mexico's Claudia Sheinbaum linked to stalled talks with Washington. The Doral Declaration became the first G20 statement since 2008 not to mention climate change, and Brazil refused to sign it.",
-       "Britain hosts the next G20 and has promised to rebuild climate leadership, though Washington rebuffed Andy Burnham's plan for global AI rules. The truce deadline in January is the next test."
-      ],
-      "takeaways": [
-       "Trump announced preliminary trade deals with India and Vietnam.",
-       "The US–China trade truce was not extended and expires next month.",
-       "Canada, Mexico and Brazil agreed to deepen trade ties without the US.",
-       "The final declaration was the first since 2008 to omit climate change; Brazil did not sign.",
-       "Britain takes over the G20 next year."
-      ],
-      "quote": [
-       "The summit wrapped with a trade deal that did not involve the U.S.",
-       "NYT"
-      ],
-      "why": "Clients with China supply chains face a cliff-edge in January when the truce lapses, while regional trade blocs forming without the US create new routing options.",
-      "sources": "WSJ · Reuters · NYT",
-      "url": "https://www.reuters.com/world/china/g20-takeaways-boost-russia-warm-welcome-xi-little-progress-ai-2026-12-15/",
-      "pills": [
-       "Update"
-      ]
-     },
-     {
-      "k": "gulf-review",
-      "h": "The Iran war at sea: record ship attacks, yet Gulf oil keeps flowing",
-      "s": "Iran pushed its tanker strikes further, but Middle East exports recovered and markets now fear a 2027 glut.",
-      "facts": "Iran stretched its strikes towards Fujairah and the Gulf of Oman early in the week and hit at least seven ships in a single day on Wednesday, a wartime record. Brent rose above $87, yet Middle East crude exports are back to about 17 million barrels a day.",
-      "story": [
-       "Nearly ten months into the war, Iran escalated its campaign against shipping this week. Early on, Reuters reported Iranian strikes reaching the Gulf of Oman and waters near the UAE port of Fujairah, the outlets that have kept Gulf oil moving since February, and exports appeared to stall. The Wall Street Journal reconstructed twelve hours aboard the tanker Tara Gas, hit at night in Hormuz and again by three missiles the next morning after its crew stayed aboard; one seafarer died.",
-       "On Wednesday Iran struck at least seven merchant ships around Hormuz and the Gulf of Oman, the most in a day since the war began. Brent rose above $87 a barrel. Yet the bigger picture is resilience: total Middle East crude exports have recovered to roughly 17 million barrels a day, close to pre-war levels, and the IEA still expects a 2027 surplus, albeit a smaller one of 2.5 million barrels a day. The US Strategic Petroleum Reserve, meanwhile, is at its lowest since 1982.",
-       "Iran's own economy is under siege but has not collapsed. Reuters says the real squeeze may come next year as payments for past oil shipments dry up under the US naval blockade. In Washington, the incoming Democratic chair of the Senate Foreign Relations Committee, Chris Coons, says he will examine how Trump took the US to war.",
-       "Watch for whether attacks move further from Hormuz, for insurance costs, and for any sign that Iran's finances force a change of course."
-      ],
-      "takeaways": [
-       "Iran hit at least seven ships in one day, a wartime record.",
-       "Brent rose above $87 a barrel.",
-       "Middle East crude exports are back near 17 million barrels a day.",
-       "The IEA still sees a 2027 surplus of about 2.5 million barrels a day.",
-       "The US Senate's incoming foreign relations chair plans to probe the decision to go to war."
-      ],
-      "quote": [
-       "the most punishing sanctions in its history",
-       "Reuters"
-      ],
-      "why": "Energy and shipping clients face a market that prices both war risk and a 2027 glut, so scenario planning matters more than point forecasts.",
-      "sources": "Reuters · WSJ",
-      "url": "https://www.reuters.com/world/middle-east/irans-economy-is-under-siege-resisting-collapse-2026-12-18/",
-      "pills": [
-       "Update"
-      ]
-     }
-    ],
-    "quick": "Trump threatened to pull troops from South Korea unless Seoul pays more · US Marines will exercise at Guantanamo Bay to pressure Havana · The State Department moved to deport more than 4,400 Somali refugees · Burnham's plan to abolish the House of Lords drew rare comment from Buckingham Palace · Reuters reports Israel is funding and arming Palestinian militias in Gaza · Luigi Mangione was sentenced to 35 years on a federal stalking charge."
-   },
-   {
-    "id": "ai",
-    "name": "AI & tech",
-    "minutes": 4,
-    "items": [
-     {
-      "k": "nvidia-review",
-      "h": "Nvidia's scandal widens: more Huang revelations, a China halt and a 47-firm blacklist",
-      "s": "The chip-smuggling affair reached Congress, the board and Taiwan in a single week.",
-      "facts": "Jensen Huang admitted to more affairs with foreign nationals in a classified hearing, Nvidia halted some China chip sales, and New York's attorney general is probing the board. On Friday the US added 47 targets, including Megaspeed-linked firms, to its trade blacklist, and Taiwan said it would investigate the companies named.",
-      "story": [
-       "Nvidia's crisis kept widening. Early in the week Reuters reported that Alice Huang, the former Megaspeed executive US officials believe was a Chinese asset, stayed involved in a Megaspeed-linked firm for months after officially leaving. Nvidia then told Chinese customers it was suspending shipments of several AI chips that comply with US rules, and the New York Times reported that senior security officials had reassured the board before it brought Jensen Huang back.",
-       "Mid-week, the Wall Street Journal revealed that Huang told lawmakers in a classified hearing that he had more affairs with foreign nationals than he had disclosed, and that New York's attorney general is examining what the board knew. Think-tank research showed China's military still ordering Nvidia products. On Thursday Howard Lutnick told senators Alice Huang would be indicted soon, though the attorney general said he knew of no pending indictment.",
-       "By Friday Washington was acting: the Commerce Department added 47 targets to its trade blacklist, including companies tied to Megaspeed, and Taiwan's economy ministry said on Saturday it would visit and investigate the Taiwanese firms named. Nvidia's board wrote to Senator Cory Booker explaining why it reinstated Huang so quickly. The shares have roughly halved since 6 October, erasing nearly $2.8 trillion of value, and Micron fell 7.5% on Friday as memory demand worries spread.",
-       "Next: possible testimony from Nvidia's chairman and directors, a decision on any indictment, and whether tighter controls hit Nvidia's Asian sales."
-      ],
-      "takeaways": [
-       "Huang disclosed more affairs with foreign nationals in a classified hearing.",
-       "Nvidia suspended some China shipments of export-compliant chips.",
-       "The US blacklisted 47 targets, including Megaspeed-linked firms; Taiwan will investigate.",
-       "New York's attorney general is probing what Nvidia's board knew.",
-       "Nvidia shares have roughly halved since 6 October."
-      ],
-      "quote": [
-       "Smuggling to China is always happening",
-       "NYT DealBook"
-      ],
-      "why": "Export-control compliance is now a board-level risk for any company in the AI hardware chain, and due diligence on Asian intermediaries will tighten.",
-      "sources": "WSJ · Reuters · NYT",
-      "url": "https://www.reuters.com/world/asia-pacific/taiwan-investigate-companies-named-new-us-tech-blacklist-2026-12-19/",
-      "pills": [
-       "Update"
-      ]
-     },
-     {
-      "k": "ai-debt-review",
-      "h": "The AI debt bill comes due: chip-backed loans, CoreWeave's distress and Oracle's reprieve",
-      "s": "Investors spent the week asking who pays for the AI build-out, and how much risk lenders are carrying.",
-      "facts": "Chip-backed debt has reached $232 billion, nearly all issued this year. CoreWeave's bonds trade at distressed levels, Oracle beat forecasts but carries about $135 billion of debt, and some banks are resisting more credit for OpenAI ahead of a possible spring IPO.",
-      "story": [
-       "The financing of AI became the week's central tech-markets theme. On Monday, figures cited by DealBook put chip-backed debt at $232 billion, almost all of it raised in 2026, including $98 billion for processors leased to Anthropic. Because chips lose value quickly, lenders could be left under-collateralised in a downturn. The Wall Street Journal added that the AI boom is pushing up the interest rates it depends on: junk-rated AI borrowers pay a record premium, and the Fed counts AI demand among the drivers of sticky inflation.",
-       "Oracle offered brief relief on Tuesday, with revenue up 38% to $22.1 billion, cloud revenue up 80% and a promise that it is fully funded to 2030; the shares rose about 9%. But it has borrowed about $135 billion and burned $24.4 billion of free cash in the quarter. Later in the week Reuters reported that some banks are reluctant to extend OpenAI more credit as it eyes a spring listing.",
-       "The sharpest worry is CoreWeave, the largest neocloud, which supplies an estimated fifth of US AI computing power. The New York Times reports that its bonds trade at distressed levels, it pays about $850 million in interest a quarter and plans to spend up to $39 billion this year, three times expected revenue. Rival neoclouds Nebius and Iren are down more than 70% from their highs, Morgan Stanley thinks AI bond issuance may peak next year, and Micron's weak outlook on Thursday added to the gloom.",
-       "Watch CoreWeave's debt, OpenAI's IPO timetable and whether lenders keep accepting chips as collateral."
-      ],
-      "takeaways": [
-       "Chip-backed debt has reached $232 billion, almost all issued in 2026.",
-       "Oracle's revenue rose 38%, but it carries about $135 billion of debt.",
-       "CoreWeave pays about $850 million a quarter in interest and plans to spend triple its revenue.",
-       "Some banks are reluctant to lend OpenAI more ahead of a spring IPO.",
-       "Morgan Stanley expects AI bond issuance may peak in 2027."
-      ],
-      "quote": [
-       "credit investors think there’s a two-thirds chance that it will default",
-       "NYT"
-      ],
-      "why": "Clients relying on AI compute should stress-test supplier concentration: a neocloud failure would raise compute prices and delay projects.",
-      "sources": "WSJ · NYT · Reuters",
-      "url": "https://www.wsj.com/tech/ai/the-ai-spending-spree-is-biting-back-2198dbbd",
-      "pills": [
-       "Update"
-      ],
-      "angles": [
-       [
-        "NYT",
-        "CoreWeave as the weak link that could raise compute costs for everyone"
-       ],
-       [
-        "WSJ",
-        "the AI boom feeding the very rate rises that make it more expensive"
-       ]
-      ]
-     },
-     {
-      "k": "cyber-review",
-      "h": "Cyberattacks everywhere: outages, a Russian energy hack and CEOs on edge",
-      "s": "A wave of attacks and outages hit airlines, agencies and retailers, and executives are scrambling to prepare.",
-      "facts": "Britain accused Russia of a cyberattack on its energy sector, a Microsoft Azure outage grounded 287 IndiGo flights, Kirkland & Ellis and other firms disclosed breaches, and Australian retailers Kmart and Aldi reported attacks. The WSJ says corporate leaders are now keeping negotiators on retainer and printing key records.",
-      "story": [
-       "Cyber risk ran through the whole week. On Monday Britain said it was almost certain Russia had hit its energy sector with a cyberattack in June, its first direct accusation that Moscow had targeted the UK in its campaign against Ukraine's backers. The same day a Microsoft Azure outage, its second major one in four weeks, forced India's IndiGo to cancel 287 flights, and Meta's apps were disrupted; Microsoft said it did not look like a breach. Reuters reported a new wave of AI-assisted hacking of US space, energy and patent agencies.",
-       "The Economist said reported incidents rose again in November after a record October, and Andy Burnham warned about risks to the financial system. Kirkland & Ellis disclosed a data breach, joining several large law firms, and Australian retailers Kmart and Aldi reported attacks late in the week.",
-       "By Saturday the Wall Street Journal described CEOs as rattled. Attacks have emptied supermarket shelves, disrupted banking and held up unemployment payments. Some companies now keep cyber negotiators on retainer, others are printing essential records in case systems go down, and one law firm has raised its prices tenfold to manage demand. Microsoft is speeding up its move to post-quantum encryption after an NSA warning about AI threats, and JPMorgan is targeting July for its own switch.",
-       "Expect more disclosures, more board time on resilience and faster spending on encryption upgrades in 2027."
-      ],
-      "takeaways": [
-       "Britain says Russia almost certainly hacked its energy sector in June.",
-       "An Azure outage led IndiGo to cancel 287 flights.",
-       "Kirkland & Ellis disclosed a breach; Kmart and Aldi reported attacks.",
-       "Some companies keep cyber negotiators on retainer and print key records.",
-       "Microsoft and JPMorgan are accelerating post-quantum encryption."
-      ],
-      "quote": [
-       "The CEOs are spooked. And it’s not hard to see why.",
-       "WSJ"
-      ],
-      "why": "Cyber resilience has become an operational continuity issue, not an IT one, which opens work on recovery planning and supplier risk.",
-      "sources": "WSJ · Reuters · Economist",
-      "url": "https://www.wsj.com/tech/cybersecurity/cyberattacks-are-suddenly-everywhereand-ceos-are-freaking-out-7e3dd131",
-      "pills": [
-       "Update"
-      ]
-     }
-    ],
-    "quick": "Anthropic, OpenAI and Meta said a Russian software firm misused their models to recruit fighters · Google agreed to pay $1 billion over AI for children, and the EU fined TikTok $2 billion · Reuters finds junior white-collar hiring slowing worldwide, with AI a likely cause · A new OpenAI model went viral for reconstructing shredded documents."
-   },
-   {
-    "id": "consulting",
-    "name": "Consulting",
-    "minutes": 1,
-    "items": [
-     {
-      "k": "consulting-org-week",
-      "h": "The consultancies' year-end message: AI pays only if you redesign the organisation",
-      "s": "McKinsey, Bain and BCG all argued this week that tools alone won't deliver, and that structure and decisions must change.",
-      "facts": "Bain urged a few big, fully funded AI bets and a company-wide 'refactor'; McKinsey published pieces on reverse forecasting, agentic merchandising and AI-led marketing; BCG wrote on agentic organisations and the memory chip shortage. Arcadis's CEO explained how she fended off WSP.",
-      "story": [
-       "The big consultancies closed the year on one theme: AI experimentation is ending and organisational redesign is the hard part. Bain opened the week arguing that software companies should treat AI as a company-wide refactor, split into a growth engine and an operating engine, and track token and cloud costs per outcome. Its transformation newsletter quoted IBM's Arvind Krishna urging a handful of well-funded bets over dozens of pilots.",
-       "McKinsey pushed the same idea into functions. It suggested forecasting backwards, starting from a pricing or production decision and letting AI model the financial impact in real time, and warned that popular language models still make errors with financial figures. In retail, it said agentic tools should start with reporting before moving to automation. On Friday its marketing practice argued that CMOs can make agentic AI a growth engine, but only by changing how the function is organised.",
-       "BCG's weekly recap made a similar case for building agentic organisations, alongside pieces on the AI-driven memory chip shortage, post-quantum cryptography and how AI is reshaping shopping, where four in ten shoppers would let AI complete a purchase. Earlier in the week BCG and the WEF said disruption is strengthening the business case for sustainability. In industry news, Arcadis's chief executive explained how she resisted two takeover approaches from WSP Global in her first months."
-      ],
-      "takeaways": [
-       "Bain: treat AI as a company-wide refactor and fund a few big bets.",
-       "McKinsey: forecast backwards from decisions and redesign marketing around agentic AI.",
-       "BCG: plan agentic organisations and prepare for memory shortages and post-quantum risks.",
-       "BCG: four in ten AI-assisted shoppers would let AI make the purchase.",
-       "Arcadis fended off WSP's takeover approaches and stays independent."
-      ],
-      "quote": [
-       "success requires redesigning the organization, not just adopting the tools",
-       "McKinsey"
-      ],
-      "why": "The firms are converging on operating-model redesign as the 2027 AI pitch, so expect proposals framed around decisions and structure, not tools.",
-      "sources": "McKinsey · Bain · BCG · WSJ",
-      "url": "https://www.mckinsey.com/featured-insights",
-      "pills": [
-       "Insight",
-       "Weekly"
-      ]
-     }
-    ],
-    "quick": "Deloitte's AI leader co-authors a new book arguing firms should treat work as decisions AI can take on, not tasks to speed up (DealBook)."
-   },
-   {
-    "id": "business",
-    "name": "Business debrief",
-    "minutes": 2,
-    "items": [
-     {
-      "k": "rates-markets-week",
-      "h": "Rate fears swamp markets: the Dow turns negative for 2026 and the BoE surprises",
-      "s": "Hot inflation data and hawkish central banks pushed US stocks into the red for the year.",
-      "facts": "The Dow erased its 2026 gains mid-week and the Nasdaq followed after hot producer prices lifted January Fed hike odds to about 83%. The Bank of England unexpectedly held rates while the ECB and Bank of Japan were expected to tighten, and US bank stocks had their longest losing run in at least two decades.",
-      "story": [
-       "Markets spent the week bracing for higher rates. The Wall Street Journal noted value stocks beating growth by the widest margin since 2000 as investors fled the AI trade. On Tuesday the Dow erased its 2026 gains, and after a hotter-than-expected producer price report on Wednesday it fell 785 points, leaving both it and the Nasdaq down for the year. Traders now put about 83% odds on a quarter-point Fed hike in January, and Wall Street brokerages expect more increases in 2027. Bitcoin slid to around $45,000 and the 10-year Treasury yield reached 4.87%.",
-       "Outside the US, the Bank of England wrong-footed investors on Thursday by holding rates, while the ECB and Bank of Japan were expected to follow the Fed upwards, with euro-zone inflation at 3.7%. El Niño's food-price shock has pushed central banks in India and Colombia to raise rates too.",
-       "Strategists are trimming 2027 targets: J.P. Morgan and Jefferies cut their S&P 500 forecasts, while analysts' earnings expectations remain unusually high. US bank stocks suffered their longest losing streak in at least 20 years, and Micron's weak guidance added to Friday's pressure. On the brighter side, the Congressional Budget Office expects US growth to stay at or above 2% through 2029, powered by consumers and AI investment.",
-       "Next: the January Fed meeting, the Bank of England's February decision and the US–China truce deadline."
-      ],
-      "takeaways": [
-       "The Dow and Nasdaq turned negative for 2026 after a hot PPI report.",
-       "Markets price about an 83% chance of a January Fed hike.",
-       "The Bank of England held rates unexpectedly; the ECB and BoJ were expected to hike.",
-       "US bank stocks had their longest losing streak in at least two decades.",
-       "The CBO expects US growth of 2% or more through 2029."
-      ],
-      "quote": [
-       "Stock prices have bounced wildly lately.",
-       "WSJ"
-      ],
-      "why": "Higher-for-longer rates hit leveraged and growth-dependent clients hardest; refinancing and cost programmes move up the 2027 agenda.",
-      "sources": "WSJ · Reuters · NYT",
-      "url": "https://www.reuters.com/business/finance/wall-st-brokerages-expect-fed-raise-rates-2027-inflation-persists-2026-12-16/",
-      "pills": [
-       "Update"
-      ]
-     }
-    ],
-    "quick": "AstraZeneca agreed to buy Rhythm for up to $11.2 billion · Imperial Brands rejected an approach from Altria and Japan Tobacco · GM will make Tomahawk missile parts for RTX · The FDA approved Novo Nordisk's amylin-based obesity drug · The Senate sent Trump a $1.4 trillion farm bill."
-   },
-   {
-    "id": "law",
-    "name": "Law & legal industry",
-    "minutes": 2,
-    "items": [
-     {
-      "k": "biglaw-review",
-      "h": "Big Law's week: Weil's diaspora, $1,000-an-hour juniors and breaches",
-      "s": "Weil's partners kept landing at rivals as junior billing rates soared and law firms faced a wave of cyber breaches.",
-      "facts": "Gibson Dunn is clearing a whole New York floor for 13 Weil partners and their associates, and Cleary's Weil hires reached 10 partners. Junior rates at the top 25 US firms rose 25% to an average of $1,104 an hour. Kirkland, MoFo and others disclosed breaches, while Wachtell rolled out Legora firmwide.",
-      "story": [
-       "The collapse of Weil Gotshal & Manges continued to shape the market. The Lawyer reported on Thursday that Gibson Dunn is preparing an entire floor of its New York office for the 13 partners and associates joining from Weil in January, while Cleary hired three more partners and a counsel in London and Hong Kong, taking its Weil partner tally to 10 since November. Earlier in the week, Hogan Lovells' planned tie-up with Cahill was set to make it a top-ten New York firm, and Clifford Chance hired a funds team from DLA Piper in Paris.",
-       "Pricing made headlines too. Wolters Kluwer data showed billing rates for lawyers with under three years' experience at the 25 highest-grossing US firms jumped 25% this year to an average of $1,104 an hour, faster than any other level, even as AI undermines the case for billing junior time.",
-       "AI adoption kept moving: Wachtell rolled out Legora across the firm, NatWest signed up, and Anthropic said it uses AI-native firm Crosby for contract review. Funding for AI-native law firms has more than tripled in two years to £307m. Security was the weak spot: Kirkland & Ellis disclosed a data breach, as did Morrison Foerster, Blank Rome and Nelson Mullins, and legal AI platform Mike was hacked.",
-       "Weil's remaining teams, January lateral moves and clients' response to soaring junior rates are the stories to watch."
-      ],
-      "takeaways": [
-       "Gibson Dunn is preparing a full New York floor for 13 Weil partners.",
-       "Cleary has hired 10 Weil partners since November.",
-       "Junior rates at top US firms rose 25% to an average of $1,104 an hour.",
-       "Wachtell rolled out Legora firmwide; AI-native firm funding hit £307m.",
-       "Kirkland, MoFo, Blank Rome and Nelson Mullins disclosed breaches."
-      ],
-      "quote": [
-       "readying an entire floor of its New York office",
-       "The Lawyer"
-      ],
-      "why": "Rising junior rates alongside AI adoption strengthen the hand of in-house teams pushing for fixed fees and AI-enabled pricing.",
-      "sources": "The Lawyer · Reuters",
-      "url": "https://duckduckgo.com/?q=site%3Athelawyer.com+Big+Law%27s+week%3A+Weil%27s+diaspora%2C+%241%2C000-an-hour+juniors+and+breaches",
-      "pills": [
-       "Update"
-      ]
-     }
-    ],
-    "quick": "Dentons and Hill Dickinson advised on the Poundland rescue · Quinn Emanuel promoted 15 partners · An ex-Proskauer partner is suing for $100 million over his exit."
-   },
-   {
-    "id": "climate",
-    "name": "Climate & energy",
-    "minutes": 1,
-    "items": [
-     {
-      "k": "elnino-review",
-      "h": "The record El Niño hits the economy, as the world stays above 2C",
-      "s": "The strongest El Niño on record is raising food prices, hurting retailers and pushing up rates, and it hasn't peaked.",
-      "facts": "Global temperatures stayed more than 2C above pre-industrial levels for about two weeks. DealBook says El Niño could cause $10 trillion of losses, Peru cancelled its anchovy season, and US forecasters expect a strong-to-very-strong event through March. The G20 declaration dropped climate entirely.",
-      "story": [
-       "Climate news this week was dominated by El Niño, now the strongest on record. Global average temperatures have stayed more than 2C above pre-industrial levels for nearly two weeks, and US forecasters expect a strong-to-very-strong event from January to March before it weakens in spring. Britain's Met Office says 2027 is very likely to be the hottest year on record.",
-       "Saturday's DealBook traced the economic fallout. Warm weather has hurt winter clothing sales at retailers including Gap, Burlington and Ross. Peru cancelled its anchovy season, sending fish-meal prices up as much as 40% and hitting farmed-salmon producers. Floods have cut tropical fruit exports, with mango shipments expected to fall 64% year on year, and India and Colombia have raised interest rates in response to rising costs. Dartmouth researchers estimate losses of up to $10 trillion, including $1.8 trillion in the US, and an ECB study suggests food commodity prices could rise by up to 9% around this time next year.",
-       "Policy moved the other way. The G20's Doral Declaration became the first since 2008 not to mention climate change, the EPA loosened pollution limits on trucks, and Reuters' year-end wrap highlighted COP31 ending without a deal. A Reuters investigation found Americans largely spared the worst heat thanks to geography and air conditioning.",
-       "Watch food prices in 2027 and whether Britain's G20 presidency revives climate diplomacy."
-      ],
-      "takeaways": [
-       "Global temperatures stayed above 2C for nearly two weeks.",
-       "El Niño losses could reach $10 trillion, including $1.8 trillion in the US.",
-       "Peru cancelled its anchovy season; mango shipments are set to fall 64%.",
-       "Food commodity prices could rise up to 9%, peaking around late 2027.",
-       "The G20 statement omitted climate for the first time since 2008."
-      ],
-      "quote": [
-       "This El Niño is not even close to finished.",
-       "NYT DealBook"
-      ],
-      "why": "Weather is now a material earnings driver for retail, food and insurance clients, so climate scenarios belong in 2027 budgets.",
-      "sources": "NYT · Reuters · WSJ",
-      "url": "https://www.reuters.com/business/environment/us-forecaster-says-strong-to-very-strong-el-nino-likely-through-jan-march-2026-12-10/",
-      "pills": [
-       "Update"
-      ]
-     }
-    ],
-    "quick": "BP agreed to sell its North Sea business to Serica for up to $3.6 billion · The EPA weakened pollution limits on trucks."
-   }
-  ],
-  "save": {
-   "title": "Young people fear AI is taking their jobs. Mounting evidence suggests they're right (Reuters)",
-   "url": "https://www.reuters.com/business/world-at-work/young-people-fear-ai-is-taking-their-jobs-mounting-evidence-suggests-theyre-2026-12-19/",
-   "why": "A Sunday read on slowing junior white-collar hiring worldwide, directly relevant to graduate pipelines in consulting and law."
-  },
-  "held": "Economist country of the year 2026 · This little-known company is propping up the AI boom (NYT, on CoreWeave) · Inside the Palestinian militias working for Israel (Reuters special report) · Colossal Biosciences investigation (NYT) · The Lehman veterans behind Marex (WSJ)",
-  "feeds": "Week read: the daily editions of 14–18 Dec, plus Friday's and Saturday's issues of Reuters (Daily Briefing, Weekend Briefing, Technology Roundup ×2, Sustainable Switch final issue), NYT (Today's Headlines, DealBook ×2), WSJ (What's News, 10-Point), The Lawyer (News Daily, breaking news), McKinsey (marketing practice) and BCG Weekly Recap, plus the Economist This Week. Filed after headers only: Reuters Global Investor, One Essential Read and Daily Docket, NYT The Morning ×2 and Climate Forward, WSJ 10-Point (18 Dec), CEO Brief and Markets A.M., Economist Today ×2, The Lawyer (second breaking alert, weekly briefings digest), McKinsey Classics. Skipped: the WSJ Investing Challenge. Inbox: clear, no new newsletter senders."
  }
 ]
