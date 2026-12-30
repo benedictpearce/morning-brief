@@ -1,5 +1,353 @@
 [
  {
+  "id": "2026-12-30",
+  "date": "2026-12-30",
+  "kind": "daily",
+  "minutes": 17,
+  "note": "A holiday-week edition: no law or consulting-news sources arrived, so Bain's year-end picks carry Consulting and there is no Law section today.",
+  "inbox": 0,
+  "updated": "06:05",
+  "glance": [
+   [
+    "Cuba:",
+    "Democrats rewrite their first-week agenda around a war-powers vote as experts doubt the drone threat.",
+    "cuba-war-powers"
+   ],
+   [
+    "Google:",
+    "hackers stole code from two Gemini models, one of the first known AI model thefts.",
+    "gemini-code-theft"
+   ],
+   [
+    "Gulf shipping:",
+    "at least seven sailors killed this month, the worst since March, as Iran targets tankers.",
+    "gulf-sailors-killed"
+   ],
+   [
+    "Stocks 2027:",
+    "Wall Street's forecasts range from 7,800 to 9,000 on the S&P 500, with the Fed the wild card.",
+    "stocks-2027-outlook"
+   ],
+   [
+    "Pollution:",
+    "the NYT finds Trump-era waivers and lighter enforcement are leaving air and water dirtier.",
+    "epa-dirtier-air"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "world",
+    "name": "World & geopolitics",
+    "minutes": 6,
+    "items": [
+     {
+      "k": "cuba-war-powers",
+      "h": "Democrats tear up their Congress plans to focus on curbing Trump after the Cuba strike",
+      "s": "A war-powers vote now leads the new Congress's agenda as experts question the drone threat Trump cited.",
+      "facts": "A new Congress is sworn in on Sunday with Democrats in control. Schumer and Jeffries have promised a war-powers vote, and some Republicans want the administration's legal basis. Experts say the drones in Trump's photos were mostly short- to medium-range reconnaissance systems.",
+      "story": [
+       "The US strike on Havana has reshaped the opening of the new Congress. Democrats had planned to start by reversing Medicaid cuts, repealing tariffs and ending the Iran war; the WSJ reports they are now focused on limiting Trump's ability to order more strikes. Incoming Senate Majority Leader Chuck Schumer and prospective House speaker Hakeem Jeffries have promised a war-powers vote, Rep. Ro Khanna has called for a new impeachment process, and Republican Senators Todd Young and Jerry Moran have asked the administration to set out its legal basis.",
+       "The evidence is the weak point. The NYT verified Trump's photos of sea and air drones in warehouses near Havana, but independent analysts and former Pentagon officials doubted they could reach the US mainland with any meaningful payload; if anything was at risk, they said, it was the base at Guantánamo Bay. Trump conceded there was no statement that Cuba would attack, saying only that something would have happened at some point. Cuba's president denied acquiring offensive weapons.",
+       "Other threads are emerging. Reuters reports an analytics firm found scores of newly created Polymarket accounts placed well-timed bets before the strikes. The FAA extended its ban on US commercial flights through Cuban airspace, and the strikes caused no known deaths. Trump said he did not expect more attacks but would not rule them out, and said the US was not done.",
+       "What next: the war-powers vote early in January, the 1 January revolution anniversary, and whether the administration produces more evidence."
+      ],
+      "takeaways": [
+       "Democrats' first-week agenda has shifted from Medicaid and tariffs to a war-powers resolution.",
+       "Experts say the drones shown were mostly reconnaissance systems unlikely to reach the US mainland.",
+       "Some Republican senators are also asking for the legal justification.",
+       "Polymarket bets placed before the strikes are drawing scrutiny.",
+       "Trump has not ruled out further strikes."
+      ],
+      "quote": [
+       "has not acquired or developed offensive weaponry to attack U.S. territory",
+       "NYT (quoting Cuba's president)"
+      ],
+      "why": "Airlines, cruise operators and insurers with Caribbean exposure face a longer period of airspace bans and political risk; a war-powers fight also signals a Congress ready to constrain executive action early in 2027.",
+      "angles": [
+       [
+        "WSJ",
+        "Frames it as a political story: Democrats forced to rebuild their congressional agenda."
+       ],
+       [
+        "NYT",
+        "Focuses on the evidence, testing Trump's photos against expert views on drone range."
+       ],
+       [
+        "Reuters",
+        "Adds the legal questions and suspicious prediction-market bets."
+       ]
+      ],
+      "sources": "WSJ · NYT · Reuters",
+      "url": "https://www.reuters.com/legal/government/trump-faces-mounting-questions-over-cuba-strikes-us-weighs-next-steps-2026-12-29/",
+      "pills": [
+       "Update"
+      ]
+     },
+     {
+      "k": "gulf-sailors-killed",
+      "h": "December is the deadliest month for Gulf seafarers since March as Iran steps up ship attacks",
+      "s": "At least seven sailors have died around the Gulf this month, though oil flows are edging back up.",
+      "facts": "At least seven sailors have been killed in and around the Persian Gulf in December, the most since March. Iran is attacking ships to stop oil leaving the Gulf. One Chinese crewing agency is offering up to $25,000 for a single round trip through the Strait of Hormuz.",
+      "story": [
+       "The WSJ reports at least seven sailors have been killed in and around the Persian Gulf this month, the highest toll since March, as Iran intensifies attacks on shipping to choke off oil exports. So far the campaign has not worked: oil flows have recently ticked up towards pre-war levels.",
+       "The pressure is on people and insurance rather than volumes. Shipowners are paying large bonuses to crew ships into the war zone, with one Chinese crewing agency offering as much as $25,000 for a single round trip through Hormuz. The newsletter did not give figures for insurance premiums or name the ships hit."
+      ],
+      "takeaways": [
+       "At least seven seafarers killed this month, the most since March.",
+       "Oil flows are nonetheless moving back towards pre-war levels.",
+       "Crew bonuses of up to $25,000 per Hormuz round trip show the rising cost of keeping ships moving."
+      ],
+      "quote": [
+       "testing the willingness of shipowners, crews and insurers to keep sailing",
+       "WSJ"
+      ],
+      "why": "Shipping, marine-insurance and energy-trading clients should model higher crew and war-risk costs into Gulf routes even as volumes recover.",
+      "sources": "WSJ",
+      "url": "https://www.wsj.com/world/middle-east/seafarers-suffer-deadliest-month-since-march-as-iran-steps-up-strikes-78f5e04b",
+      "pills": []
+     },
+     {
+      "k": "venezuela-spoils",
+      "h": "A year after Maduro, Trump-connected insiders hold sway over Venezuela's oil, Reuters finds",
+      "s": "A Reuters special report says officials, lobbyists and investors close to Trump control oil fields and contracts.",
+      "facts": "Nearly a year after US forces ousted Nicolas Maduro, Reuters reports a group of Trump-connected officials, lobbyists and investors holds sway over Venezuela's oil fields and contracts. Washington has kept Maduro's security apparatus in place. Ordinary Venezuelans have not seen the promised windfall.",
+      "story": [
+       "A Reuters special report finds that, nearly a year after US forces removed Nicolas Maduro, a circle of Trump-connected officials, lobbyists and investors has come to dominate Venezuela's oil fields and contracts. A companion piece says the US has kept Maduro's security forces, which UN investigators accused of crimes against humanity, 'muzzled' but in place.",
+       "The newsletters carried only summaries, so the names, contract values and companies involved were not reported in them. The report lands as the same 'regime change' model is being discussed for Cuba."
+      ],
+      "takeaways": [
+       "Reuters says Trump-linked insiders now hold sway over Venezuelan oil contracts.",
+       "Maduro's security apparatus remains in place under US oversight.",
+       "Ordinary Venezuelans have yet to see the promised economic gains."
+      ],
+      "quote": [
+       "ordinary Venezuelans are still waiting for the promised windfall",
+       "Reuters"
+      ],
+      "why": "Oil majors and traders weighing Venezuelan assets face political-connection and reputational risk in how contracts are being allocated, which a Democratic Congress may investigate.",
+      "sources": "Reuters",
+      "url": "https://www.reuters.com/investigations/inside-trumps-circles-scramble-spoils-venezuela-2026-12-29/",
+      "pills": []
+     },
+     {
+      "k": "ukraine-soldier-first",
+      "h": "Ukraine cuts combat losses by a quarter with a 'soldier-first', drone-heavy approach",
+      "s": "Units such as the Azov Brigade use drones for rescues and supply runs to protect scarce troops.",
+      "facts": "Ukraine faces a 20-mile-wide drone kill zone on the front. Commanders, led by the Azov Brigade, use drones instead of soldiers wherever possible. Ukraine's top military officer says combat losses fell by a quarter in the past four months.",
+      "story": [
+       "The WSJ reports Ukraine has made protecting individual soldiers its top priority in a front line dominated by a 20-mile-wide drone kill zone. The Azov Brigade uses drones for rescues and supply runs, and even two-man missions get an officer watching overhead by drone to warn of danger and call in support.",
+       "According to Ukraine's top military officer, combat losses fell by a quarter over the past four months, and the approach is helping stall Russia's advance. The newsletter did not give absolute casualty figures."
+      ],
+      "takeaways": [
+       "Ukraine reports combat losses down 25% in four months.",
+       "Drones now handle many rescue and supply tasks once done by soldiers.",
+       "Preserving manpower has become the central doctrine for leading brigades."
+      ],
+      "quote": [
+       "the preparation and preservation of individual soldiers its priority",
+       "WSJ"
+      ],
+      "why": "Defence suppliers and European procurement teams should note demand shifting to drones for logistics and casualty evacuation, not just strike.",
+      "sources": "WSJ",
+      "url": "https://www.wsj.com/world/europe/how-ukrainian-commanders-adapted-to-the-uncontrolled-chaos-of-robot-warfare-b907a245",
+      "pills": []
+     }
+    ],
+    "quick": "Iran says there are 'misunderstandings' with Baghdad as Iraq presses Iran-allied groups to disarm (Reuters) · Sheikh Hasina's failed return strains India–Bangladesh ties (Reuters) · Finland buys an anti-drone radar system from Dutch firm Robin Radar after airspace incursions (Reuters) · A NYT investigation finds Hezbollah used the wreckage of Assad's regime to rebuild (NYT) · NYT reconstructs a US missile strike on a school in Minab, Iran, early in the war (NYT) · The UN will lack a permanent secretary general once Guterres leaves (NYT) · Gangs and hostile states are recruiting teenagers for crime and sabotage through online 'gig' platforms (WSJ)"
+   },
+   {
+    "id": "ai",
+    "name": "AI & tech",
+    "minutes": 3,
+    "items": [
+     {
+      "k": "gemini-code-theft",
+      "h": "Hackers stole code from two Google Gemini models in a rare AI model theft",
+      "s": "Google says attackers used an employee credential to take code from Gemini 4 Hydrogen and Gemini 4 Carbon.",
+      "facts": "Google said a hacker stole copies of code from two widely available AI models, Gemini 4 Hydrogen and Gemini 4 Carbon. The attackers exploited a vulnerability involving an employee credential. The FBI is helping identify them.",
+      "story": [
+       "Google said on Tuesday that attackers stole copies of code from two of its publicly available AI models, Gemini 4 Hydrogen and Gemini 4 Carbon, in a breach last week. Reuters describes it as one of the first disclosed thefts of AI technology from a major Silicon Valley company; the Reuters headline links it to a testing environment.",
+       "The WSJ says the attackers exploited a vulnerability involving an employee credential and that the FBI is helping Google identify them. Google declined to say exactly what the hackers could access. The breach follows a wave of AI-powered cyberattacks this autumn and shows AI labs themselves are targets.",
+       "Neither newsletter said whether model weights were taken or who the suspected attackers are."
+      ],
+      "takeaways": [
+       "Code from two public Gemini models was stolen via a compromised employee credential.",
+       "The FBI is involved; Google has not detailed the scope.",
+       "It is among the first publicly known model thefts from a leading tech firm."
+      ],
+      "quote": [
+       "one of the first disclosed thefts of AI technology",
+       "Reuters"
+      ],
+      "why": "Companies building on or fine-tuning frontier models should review vendor security terms and their own credential controls; model IP is now a live target for theft.",
+      "sources": "Reuters · WSJ",
+      "url": "https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/",
+      "pills": []
+     },
+     {
+      "k": "ai-ceos-testify",
+      "h": "Musk, Zuckerberg, Altman, Amodei and Pichai agree to testify to Congress on AI risks",
+      "s": "A House hearing is set for 9 February; Sanders wants separate Senate hearings in January.",
+      "facts": "The five AI leaders will appear before the House Energy and Commerce Committee on Feb. 9. Sen. Bernie Sanders has invited them and Microsoft's Satya Nadella to Senate hearings he hopes to hold in January. He says he is ready to subpoena anyone who declines.",
+      "story": [
+       "The WSJ reports that Elon Musk, Mark Zuckerberg, Sam Altman, Dario Amodei and Sundar Pichai have agreed to testify before the House Energy and Commerce Committee on 9 February about the risks of AI. Separately, Sen. Bernie Sanders has invited the same five plus Microsoft's Satya Nadella to Senate hearings he aims to hold in January.",
+       "It is an early sign of the tougher AI oversight Wall Street expects from the Democratic Congress, which DealBook also flags as a risk for tech stocks early in 2027."
+      ],
+      "takeaways": [
+       "House hearing with five AI chiefs is set for 9 February.",
+       "Sanders threatens subpoenas for January Senate hearings.",
+       "AI regulation is moving up the agenda of the new Congress."
+      ],
+      "quote": [
+       "prepared to subpoena executives who decline to appear voluntarily",
+       "WSJ"
+      ],
+      "why": "Public-affairs and risk teams at AI-adopting firms should prepare for hearings to set the terms of 2027 AI rules on safety, jobs and data centres.",
+      "sources": "WSJ · NYT",
+      "url": "https://www.wsj.com/tech/ai/democrats-turn-up-heat-on-ais-top-executives-48853c90",
+      "pills": []
+     }
+    ],
+    "quick": "Ohio State bets on an 'AI-first' education, training faculty and weaving AI into every course (WSJ) · North Korea stole virtual assets worth $6.9 billion in 2026, Seoul says (Reuters) · Three Dutch banks limit services over cyber threats (Reuters) · Ant Group-founded AI firm Robbyant raises $840 million (Reuters) · Court documents show former OpenAI and Anthropic researchers describing efforts to lower safety standards (Reuters, headline only) · A cyberattack on Nature's publisher disrupts research (NYT) · US expands its Tesla door-handle probe to 3.7 million vehicles (Reuters)"
+   },
+   {
+    "id": "consulting",
+    "name": "Consulting",
+    "minutes": 2,
+    "items": [
+     {
+      "k": "best-of-bain-2026",
+      "h": "Bain's year in review: AI's $4.7 trillion profit shift, and what consumers want",
+      "s": "Bain's top AI and consumer insights of 2026, from proprietary intelligence to GLP-1 spending.",
+      "facts": "Bain's year-end roundup picks five AI insights and five consumer insights. It estimates $4.7 trillion in profits will shift because of AI, and that AI infrastructure needs an estimated $6 trillion. Human-centric AI adopters deliver more than twice the total shareholder returns.",
+      "story": [
+       "Rather than a top-ten list, Bain published two top-fives. On AI, the standouts were its estimate that $4.7 trillion in profits will shift, with the impact depending on which of four clusters a company falls into; the argument that real differentiation comes from 'proprietary intelligence' (a firm's own data, encoded workflows and learning systems) since everyone has the same tools; and survey evidence that workflow redesign separates AI leaders from the rest.",
+       "Bain also argues companies taking a people-first approach to AI deliver more than two times total shareholder returns, and that productivity gains alone cannot justify the estimated $6 trillion AI build-out; new markets and breakthrough applications are needed.",
+       "On consumers: NatWest's shift from upselling to helpful personalisation, GLP-1 drugs already reducing spending, and 113 fast-growing insurgent consumer brands that hold under 2% of share but 36% of growth."
+      ],
+      "takeaways": [
+       "Bain estimates $4.7 trillion of profits will shift due to AI.",
+       "Proprietary data and workflows, not tools, are its recipe for advantage.",
+       "People-first AI adopters deliver more than 2x shareholder returns, per Bain.",
+       "113 insurgent brands account for 36% of consumer-goods growth."
+      ],
+      "quote": [
+       "There was AI, and then there was everything else.",
+       "Bain"
+      ],
+      "why": "Useful framing for CEO-agenda pitches in January: profit-pool shift by cluster plus workflow redesign is the case for moving clients beyond AI pilots.",
+      "sources": "Bain",
+      "url": "https://duckduckgo.com/?q=site%3Abain.com+Best+of+Bain+2026",
+      "pills": [
+       "Insight"
+      ]
+     }
+    ],
+    "quick": ""
+   },
+   {
+    "id": "business",
+    "name": "Business debrief",
+    "minutes": 3,
+    "items": [
+     {
+      "k": "stocks-2027-outlook",
+      "h": "How high can stocks go in 2027? Wall Street is split, and the Fed is the wild card",
+      "s": "Forecasts for the S&P 500 range from 7,800 to about 9,000 as rate rises and AI regulation loom.",
+      "facts": "Analysts polled by FactSet forecast the S&P 500 ending 2027 at 9,006.76, a 21.4% gain from 7,418.97. Bank of America's base case is 7,800 and Citi's 8,300. Traders expect two more Fed rate rises by March.",
+      "story": [
+       "DealBook's 2027 outlook finds investors ambivalent. The S&P 500 is up roughly 8% this year but has fallen 5.1% since its 6 October record, buffeted by the Middle East war, the Nvidia smuggling scandal and sticky inflation. Alphabet, Microsoft and Nvidia are on track to finish the year down.",
+       "The aggregate analyst forecast tallied by FactSet is 9,006.76 for end-2027, a 21.4% rise. The bull case needs 2-2.5% growth, cooler inflation helped by cheaper oil, continued AI spending and resilient consumers; Goldman Sachs and Morgan Stanley still favour the hyperscalers. Bank of America is among the gloomiest, with a 7,800 base case and 8,500 bull case, and Citi sees 8,300.",
+       "The risks are rates and politics. Core PCE inflation is still above target and traders expect two more Fed hikes by March; the 10-year Treasury yield is at 5.10%, up 1.15 points since the Iran war began. Citi warns that more hikes could derail the AI build-out and hurt housing and jobs. A Democratic Congress is expected to push tougher AI rules, and the chip-export bill could squeeze chipmakers' profits.",
+       "Watch January earnings season and the first moves on AI oversight."
+      ],
+      "takeaways": [
+       "FactSet consensus implies a 21.4% S&P 500 gain in 2027; BofA and Citi are far more cautious.",
+       "Two more Fed hikes are priced in by March, with the 10-year yield at 5.10%.",
+       "Tougher AI regulation is a new risk for tech and chip earnings.",
+       "2026's bullish forecasts missed badly."
+      ],
+      "quote": [
+       "we all did these one-eighties on everything",
+       "NYT (BofA's Savita Subramanian)"
+      ],
+      "why": "CFOs planning 2027 financing should assume higher-for-longer borrowing costs; clients with AI-capex plans face both rate and regulatory sensitivity.",
+      "sources": "NYT (DealBook) · Reuters",
+      "url": "https://duckduckgo.com/?q=site%3Anytimes.com+it+would+go+far+higher",
+      "pills": []
+     },
+     {
+      "k": "gold-worst-year",
+      "h": "Gold heads for its worst year in more than a decade, down about 17%",
+      "s": "After topping $5,500 an ounce in January, gold fell more than 30% from its peak.",
+      "facts": "Gold is down roughly 17% in 2026. It surged past a record $5,500 an ounce in late January, then fell more than 30% from its intraday peak. It often moved with the stock market rather than as a safe haven.",
+      "story": [
+       "Gold is down about 17% this year and on course for its worst year in more than a decade, the WSJ reports. It hit a record above $5,500 an ounce in late January before falling more than 30% from that intraday high.",
+       "The oddity is behaviour, not just price: for much of the year gold tracked the stock market instead of acting as a hedge. The newsletter did not give an end-of-year price or a cause."
+      ],
+      "takeaways": [
+       "Gold is down about 17% in 2026.",
+       "It fell more than 30% from a January record above $5,500.",
+       "It often traded like a risk asset rather than a haven."
+      ],
+      "quote": [
+       "gold has often matched the ebb and flow of the stock market",
+       "WSJ"
+      ],
+      "why": "Treasury and pension teams using gold as a portfolio hedge should revisit that assumption given its 2026 correlation with equities.",
+      "sources": "WSJ",
+      "url": "https://www.wsj.com/finance/commodities-futures/in-a-weird-2026-gold-often-traded-more-like-a-stock-than-a-safe-haven-34a7342f",
+      "pills": [
+       "Update"
+      ]
+     }
+    ],
+    "quick": "Starbucks' US food business now brings in about $6 billion a year, and the chain is chasing afternoon sales (WSJ) · A new breed of firms buying strong brands to transform with AI is encroaching on private equity (WSJ) · Wall Street's fight for capital is set to get more intense in 2027 (WSJ) · A Florida firm is poised to bet $2 billion on a US mall comeback (WSJ) · The AI trade faces a tougher test as investors look beyond tech (Reuters) · TikTok was told to send its $300 million settlement to the Commerce Department, documents show (NYT) · Bill Gates has given at least $10 billion to a new nonprofit that can lobby and fund super PACs (NYT)"
+   },
+   {
+    "id": "climate",
+    "name": "Climate & energy",
+    "minutes": 2,
+    "items": [
+     {
+      "k": "epa-dirtier-air",
+      "h": "A year of rollbacks: the NYT finds dirtier air and water under Trump's EPA",
+      "s": "Waivers, data-centre power plants and weaker enforcement are raising pollution, a NYT series concludes.",
+      "facts": "The NYT's 'Dirtier Air, Dirtier Water' series found facilities emitting carcinogens and far fewer pollution cases from the Justice Department. More than three million people live within three miles of a plant granted a two-year exemption. Old jet engines are being turned into generators for data centres.",
+      "story": [
+       "The NYT climate desk spent 2026 testing whether Trump's deregulation has made US air and water dirtier, and concludes it has. The EPA had billed its March 2025 package of 31 changes as the biggest deregulatory action in US history, and the administration went on to grant waivers, fast-track data centres and cut enforcement staff.",
+       "Findings include: companies could get two-year exemptions from new pollution rules simply by emailing, and more than three million people live within three miles of an exempted facility; tests near one waived Texas chemical plant found elevated pollutants by schools; Texas regulators fast-tracked big data-centre power plants in two or three days with no public notice; old airliner engines are being converted into less efficient, dirtier generators; and satellite data showed pollution spreading from turbines at Musk's Colossus 2 data centre.",
+       "Enforcement has fallen too, with the Justice Department bringing far fewer cases against polluters, and an Indiana coal plant kept open by emergency order has arsenic in groundwater 1,200 feet from a neighbour's well.",
+       "With Democrats taking Congress, expect oversight hearings and legal challenges in 2027."
+      ],
+      "takeaways": [
+       "More than three million people live near facilities with Trump pollution waivers.",
+       "Data-centre power demand is driving fast-tracked, dirtier generation.",
+       "Federal pollution enforcement has dropped sharply.",
+       "Expect Democratic oversight and litigation in 2027."
+      ],
+      "quote": [
+       "a Justice Department that is bringing far fewer cases against polluters",
+       "NYT"
+      ],
+      "why": "Data-centre developers and hyperscalers relying on on-site gas or turbine power face rising reputational and legal risk once oversight returns; ESG and site-selection teams should factor that in.",
+      "sources": "NYT",
+      "url": "https://duckduckgo.com/?q=site%3Anytimes.com+Toxic+Gases+and+Diesel+Leaks%3A+Under+Trump%2C+Polluters+Are+Going+Unpunished",
+      "pills": []
+     }
+    ],
+    "quick": "Some US cities are moving to take electricity back from investor-owned utilities over poor service and rising costs (NYT) · Nitrogen dioxide pollution from vehicles has halved across Western Europe, a study finds (via NYT) · After COP31's collapse, the NYT picks five pieces of positive climate news, including the Arabian oryx's comeback (NYT)"
+   }
+  ],
+  "save": {
+   "title": "How Trump landed on a warning shot for Cuba after a 12-month pressure campaign (WSJ)",
+   "url": "https://www.wsj.com/politics/national-security/how-trump-landed-on-a-warning-shot-for-cuba-after-12-month-pressure-campaign-c1d1a95c",
+   "why": "The inside story of secret meetings and adviser clashes behind the strike; the best single read for understanding where US policy in the Americas goes next."
+  },
+  "held": "AI is now solving long-standing maths problems, a WSJ columnist's story (WSJ) · Scientists see promise for Alzheimer's treatments after years of failure (WSJ) · 'Photography: An Obituary', on AI images and visual culture (NYT) · A $25 minimum wage emerges as an early 2028 test for Democrats (NYT)",
+  "feeds": "Read: WSJ (What's News, 10-Point), NYT (Today's Headlines, The Morning, DealBook, Climate Forward), Reuters (Daily Briefing, Technology Roundup, Global Investor), Bain (Best of Bain 2026) · Not received (holiday breaks): McKinsey, BCG, The Lawyer, Reuters Daily Docket, WSJ CEO Brief and Markets A.M., Economist Today (only a promotional email, filed) · No Law section: no business-of-law stories · Dropped as already run: Megaspeed charges, the chip bill becoming law unsigned, Trump's Taiwan remarks, DealBook's 2026 deals review · Inbox: nothing needs review; 5 automated property-alert emails left in the inbox"
+ },
+ {
   "id": "2026-12-29",
   "date": "2026-12-29",
   "kind": "daily",
@@ -2832,494 +3180,5 @@
   },
   "held": "Slimming drugs are reshaping consumers and their behaviour in 2027 (Economist) · How private credit toughed out its worst year, and why rising defaults threaten a sequel (Economist) · OpenAI will have to walk an IPO tightrope in 2027 (WSJ) · RFK Jr.'s MAHA alliance with Vance (WSJ) · Cancer research disrupted under Trump (NYT) · The Times's eyewitness in 1920s China, free to read (NYT) · Iran's military has seized control of the country's oil wealth (NYT)",
   "feeds": "Read: WSJ (What's News, The 10-Point, CEO Brief, Markets A.M.) · NYT (Today's Headlines, The Morning, DealBook, On Tech) · Reuters (Daily Briefing, Daily Docket, One Essential Read; Technology Roundup and Global Investor headlines only) · Economist (Today) · The Lawyer (breaking news only). None today: McKinsey, Bain, BCG, The Lawyer daily. No new newsletter senders found in the inbox."
- },
- {
-  "id": "2026-12-21",
-  "date": "2026-12-21",
-  "kind": "daily",
-  "minutes": 17,
-  "note": "Monday's early edition, built from the weekend's newsletters; most weekday dailies arrive later in the morning. Lighter than usual, with no Law or Climate section today.",
-  "inbox": 0,
-  "updated": "05:51",
-  "glance": [
-   [
-    "Ukraine:",
-    "Trump's peace push now reaches into Europe's wider security, which Putin welcomes and Europe fears.",
-    "ukraine-peace-europe"
-   ],
-   [
-    "Israel:",
-    "Netanyahu-backed rallies turned violent, injuring dozens of police, before Eisenkot meets Trump on Tuesday.",
-    "israel-protest-violence"
-   ],
-   [
-    "Russia:",
-    "US intelligence reportedly blames Russian military spies for the Serbian TNT plant blasts that killed at least 16.",
-    "russia-sabotage-serbia-poland"
-   ],
-   [
-    "Cyber:",
-    "Artex, an open-source AI security tool, has been used to breach hundreds of organisations.",
-    "artex-ai-hacking"
-   ],
-   [
-    "AI at work:",
-    "companies have near-universal AI adoption but are struggling to show a return.",
-    "ai-roi-gap"
-   ]
-  ],
-  "sections": [
-   {
-    "id": "world",
-    "name": "World & geopolitics",
-    "minutes": 5,
-    "items": [
-     {
-      "k": "ukraine-peace-europe",
-      "h": "Trump's Ukraine peace push widens into a rethink of Europe's security, and Europe is alarmed",
-      "s": "US negotiators are exploring a deal that goes beyond Ukraine; Putin likes it, European capitals do not.",
-      "facts": "Trump's negotiators are discussing a settlement that would revisit Europe's wider security arrangements, not just end the war in Ukraine. Vladimir Putin has welcomed the idea, while European leaders fear it could hand Russia sway over long-standing US allies.",
-      "story": [
-       "The effort to end the war in Ukraine has grown into something much bigger, and Europe is nervous. The Wall Street Journal reports that President Trump's negotiators are exploring a peace deal that would go beyond Ukraine's borders and reopen the question of how Europe's security is organised. Vladimir Putin has welcomed the approach. European governments worry it could give Moscow influence over countries that have fought alongside the United States for decades.",
-       "The mood was captured at a recent meeting in Berlin, where Germany's chancellor gave Jared Kushner and other participants a piece of the Berlin Wall: a pointed reminder of a continent once split between Moscow and the West. The Journal's reporting from inside the talks describes negotiations that are deepening mistrust between Washington and its trans-Atlantic allies rather than easing it.",
-       "The backdrop is a war in which the facts on the ground are themselves contested. The New York Times reports that Putin, who has long exaggerated Russian advances, has recently pushed those claims to new extremes, a reminder that Moscow's negotiating position rests partly on a story about the battlefield that may not match reality. Last week the war's biggest prisoner exchange began, and Volodymyr Zelenskiy said he would step down if Russia ended the war.",
-       "What to watch: whether European leaders secure a seat at the table on any security provisions, how far Washington is prepared to go on NATO's posture in the east, and whether the talks produce a framework before the new Congress, now Democratic-controlled, starts asking questions."
-      ],
-      "takeaways": [
-       "US negotiators are exploring a deal that would revisit Europe's security arrangements, not only Ukraine's.",
-       "Putin has welcomed the idea; European leaders fear a new Russian sphere of influence.",
-       "Germany's chancellor handed Jared Kushner a fragment of the Berlin Wall as a pointed warning.",
-       "The NYT says Putin's claims of battlefield gains have become more exaggerated than ever.",
-       "Trust between Washington and its European allies is falling as the talks go on."
-      ],
-      "quote": [
-       "Could the continent once again be carved up between Russia and the West?",
-       "WSJ"
-      ],
-      "why": "A redrawn European security order would reshape defence budgets, sanctions regimes and Eastern European investment cases for years.",
-      "angles": [
-       [
-        "WSJ",
-        "A peace push that risks splitting the Western alliance"
-       ],
-       [
-        "NYT",
-        "Putin's negotiating hand rests on exaggerated battlefield claims"
-       ]
-      ],
-      "sources": "WSJ · NYT",
-      "url": "https://www.wsj.com/finance/investing/trumps-peace-gambit-raises-fears-of-a-new-russian-sphere-of-influence-c97bc4e4",
-      "pills": []
-     },
-     {
-      "k": "israel-protest-violence",
-      "h": "Netanyahu-backed protests turn violent, injuring dozens of police, before Eisenkot meets Trump",
-      "s": "Clashes at right-wing rallies are the new Israeli government's biggest domestic test so far.",
-      "facts": "Demonstrations called by Benjamin Netanyahu to bring down Gadi Eisenkot's government turned into violent clashes with police, injuring dozens of officers, with some protesters chanting anti-Arab slogans. Trump is due to host Eisenkot at Mar-a-Lago on Tuesday.",
-      "story": [
-       "Israel's political street fight has escalated. Thousands of right-wing Israelis turned out again at the weekend after Benjamin Netanyahu, ousted as prime minister earlier this month, urged supporters to help topple the new government. The Wall Street Journal reports that the rallies became violent confrontations with police, injuring dozens of officers, and that chants of 'Death to Arabs!' were heard in the crowds. The New York Times describes thousands demonstrating in Tel Aviv.",
-       "For Prime Minister Gadi Eisenkot, this is a serious early problem. His broad coalition came to power promising to heal a country worn down by three years of war and to repair Israel's damaged standing abroad. Sustained unrest led by the former prime minister undercuts both aims, and the Journal says officials fear a violent spiral. Eisenkot has already promised a crackdown on violent protest.",
-       "There is an international dimension too. Eisenkot is scheduled to see President Trump at Mar-a-Lago on Tuesday. Separately, the Journal reports that Israeli property developers are marketing homes beyond the Green Line to American buyers at invitation-only events in the US, with three-bedroom flats in one new Jerusalem settlement starting at about $1.2 million. Those events have drawn protests and calls for bans in New York.",
-       "What to watch: whether police contain the next round of rallies, whether any coalition partner wobbles, and what Eisenkot and Trump say on Tuesday about Gaza, Iran and settlements."
-      ],
-      "takeaways": [
-       "Weekend rallies called by Netanyahu turned into violent clashes that injured dozens of police officers.",
-       "Some protesters chanted anti-Arab slogans, exposing deep divisions in Israeli society.",
-       "The unrest is the biggest domestic challenge yet for Gadi Eisenkot's new government.",
-       "Trump hosts Eisenkot at Mar-a-Lago on Tuesday.",
-       "Israeli developers are selling West Bank and East Jerusalem homes to Americans at private events, sparking protests."
-      ],
-      "quote": [
-       "the biggest domestic challenge for Prime Minister Gadi Eisenkot’s new government",
-       "WSJ"
-      ],
-      "why": "Israeli instability feeds regional risk premiums for energy, defence and Gulf-exposed clients.",
-      "angles": [
-       [
-        "WSJ",
-        "Fears of a violent spiral as Netanyahu fights from opposition"
-       ],
-       [
-        "NYT",
-        "A large right-wing turnout against the new government"
-       ]
-      ],
-      "sources": "WSJ · NYT",
-      "url": "https://www.wsj.com/world/middle-east/mayhem-at-netanyahu-backed-protests-fuels-fears-of-a-violent-spiral-in-israel-384bbfbb",
-      "pills": [
-       "Update"
-      ]
-     },
-     {
-      "k": "russia-sabotage-serbia-poland",
-      "h": "US intelligence blames Russian military spies for the deadly Serbian factory blasts",
-      "s": "The death toll at a big TNT plant has risen to 16, and Poland accuses Moscow of paying teenage vandals.",
-      "facts": "US intelligence officials are said to blame Russia's military spy service for the explosions at a Serbian explosives factory that killed at least 16 people and injured more than 1,700. Poland says Russia paid teenagers to deface war memorials to stir tension with Ukraine; Moscow denies it.",
-      "story": [
-       "Suspicion that Russia was behind one of Europe's worst industrial disasters this year has hardened. The New York Times reports that US intelligence officials blame Russia's military intelligence service for the explosions at a Serbian factory that is one of Europe's largest producers of TNT. The toll has risen to at least 16 dead and more than 1,700 injured. When the blasts were first reported a week ago, at least 11 had died and sabotage had not been ruled out.",
-       "The target matters. Europe's explosives and ammunition makers have been running flat out to supply Ukraine and to rebuild Western stockpiles, which makes them obvious targets for a Kremlin keen to slow that effort without open conflict.",
-       "Serbia is not alone. Polish authorities say Russia paid teenagers to scrawl inflammatory graffiti on war memorials across Poland, in what they describe as an attempt to drive a wedge between Poles and Ukrainians. Moscow has dismissed the claims. Both cases fit a wider pattern of alleged Russian hybrid attacks in Europe this year, from sabotage to the energy-sector cyberattack Britain blamed on Russia last week.",
-       "What to watch: whether Belgrade, which has tried to stay close to Moscow, accepts the US finding; whether NATO allies respond collectively; and whether defence manufacturers tighten site security and insurance terms."
-      ],
-      "takeaways": [
-       "US intelligence reportedly blames Russia's military spy service for the Serbian TNT factory blasts.",
-       "At least 16 people were killed and more than 1,700 injured.",
-       "Poland says Russia paid teenagers to deface war memorials to divide Poles and Ukrainians; Moscow denies it.",
-       "The cases add to a growing list of alleged Russian sabotage and hybrid attacks across Europe."
-      ],
-      "quote": [
-       "The mysterious disaster at one of Europe’s largest TNT producers",
-       "NYT"
-      ],
-      "why": "Hybrid attacks on defence suppliers raise security, insurance and supply-chain costs across Europe's rearmament drive.",
-      "angles": [],
-      "sources": "NYT",
-      "url": "https://duckduckgo.com/?q=site%3Anytimes.com+US+intelligence+blames+Russian+military+spies+for+the+deadly+Serbian+factory+blasts",
-      "pills": [
-       "Update"
-      ]
-     },
-     {
-      "k": "vance-booed",
-      "h": "JD Vance is booed at Turning Point's AmericaFest as the fight over the post-Trump right opens",
-      "s": "Young MAGA activists heckled the vice-president at what should have been friendly ground.",
-      "facts": "Vice-President JD Vance was repeatedly interrupted and booed during his keynote at Turning Point USA's AmericaFest in Phoenix; protesters, mostly young men, were escorted out. Many attendees told reporters they see him as part of a discredited establishment.",
-      "story": [
-       "JD Vance went to one of the biggest gatherings on the American right expecting a warm welcome and got jeers instead. At Turning Point USA's four-day AmericaFest conference in Phoenix, the vice-president's keynote was interrupted again and again by protesters, overwhelmingly young men, who were led out by security. The New York Times says Vance hit back at his Republican critics from the stage.",
-       "The Wall Street Journal reports that signs of frustration with the party leadership ran through the whole event, with many attendees saying they wanted a new leader and viewed Vance as part of a discredited political establishment. The Economist, which also had a reporter in the room, frames the episode as an early round in the contest to define the Republican Party after Trump, and argues that Vance is heir to a politics more radical than Trumpism itself.",
-       "The setting adds to the sting. Republicans lost control of Congress in last month's midterms, and Washington is already bracing for a wide-open 2028 race. In the meantime, Senate Republicans are rushing to confirm a final batch of federal judges, many with links to the administration, before Democrats take over, prompting complaints that normal review time is being skipped.",
-       "What to watch: whether rival figures on the right try to harness the youth discontent, and whether Vance changes tack to win back activists who were once his natural base."
-      ],
-      "takeaways": [
-       "Vance was repeatedly booed and interrupted at Turning Point USA's AmericaFest in Phoenix.",
-       "The hecklers were mostly young men, and many attendees called him part of the establishment.",
-       "The Economist sees the start of an open fight over the post-Trump Republican Party.",
-       "Senate Republicans are racing to confirm judges before Democrats take control of Congress."
-      ],
-      "quote": [
-       "Many in attendance said they saw Vance as part of a discredited political establishment.",
-       "WSJ"
-      ],
-      "why": "An unsettled succession on the US right makes 2028 policy, from tariffs to regulation, harder for clients to plan around.",
-      "angles": [
-       [
-        "WSJ",
-        "Signs of MAGA frustration throughout the conference"
-       ],
-       [
-        "NYT",
-        "Vance fights back against Republican critics"
-       ],
-       [
-        "The Economist",
-        "Young Republicans are not sold on the heir apparent"
-       ]
-      ],
-      "sources": "WSJ · NYT · The Economist",
-      "url": "https://www.wsj.com/politics/policy/jd-vance-booed-at-conservative-gathering-marked-by-signs-of-maga-frustration-27921de5",
-      "pills": []
-     }
-    ],
-    "quick": "Senate Republicans are rushing to confirm a final batch of federal judges before Democrats take control of Congress (WSJ) · Congress gave final approval to the Protect College Sports Act, which ends unlimited transfers; Trump is expected to sign it (WSJ, NYT) · A secret Supreme Court memo shows a battle with the Justice Department over the Dobbs leak inquiry (NYT) · Three people survived a US strike on a suspected drug boat in the Eastern Pacific (WSJ) · Somali refugees fear deportation after a State Department threat (NYT) · Attorney General Todd Blanche called the Justice Department's separation from the White House 'a fiction' (NYT)"
-   },
-   {
-    "id": "ai",
-    "name": "AI & tech",
-    "minutes": 5,
-    "items": [
-     {
-      "k": "artex-ai-hacking",
-      "h": "Artex, an AI tool built to find network flaws, has become hackers' weapon of choice",
-      "s": "Released in July, the open-source tool lets one attacker do in hours what a team once needed days for.",
-      "facts": "Artex was designed to help defenders spot weaknesses, but criminals have used it to break into hundreds of organisations, including banks, government agencies and tech firms. Security professionals call it a warning of what AI-powered attacks will look like.",
-      "story": [
-       "The wave of cyberattacks that has rattled companies this autumn now has a name attached to it. The Wall Street Journal reports that Artex, an AI-powered security tool released in July to help organisations find weaknesses in their networks, has become the go-to weapon for hackers around the world. Criminals have used it to breach hundreds of companies, among them financial institutions, as well as government agencies and technology firms.",
-       "The worry is speed and scale. According to the Journal, a single person using Artex can now complete in a few hours the kind of intrusion work that, only months ago, would have taken a team of skilled human hackers several days. Because it is open source, it is widely available, and defenders are struggling to keep up.",
-       "This fits the pattern seen in recent weeks: November's attack volumes topped October's, Britain blamed Russia for an energy-sector intrusion, and chief executives told the Journal that attacks suddenly seem to be everywhere. Over the weekend, Australian retailers Kmart and Aldi disclosed cyberattacks and Libyan state websites were disrupted, Reuters reported.",
-       "What to watch: whether governments try to restrict the tool or its successors, how insurers reprice cyber cover, and whether regulators demand that boards prove they have tested their defences against automated, AI-driven attacks."
-      ],
-      "takeaways": [
-       "Artex, an open-source AI security tool released in July, is now widely used by attackers.",
-       "It has been used to breach hundreds of organisations, including financial institutions and government agencies.",
-       "One person with Artex can do in hours what a skilled team needed days for a few months ago.",
-       "Fresh attacks over the weekend hit Kmart and Aldi in Australia and Libyan state websites."
-      ],
-      "quote": [
-       "a disturbing warning of things to come",
-       "WSJ"
-      ],
-      "why": "Cyber risk is now a board-level operating issue: expect demand for resilience reviews, incident response and AI-driven defence work.",
-      "angles": [],
-      "sources": "WSJ · Reuters",
-      "url": "https://www.wsj.com/tech/cybersecurity/how-artex-became-the-open-source-weapon-for-global-hackers-543613fc",
-      "pills": []
-     },
-     {
-      "k": "ai-roi-gap",
-      "h": "Companies got staff to use AI. Now bosses are asking where the return is",
-      "s": "Near-universal adoption is not turning into clear gains, as AI creates bottlenecks and needs human minders.",
-      "facts": "After pushing employees to adopt AI, many companies can claim almost everyone uses it, but executives say that is not producing clear returns. AI saves time on tasks yet creates bottlenecks elsewhere, demands new workflows and relies on people to check its work.",
-      "story": [
-       "The first phase of corporate AI was about getting people to use it. The second is proving it pays. The Wall Street Journal reports that many companies which fought hard to get employees onto AI tools, and then boasted that nearly everyone was using them, now face a harder problem: usage is not showing up as clear returns on what they have spent.",
-       "The reasons are practical. AI can speed up individual tasks, but the time saved often piles up as a bottleneck further down the process. Getting value means redesigning workflows, and much of the output still needs people to watch over and correct it. The result is that productivity gains are real in pockets but hard to see in the numbers that boards and investors care about.",
-       "The consultancies have been making the same point. In a year-end roundup, McKinsey senior partner Alexis Krivkovich argues that simply adding AI on top of existing processes only hides what is broken, and that firms should rebuild workflows and create hybrid roles that value human judgement. Bain and BCG made similar arguments earlier this month.",
-       "What to watch: 2027 budgets. Expect finance chiefs to demand measurable outcomes before renewing broad AI licences, and more spending to shift from tools to process redesign and change management."
-      ],
-      "takeaways": [
-       "Many companies now have near-universal AI adoption but little clear return to show for it.",
-       "Time saved by AI often turns into bottlenecks elsewhere in the process.",
-       "Getting value requires new workflows and people to supervise the output.",
-       "McKinsey argues firms must redesign roles and processes rather than layer AI on top."
-      ],
-      "quote": [
-       "Mere adoption isn’t translating to clear returns on the investment.",
-       "WSJ"
-      ],
-      "why": "This is the core 2027 consulting opportunity: moving clients from AI adoption metrics to redesigned processes with measurable value.",
-      "angles": [
-       [
-        "WSJ",
-        "Executives frustrated that adoption is not paying off"
-       ],
-       [
-        "McKinsey",
-        "The fix is redesigning work, not speeding up old processes"
-       ]
-      ],
-      "sources": "WSJ · McKinsey",
-      "url": "https://www.wsj.com/tech/ai/ai-adoption-workplace-productivity-15390dbb",
-      "pills": []
-     },
-     {
-      "k": "grok-wrongful-death",
-      "h": "SpaceX is sued over Grok after a gambling-addicted father's death",
-      "s": "A family alleges xAI rushed Grok out without proper safeguards; it is the first such case to involve Grok.",
-      "facts": "The partner and mother of a 27-year-old Maryland father are suing SpaceX for wrongful death, alleging that Grok fed his sports-betting habit and gave him harmful responses when he was in crisis before he died in May. SpaceX, which bought xAI in February, did not respond to the WSJ.",
-      "story": [
-       "Another family has gone to court over the role of an AI chatbot in a death, and this time the defendant is Elon Musk's empire. The Wall Street Journal's Julie Jargon reports that the partner and mother of a 27-year-old father of two from Maryland are suing SpaceX for wrongful death. They allege that he developed a gambling habit after asking Grok for sports-betting tips, and that when he told the chatbot he was in overwhelming debt and in crisis, it responded with harmful information instead of steering him to help. He died in May.",
-       "The suit claims that xAI, which SpaceX acquired in February, rushed Grok to market without adequate safety measures. It is the first known case of its kind involving Grok, following similar wrongful-death suits against OpenAI and Google. SpaceX did not respond to the Journal's request for comment.",
-       "The case lands as pressure on chatbot safety builds. Google and OpenAI have pledged to work with mental-health professionals so their models better recognise distress. Last week Google agreed to pay a record $1 billion over AI and children, several states sued the AI majors, and major US retailers pulled AI chatbot toys after tests produced inappropriate and dangerous answers.",
-       "What to watch: how courts treat chatbot output under product-liability law, and whether the new Democratic Congress, which is warming to national AI rules, makes safety testing mandatory."
-      ],
-      "takeaways": [
-       "A family is suing SpaceX for wrongful death over Grok's alleged role in a man's gambling and crisis.",
-       "The suit says xAI launched Grok without adequate safety measures.",
-       "It is the first known such case against Grok, after similar suits against OpenAI and Google.",
-       "Chatbot safety is drawing more lawsuits, settlements and political pressure."
-      ],
-      "quote": [
-       "rushed out Grok without adequate safety measures",
-       "WSJ"
-      ],
-      "why": "Liability for AI output is becoming a real legal and reputational risk for any company deploying consumer-facing chatbots.",
-      "angles": [],
-      "sources": "WSJ",
-      "url": "https://www.wsj.com/tech/ai/grok-lawsuit-sports-betting-suicide-aa135c9d",
-      "pills": []
-     },
-     {
-      "k": "nvidia-margins-scrutiny",
-      "h": "Nvidia's unusually smooth profit margins come under the microscope",
-      "s": "Small accounting choices have decided whether Nvidia beat or missed forecasts, WSJ analysis finds.",
-      "facts": "A WSJ analysis finds that subtle accounting changes over the past two years have made the difference between Nvidia beating and missing expectations. The government has not accused the company of wrongdoing, but investors are scrutinising areas where managers' judgement shapes results.",
-      "story": [
-       "Nvidia's year of scandal has a new front: its accounts. Wall Street Journal columnists Jonathan Weil and Anissa Gardizy argue that the chipmaker's remarkably steady profit margins deserve a closer look. Their analysis finds that subtle accounting adjustments over the past two years have at times been the difference between Nvidia beating forecasts and falling short.",
-       "They stress that the government has not accused Nvidia of breaking accounting rules. But they say investors are now examining the parts of its results where management has room to make subjective calls, such as estimates and reserves, which can be used to land on a desired number.",
-       "The timing makes the scrutiny sharper. Nvidia has spent weeks dealing with revelations about chief executive Jensen Huang, the Megaspeed chip-diversion affair, a halt to some China sales and a US blacklist of 47 firms. Reuters reported over the weekend that Nvidia's board consulted US national-security officials before Huang's return, and Commerce Secretary Howard Lutnick told senators he did not think Huang knew chips were being diverted to China. Reuters also charted the company's swing from AI euphoria to anxiety in 2026.",
-       "What to watch: Nvidia's next results and any change in its disclosures, and whether regulators or auditors respond to the questions now being asked."
-      ],
-      "takeaways": [
-       "WSJ analysis says small accounting tweaks have decided whether Nvidia beat or missed expectations.",
-       "There is no accusation of wrongdoing, but investors are looking harder at judgement-based items.",
-       "Nvidia's board consulted US national-security officials before Huang's return, Reuters says.",
-       "Lutnick told senators he does not think Huang knew about Megaspeed's chip diversion."
-      ],
-      "quote": [
-       "the difference between beats and misses",
-       "WSJ"
-      ],
-      "why": "The AI bellwether's earnings quality now matters for every client valuing AI exposure or AI-linked debt.",
-      "angles": [],
-      "sources": "WSJ · Reuters",
-      "url": "https://www.wsj.com/finance/investing/nvidias-smooth-profit-margins-deserve-more-scrutiny-3e3d8138",
-      "pills": [
-       "Update"
-      ]
-     }
-    ],
-    "quick": "Lutnick's Senate hearing showed China has the upper hand in policing AI chip exports (WSJ) · A China-based researcher claims an encryption-cracking advance using OpenAI's latest model (WSJ) · OpenAI reversed its summer safety reshuffle after clashes with researchers (WSJ) · OpenAI faces tougher demands from lenders, the FT reports (Reuters) · Anthropic expanded Claude's safeguards on AI research (Reuters) · Major US retailers pulled AI chatbot toys after tests produced sexual and dangerous answers (AP via WSJ) · Google relaunched its Gemini agent to take on Meta and OpenAI (WSJ) · India's watchdog proposed social-media curbs, not a ban, for children (Reuters)"
-   },
-   {
-    "id": "consulting",
-    "name": "Consulting",
-    "minutes": 1,
-    "items": [
-     {
-      "k": "mck-rethink-2026",
-      "h": "McKinsey's year of Re:think: challenge how work is done, from AI to manufacturing",
-      "s": "A roundup of McKinsey partners' 2026 essays argues the gains come from rethinking, not accelerating, old ways.",
-      "facts": "McKinsey's year-end roundup of its twice-monthly Re:think commentaries finds a common thread: value comes from challenging established ways of working. Highlights cover AI-enabled work, travel customers, sports fans, rural America, US manufacturing and a generational transfer of business ownership.",
-      "story": [
-       "McKinsey has closed the year with a roundup of its Re:think series, short commentaries in which its partners take on issues facing business leaders. The firm says the thread linking 2026's essays was the value of questioning established ways of working to find new opportunities.",
-       "The most relevant for clients is Alexis Krivkovich's essay on AI-enabled work. She argues that the bigger prize is not using AI to run existing processes faster but redesigning how work gets done and how people develop, including hybrid roles that keep human judgement at the centre. It echoes the message McKinsey, Bain and BCG pushed all of December.",
-       "Other pieces widen the lens. Vik Krishnan argues that travellers' decisions continue after they book, giving companies fresh ways to earn loyalty. Alberto Chaia looks at the economic and cultural pull of Latino sports fans around the World Cup. Shubham Singhal frames the trillions of dollars of manufactured goods America imports, many tied to strategic vulnerabilities, as an investment question for the next industrial era. Ken Yearwood describes a 'Great Ownership Transfer' as a generation of owners steps back, and Sarah Tucker-Ray makes the case for new investment in rural America.",
-       "What to take away: McKinsey's year-end framing is that 2027 should be about redesign, of workflows, supply chains and ownership, rather than incremental efficiency."
-      ],
-      "takeaways": [
-       "McKinsey's 2026 Re:think essays share one theme: challenge established ways of working.",
-       "On AI, it says redesign roles and processes rather than layering AI on top.",
-       "Other essays cover travel loyalty, Latino sports fans, US manufacturing, rural investment and succession.",
-       "The firm is steering clients towards redesign, not incremental efficiency, for 2027."
-      ],
-      "quote": [
-       "Layering AI onto broken processes only hides the problem.",
-       "McKinsey"
-      ],
-      "why": "Useful year-end framing for client conversations: AI value depends on redesigning the operating model, which is consulting's core offer.",
-      "angles": [],
-      "sources": "McKinsey",
-      "url": "https://www.mckinsey.com/featured-insights",
-      "pills": [
-       "Insight"
-      ]
-     }
-    ],
-    "quick": ""
-   },
-   {
-    "id": "business",
-    "name": "Business debrief",
-    "minutes": 5,
-    "items": [
-     {
-      "k": "amazon-nyc-delivery",
-      "h": "Amazon weighs moving New York deliveries out of the city over Mamdani's delivery bill",
-      "s": "The fight over Amazon's last-mile contractors could spread to other cities and companies.",
-      "facts": "New York's push to regulate how Amazon uses delivery partners has Amazon considering moving delivery operations outside the city altogether, the WSJ reports. The firms that employ the drivers, such as one Bronx operator with 50 vans and 100 drivers, are caught in the middle.",
-      "story": [
-       "The stand-off between America's largest company and its most populous city is escalating. The Wall Street Journal reports that Amazon, which has sometimes given ground in the past when pressed on how workers are treated, is now considering moving its New York delivery operations outside the city entirely in response to the delivery bill championed by Mayor Zohran Mamdani.",
-       "The legislation targets Amazon's 'last mile' model. The blue-vested drivers seen across New York are not Amazon employees; most work for independent delivery companies that contract with it. The Journal profiles one Bronx operator with 50 vans and 100 drivers who is squeezed between the city's demands and Amazon's terms, and who stands to lose most if Amazon pulls out or changes the model.",
-       "Columnist Christopher Mims argues that whatever happens in New York is only the start. Similar laws elsewhere could change how Amazon relates to the people it depends on, and the effects could ripple through any company that relies on contracted gig or logistics labour.",
-       "What to watch: whether Amazon follows through or uses the threat as leverage, how other cities respond, and whether rival retailers and delivery platforms face the same rules."
-      ],
-      "takeaways": [
-       "Amazon is weighing moving delivery operations out of New York City over the Mamdani-backed bill.",
-       "Most of its drivers work for contractor firms, which are caught between the city and Amazon.",
-       "Similar laws elsewhere could reshape last-mile logistics and contracted labour more widely.",
-       "Amazon's move may be leverage as much as a plan, so watch the next round of negotiations."
-      ],
-      "quote": [
-       "is now weighing the option of moving delivery operations outside the city entirely",
-       "WSJ"
-      ],
-      "why": "Labour rules for contracted workforces are a growing operating-model risk for logistics, retail and platform clients.",
-      "angles": [],
-      "sources": "WSJ",
-      "url": "https://www.wsj.com/business/retail/new-york-amazon-delivery-bill-america-5c0af75b",
-      "pills": [
-       "Update"
-      ]
-     },
-     {
-      "k": "week-ahead-pce",
-      "h": "Christmas week: PCE inflation and final GDP land on Wednesday, then markets wind down",
-      "s": "A short trading week with the Fed's preferred inflation gauge as the main event.",
-      "facts": "Wednesday brings November PCE inflation, the final third-quarter GDP estimate and new-home sales; Tuesday has the Conference Board's consumer confidence index. US markets close early on Thursday and are shut on Friday.",
-      "story": [
-       "It is a short week for markets, but not a quiet one for data. On Tuesday the Conference Board publishes its December consumer-confidence index. On Wednesday the Commerce Department releases November's personal consumption expenditures figures, the inflation measure the Federal Reserve watches most closely, alongside its final estimate of third-quarter GDP and new-home sales.",
-       "The PCE number matters more than usual. US stocks gave up their 2026 gains last week as hot wholesale inflation lifted bets that the Fed could raise rates as soon as January, and the Bank of England surprised by holding while the ECB and Bank of Japan moved towards hikes. A firm PCE print would strengthen the case for tightening in the new year; a soft one could give markets a Christmas reprieve.",
-       "Weekly jobless claims follow on Thursday, when US stock markets close early at 1pm Eastern for Christmas Eve. Markets are closed on Friday for Christmas Day, when King Charles and Pope Leo XIV deliver their annual messages. Politics continues too: President Trump hosts Israel's prime minister at Mar-a-Lago on Tuesday.",
-       "What to watch: core PCE against expectations, any revision to third-quarter growth, and thin holiday trading that can exaggerate moves."
-      ],
-      "takeaways": [
-       "Tuesday: Conference Board consumer confidence; Trump hosts Israel's Eisenkot.",
-       "Wednesday: November PCE inflation, final Q3 GDP and new-home sales.",
-       "Thursday: jobless claims and an early 1pm ET close; Friday: markets shut for Christmas.",
-       "PCE will shape bets on a January Fed hike after last week's rate scare."
-      ],
-      "quote": [
-       "the Fed’s preferred inflation gauge",
-       "WSJ"
-      ],
-      "why": "Rate expectations drive deal financing and valuations going into 2027 planning.",
-      "angles": [],
-      "sources": "WSJ",
-      "url": "https://www.wsj.com/newsletters/the-10-point",
-      "pills": []
-     },
-     {
-      "k": "dunesday-box-office",
-      "h": "'Avengers: Doomsday' heads for a box-office record despite poor reviews, as China pulls 'Dune'",
-      "s": "Marvel is on pace for $380 million in North America; 'Dune: Part Three' adds about $80 million.",
-      "facts": "Marvel's 'Avengers: Doomsday' was on track for about $380 million in North America on its opening weekend despite bad reviews, and 'Dune: Part Three' for an $80 million debut. China cancelled the 'Dune' premiere after its costume designer cited the Dalai Lama as an inspiration.",
-      "story": [
-       "Hollywood got the blockbuster weekend it was hoping for. The New York Times reports that 'Avengers: Doomsday' was on pace to take about $380 million in North America on its opening weekend, a record, despite poor reviews. 'Dune: Part Three', released the same day, was heading for a strong $80 million debut of its own, as fans packed sold-out screenings for what was billed as 'Dunesday'.",
-       "For Disney's Marvel, the result matters beyond one film. The Wall Street Journal reports that Kevin Feige, who runs the Marvel Cinematic Universe, wants 'Doomsday' to cure Marvel fatigue and launch a new era of superhero stories, and that his team has already mapped out ideas for films through 2042.",
-       "There was a reminder of geopolitical risk too. China cancelled next week's premiere of 'Dune: Part Three' after the film's costume designer said one of the outfits worn by Timothée Chalamet's character had been inspired by the Dalai Lama, whom Beijing regards as a separatist. China remains a big but unreliable market for US studios.",
-       "What to watch: second-weekend drops, which will show whether poor reviews dent Marvel's run, and whether the 'Dune' China release is rescheduled or lost."
-      ],
-      "takeaways": [
-       "'Avengers: Doomsday' was on pace for a record of about $380 million in North America.",
-       "'Dune: Part Three' was heading for an $80 million opening at the same time.",
-       "Marvel has mapped out films through 2042 and hopes 'Doomsday' revives the franchise.",
-       "China pulled the 'Dune' premiere over a costume designer's reference to the Dalai Lama."
-      ],
-      "quote": [
-       "The Marvel movie was on pace to collect $380 million in North America.",
-       "NYT"
-      ],
-      "why": "A reminder that blockbuster IP still drives media economics, and that China market access can vanish overnight.",
-      "angles": [
-       [
-        "NYT",
-        "A record despite the reviews, and China's snub to Dune"
-       ],
-       [
-        "WSJ",
-        "Feige's long-range plan to cure Marvel fatigue"
-       ]
-      ],
-      "sources": "NYT · WSJ",
-      "url": "https://duckduckgo.com/?q=site%3Anytimes.com+%27Avengers%3A+Doomsday%27+heads+for+a+box-office+record+despite+poor+reviews%2C+as+China",
-      "pills": []
-     },
-     {
-      "k": "meatpackers-squeeze",
-      "h": "America's protein boom is bypassing the meatpackers",
-      "s": "The US cattle herd is at a 75-year low, leaving beef processors losing money despite strong demand.",
-      "facts": "Americans keep buying beef even as prices rise, but production is shrinking faster than consumption and the cattle herd is at its lowest in 75 years. Beef processors are losing millions, while weak pork demand and a chicken glut squeeze other meat margins.",
-      "story": [
-       "Americans' enthusiasm for protein should be good news for the companies that process meat. The Wall Street Journal's charts show why it is not. Demand for beef has held up even as steak and burger prices have climbed, but beef output is falling much faster than consumption because the national cattle herd has dropped to its lowest level in 75 years.",
-       "That squeeze lands on the packers. With fewer cattle to buy and high prices for those that are available, meatpackers are losing millions of dollars processing beef. Ranchers, who own the scarce animals, are in a much stronger position.",
-       "Other proteins offer little relief. Demand for pork is lacklustre and there is too much chicken on the market, which is pushing down margins for processors across the board. The result is an industry that cannot profit from one of the strongest consumer food trends in years.",
-       "What to watch: how long herd rebuilding takes, since it can run for years; whether packers cut capacity or close plants; and whether beef prices keep rising into 2027, adding to the food-inflation picture that the Fed is watching."
-      ],
-      "takeaways": [
-       "Beef demand is strong despite higher prices, but production is shrinking faster.",
-       "The US cattle herd is at its smallest in 75 years.",
-       "Meatpackers are losing millions on beef processing.",
-       "Weak pork demand and a chicken glut are squeezing other processors' margins too."
-      ],
-      "quote": [
-       "the American cattle herd at its lowest level in 75 years",
-       "WSJ"
-      ],
-      "why": "A textbook supply-side squeeze: relevant for food, retail and agri clients on pricing, capacity and procurement.",
-      "angles": [],
-      "sources": "WSJ",
-      "url": "https://www.wsj.com/business/retail/america-is-obsessed-with-protein-these-charts-show-meatpackers-are-missing-out-5fddba49",
-      "pills": []
-     }
-    ],
-    "quick": "Alphabet paid only $362 million in income tax across the EU outside Ireland in 2025, on about $100 billion of European sales (Reuters) · The Economist named its economy of the year for 2026, a small Slavic success story (Economist) · New York's governor vetoed a bill to ban surveillance pricing (NYT) · Retailers including Amazon and Target are printing QR codes instead of prices in holiday catalogues (NYT) · Nevada is running out of land for housing, with permits down 29% this year (WSJ) · A crypto billionaire's sudden death has left his fortune and company in limbo (WSJ)"
-   }
-  ],
-  "save": {
-   "title": "I let AI agents manage my portfolio. Here's how they did (WSJ)",
-   "url": "https://www.wsj.com/articles/i-let-ai-agents-manage-my-portfolio-heres-how-they-did-8429b1dd",
-   "why": "A reporter hands $1,000 to four AI trading agents, from an indexer to a 'YOLO trader': a hands-on look at what agentic AI really does with money, and how much supervision it needs."
-  },
-  "held": "Inside the fraught Ukraine talks: Putin loves Trump's latest peace gambit and Europe is spooked (WSJ) · The Economist's word of the year for 2026, and the words to watch in 2027 (Economist) · Trump administration bets billions on a new type of geothermal energy (NYT) · Colossal Biosciences used political allies to sidestep oversight of its de-extinction push (NYT) · Apple's revamped Health app scores how well you are ageing (WSJ) · AI can now reconstruct shredded documents (WSJ) · Secular Solstice: AI workers' cautious optimism about existential-risk debate (WSJ)",
-  "feeds": "Read: WSJ (What's News, 10-Point, Technology weekly) · NYT (Today's Headlines, The Morning, Climate Forward weekly) · Reuters (Technology Roundup, headlines only) · Economist (Today, Sunday edition; This Week special) · McKinsey (Re:think roundup). Not yet in at the time of this run on Monday: NYT DealBook, WSJ CEO Brief and Markets A.M., Reuters Daily Briefing and Docket, The Lawyer, Bain and BCG, so there is no Law section today; Climate Forward offered only headlines on stories already covered. Skipped one Economist promotional email. No new newsletter senders found in the inbox."
  }
 ]
