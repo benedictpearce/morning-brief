@@ -428,7 +428,7 @@ function render(){
   else if(tab==='viewings')listView(main,'viewings','');
   else listView(main,'archive','Flats nobody said yes to. Tap one to change your vote.');
   var tabs=document.getElementById('tabs');tabs.textContent='';
-  [['swipe','Inbox',queue().length,'grey'],['archive','Archive',archiveList().length,'red'],['shortlist','First round',firstRound().length,'yellow'],['viewings','Viewings',viewings().length,'green']].forEach(function(t){
+  [['swipe','Inbox',sorted().filter(function(l){return !myVotes()[l.id];}).length,'grey'],['archive','Archive',sumAreas(archiveList),'red'],['shortlist','First round',sumAreas(firstRound),'yellow'],['viewings','Viewings',sumAreas(viewings),'green']].forEach(function(t){
     tabs.appendChild(el('button',{type:'button',role:'tab','data-c':t[3],'aria-selected':String(tab===t[0]),onclick:function(){tab=t[0];flipped=false;sheetId=null;render();}},[el('b',{text:String(t[2])}),el('span',{text:t[1]})]));});
   paintRoomBtn();sheetView();roomSheet();}
 function softRender(){var ae=document.activeElement;
@@ -446,6 +446,7 @@ function vOf(u,id){var v=votes.get(u)||{};return v[id];}
 function anyYes(l){var r=false;votes.forEach(function(v){if(v[l.id]==='y')r=true;});return r;}
 function anyNo(l){var r=false;votes.forEach(function(v){if(v[l.id]==='n')r=true;});return r;}
 function firstRound(r){r=r||curRound;return sorted().filter(function(l){return l.round===r&&myVotes()[l.id]&&anyYes(l);}).sort(function(a,b){return (allYes(b)?1:0)-(allYes(a)?1:0);});}
+function sumAreas(fn){return ROUNDS.reduce(function(n,r){return n+fn(r.id).length;},0);}
 function archiveList(r){r=r||curRound;return sorted().filter(function(l){return l.round===r&&myVotes()[l.id]&&!anyYes(l)&&anyNo(l);});}
 function chipsFor(l){return el('span',{class:'chips'},players().map(function(p){var x=vOf(p.u,l.id);return el('span',{class:'pchip '+(x||''),text:p.n+(p.me&&sync.room?' (you)':'')+': '+lbl(x)});}));}
 function whoLine(l){var p=['You: '+lbl(myVotes()[l.id])];votes.forEach(function(v,u){if(u!==uid)p.push((names.get(u)||'Flatmate')+': '+lbl(v[l.id]));});return p.join(' · ');}
