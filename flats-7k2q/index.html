@@ -353,12 +353,12 @@ function buildMap(f,l,leg,btn){
   btn.onclick=function(){m.dragging.enable();m.touchZoom.enable();m.doubleClickZoom.enable();m.scrollWheelZoom.enable();btn.remove();};
   f._m=m;[300,1200,2500].forEach(function(t){setTimeout(function(){m.invalidateSize();legend();},t);});}
 /* ---------- views ---------- */
-function roundsBar(main){
+function roundsBar(main,free){
   var bar=el('div',{class:'rounds'});var anyLocked=false;
-  ROUNDS.forEach(function(r,i){var list=roundList(r.id),done=list.filter(function(l){return myVotes()[l.id];}).length,open=unlocked(i);if(!open)anyLocked=true;
+  ROUNDS.forEach(function(r,i){var list=roundList(r.id),done=list.filter(function(l){return myVotes()[l.id];}).length,open=free||unlocked(i);if(!open)anyLocked=true;
     bar.appendChild(el('button',{class:'rchip'+(r.id===curRound?' on':'')+(open?'':' locked'),type:'button',onclick:function(){
       if(!open){toast('Finish round '+i+' first, or tap Unlock all rounds.');return;}curRound=r.id;saveRound();render();}},
-      [el('b',{text:'Round '+(i+1)}),el('span',{text:r.name}),el('em',{text:open?(done>=list.length?'Caught up':done+' of '+list.length):'Locked'})]));});
+      [el('b',{text:'Round '+(i+1)}),el('span',{text:r.name}),el('em',{text:free?String((tab==='viewings'?viewings(r.id):tab==='shortlist'?firstRound(r.id):archiveList(r.id)).length):open?(done>=list.length?'Caught up':done+' of '+list.length):'Locked'})]));});
   main.appendChild(bar);
   if(anyLocked)main.appendChild(el('button',{class:'link-btn',type:'button',style:'margin:0 0 8px',text:'Unlock all rounds',onclick:function(){unlockAll=true;render();}}));}
 function roundSummary(main){
@@ -384,12 +384,13 @@ function swipeView(main){
     el('button',{class:'vbtn no',type:'button',text:'No',onclick:function(){vote(l.id,'n');}}),
     el('button',{class:'vbtn yes',type:'button',text:'Yes',onclick:function(){vote(l.id,'y');}})]));}
 function listView(main,name,note){
+  roundsBar(main,true);
   var isV=name==='viewings';
   var items=isV?viewings():name==='shortlist'?firstRound():archiveList();
   if(isV)main.appendChild(el('div',{class:'banner',text:votes.size>1?'Flats you all said yes to. Tap one to tick off your checks and arrange the viewing.':'Only your yeses so far. Tap the button at the top to invite a flatmate, then only flats you both like stay here.'}));
   else if(note)main.appendChild(el('p',{class:'group',text:note}));
   if(name==='shortlist')main.appendChild(el('div',{class:'banner',text:'Every flat anyone said yes to. A flat shows here once you have voted on it yourself, so nobody sways anybody else. Flats you all like also appear in Viewings.'}));
-  if(!items.length){main.appendChild(el('div',{class:'empty'},[el('h2',{text:'Nothing here yet'})]));return;}
+  if(!items.length){main.appendChild(el('div',{class:'empty'},[el('h2',{text:'Nothing here yet in '+ROUNDS[rIdx(curRound)].name})]));return;}
   var rows=el('div',{class:'rows'});
   items.forEach(function(l){
     rows.appendChild(el('button',{class:'row',type:'button',onclick:function(){sheetId=l.id;sheetMode=isV?'view':'vote';sheetFlipped=false;render();}},[
@@ -445,12 +446,12 @@ function players(){var a=[{u:uid,n:(sync.room&&sync.name)?sync.name:'You',me:tru
 function vOf(u,id){var v=votes.get(u)||{};return v[id];}
 function anyYes(l){var r=false;votes.forEach(function(v){if(v[l.id]==='y')r=true;});return r;}
 function anyNo(l){var r=false;votes.forEach(function(v){if(v[l.id]==='n')r=true;});return r;}
-function firstRound(){return sorted().filter(function(l){return myVotes()[l.id]&&anyYes(l);}).sort(function(a,b){return (allYes(b)?1:0)-(allYes(a)?1:0);});}
-function archiveList(){return sorted().filter(function(l){return myVotes()[l.id]&&!anyYes(l)&&anyNo(l);});}
+function firstRound(r){r=r||curRound;return sorted().filter(function(l){return l.round===r&&myVotes()[l.id]&&anyYes(l);}).sort(function(a,b){return (allYes(b)?1:0)-(allYes(a)?1:0);});}
+function archiveList(r){r=r||curRound;return sorted().filter(function(l){return l.round===r&&myVotes()[l.id]&&!anyYes(l)&&anyNo(l);});}
 function chipsFor(l){return el('span',{class:'chips'},players().map(function(p){var x=vOf(p.u,l.id);return el('span',{class:'pchip '+(x||''),text:p.n+(p.me&&sync.room?' (you)':'')+': '+lbl(x)});}));}
 function whoLine(l){var p=['You: '+lbl(myVotes()[l.id])];votes.forEach(function(v,u){if(u!==uid)p.push((names.get(u)||'Flatmate')+': '+lbl(v[l.id]));});return p.join(' · ');}
 function allYes(l){if(myVotes()[l.id]!=='y')return false;var ok=true;votes.forEach(function(v,u){if(u!==uid&&v[l.id]!=='y')ok=false;});return ok;}
-function viewings(){return sorted().filter(allYes).sort(function(a,b){return ORD[(vw[a.id]||{}).s||'new']-ORD[(vw[b.id]||{}).s||'new'];});}
+function viewings(r){r=r||curRound;return sorted().filter(function(l){return l.round===r&&allYes(l);}).sort(function(a,b){return ORD[(vw[a.id]||{}).s||'new']-ORD[(vw[b.id]||{}).s||'new'];});}
 function fmtDT(s){if(!s)return '';var t=new Date(s);if(isNaN(t))return s;return t.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}
 function viewLine(l){var v=vw[l.id]||{};var st=STAT.filter(function(o){return o[0]===(v.s||'new');})[0];return st[1]+(v.d?' · '+fmtDT(v.d):'');}
 function p2(n){return (n<10?'0':'')+n;}
