@@ -138,7 +138,10 @@ wr('status.json', { ...(vw ? { vw } : {}), at: now, scan: now, total: rounds.red
 const NTFY = process.env.NTFY_TOPIC;
 const push = async (title, body) => { if (!NTFY) return console.log('NTFY: no topic set, skipping'); try { const r = await fetch(`https://ntfy.sh/${NTFY}`, { method: 'POST', headers: { Title: title, Click: 'https://benedictpearce.github.io/morning-brief/flats-7k2q/' }, body }); console.log('NTFY status', r.status); } catch (e) { console.log('NTFY failed', String(e).slice(0, 80)); } };
 if (process.env.NTFY_TEST) await push('Flat alerts working', 'Test message from the hourly flat scan.');
-const lines = log.filter((l) => / ADDED /.test(l)).map((l) => l.replace(/^\d+ ADDED to [\w-]+: /, ''));
-if (added || gone) await push(`${added ? added + ' new flat' + (added > 1 ? 's' : '') : ''}${added && gone ? ', ' : ''}${gone ? gone + ' gone' : ''}`, lines.slice(0, 8).join('\n') || 'See the app.');
+const areaName = Object.fromEntries(rounds.map((r) => [r.id, r.name]));
+const addedItems = log.map((l) => l.match(/^\d+ ADDED to ([\w-]+): .*£(\d+)/)).filter(Boolean).map((m) => ({ area: areaName[m[1]] || m[1], rent: m[2] }));
+const lines = addedItems.map((x) => `${x.area} · £${x.rent}`);
+const areasAdded = [...new Set(addedItems.map((x) => x.area))];
+if (added || gone) await push(added === 1 && !gone && areasAdded.length === 1 ? `New flat: ${areasAdded[0]}` : `${added ? added + ' new flat' + (added > 1 ? 's' : '') : ''}${added && gone ? ', ' : ''}${gone ? gone + ' gone' : ''}`, lines.slice(0, 8).join('\n') || 'See the app.');
 console.log(log.join('\n')); console.log(`LIVE RESULT: ${added} added, ${gone} gone`);
 await b.close();

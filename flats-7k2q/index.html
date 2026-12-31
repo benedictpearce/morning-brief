@@ -430,7 +430,6 @@ function render(){
   var tabs=document.getElementById('tabs');tabs.textContent='';
   [['swipe','Inbox',queue().length,'grey'],['archive','Archive',archiveList().length,'red'],['shortlist','First round',firstRound().length,'yellow'],['viewings','Viewings',viewings().length,'green']].forEach(function(t){
     tabs.appendChild(el('button',{type:'button',role:'tab','data-c':t[3],'aria-selected':String(tab===t[0]),onclick:function(){tab=t[0];flipped=false;sheetId=null;render();}},[el('b',{text:String(t[2])}),el('span',{text:t[1]})]));});
-  document.getElementById('seat').textContent=sorted().length+' flats';
   paintRoomBtn();sheetView();roomSheet();}
 function softRender(){var ae=document.activeElement;
   if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.closest&&(ae.closest('#sheet')||ae.closest('#roomsheet'))){pendingRender=true;return;}
